@@ -153,6 +153,16 @@ namespace pryTesisVentas.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap flecha_atras {
+            get {
+                object obj = ResourceManager.GetObject("flecha-atras", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Hacer_Pedidos {
             get {
                 object obj = ResourceManager.GetObject("Hacer_Pedidos", resourceCulture);
@@ -236,6 +246,16 @@ namespace pryTesisVentas.Properties {
         internal static System.Drawing.Bitmap ptbEditar {
             get {
                 object obj = ResourceManager.GetObject("ptbEditar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap recargar {
+            get {
+                object obj = ResourceManager.GetObject("recargar", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

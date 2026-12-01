@@ -28,6 +28,14 @@ namespace pryTesisVentas
             _productoInicial = productoInicial;
         }
 
+        public int IdProveedor { get; set; }
+
+        public FrmPedidoWhatsApp(int idProveedor, string nombreProveedor, string telefonoProveedor, string productoInicial = "")
+            : this(nombreProveedor, telefonoProveedor, productoInicial)
+        {
+            this.IdProveedor = idProveedor;
+        }
+
         private void FrmPedidoWhatsApp_Load(object sender, EventArgs e)
         {
             lblNombreProducto.Text = $"Proveedor {_nombreProveedor}";
@@ -62,23 +70,44 @@ namespace pryTesisVentas
         private void CargarProductosDesdeBase()
         {
             string cadenaConexion = clsConsultas.cadena;
-            string query = "SELECT IdProducto, Nombre FROM Productos ORDER BY Nombre ASC";
+
+            string query = this.IdProveedor > 0
+                ? @"
+            SELECT DISTINCT p.IdProducto, p.Nombre
+            FROM dbo.Productos p
+            INNER JOIN dbo.ProveedorProducto pp ON p.IdProducto = pp.IdProducto
+            WHERE pp.IdProveedor = @IdProveedor
+            ORDER BY p.Nombre ASC"
+                : @"
+            SELECT IdProducto, Nombre
+            FROM dbo.Productos
+            ORDER BY Nombre ASC";
 
             using (SqlConnection conexion = new SqlConnection(cadenaConexion))
             {
                 try
                 {
                     conexion.Open();
-                    SqlDataAdapter adaptador = new SqlDataAdapter(query, conexion);
-                    dtProductos.Clear();
-                    adaptador.Fill(dtProductos);
+                    using (SqlCommand cmd = new SqlCommand(query, conexion))
+                    {
+                        if (this.IdProveedor > 0)
+                        {
+                            cmd.Parameters.Add("@IdProveedor", SqlDbType.Int).Value = this.IdProveedor;
+                        }
+
+                        SqlDataAdapter adaptador = new SqlDataAdapter(cmd);
+                        dtProductos.Clear();
+                        adaptador.Fill(dtProductos);
+                    }
 
                     cmbProductos.DisplayMember = "Nombre";
                     cmbProductos.ValueMember = "IdProducto";
                     cmbProductos.DataSource = dtProductos;
 
                     cmbProductos.SelectedIndex = -1;
-                    cmbProductos.Text = "Elegir Producto...";
+                    cmbProductos.Text = dtProductos.Rows.Count > 0
+                        ? "Elegir Producto..."
+                        : "Sin productos asignados";
                 }
                 catch (Exception ex)
                 {
@@ -188,10 +217,23 @@ namespace pryTesisVentas
                 FileName = urlWhatsApp,
                 UseShellExecute = true
             });
+            MessageBox.Show(
+                $"Mensaje de WhatsApp enviado para el Proveedor {_nombreProveedor}.",
+                "DigitalFarma",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
 
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void pctCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
         }

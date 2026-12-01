@@ -67,5 +67,10 @@ namespace pryTesisVentas
         {
             webView21.CoreWebView2?.Reload();
         }
+
+        private void pctCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

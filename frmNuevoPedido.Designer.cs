@@ -38,6 +38,7 @@
             this.cmbProductos = new System.Windows.Forms.ComboBox();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
+            this.LblNuevoPedido = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.SuspendLayout();
@@ -49,7 +50,7 @@
             this.lblHacerPedido.Location = new System.Drawing.Point(-559, 8);
             this.lblHacerPedido.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblHacerPedido.Name = "lblHacerPedido";
-            this.lblHacerPedido.Size = new System.Drawing.Size(81, 15);
+            this.lblHacerPedido.Size = new System.Drawing.Size(101, 20);
             this.lblHacerPedido.TabIndex = 1;
             this.lblHacerPedido.Text = "Hacer Pedido";
             // 
@@ -57,10 +58,10 @@
             // 
             this.lblNombredelProducto.AutoSize = true;
             this.lblNombredelProducto.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNombredelProducto.Location = new System.Drawing.Point(20, 69);
+            this.lblNombredelProducto.Location = new System.Drawing.Point(18, 121);
             this.lblNombredelProducto.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNombredelProducto.Name = "lblNombredelProducto";
-            this.lblNombredelProducto.Size = new System.Drawing.Size(127, 15);
+            this.lblNombredelProducto.Size = new System.Drawing.Size(160, 20);
             this.lblNombredelProducto.TabIndex = 2;
             this.lblNombredelProducto.Text = "Nombre del Producto";
             // 
@@ -68,10 +69,10 @@
             // 
             this.lblProveedores.AutoSize = true;
             this.lblProveedores.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProveedores.Location = new System.Drawing.Point(21, 132);
+            this.lblProveedores.Location = new System.Drawing.Point(19, 184);
             this.lblProveedores.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblProveedores.Name = "lblProveedores";
-            this.lblProveedores.Size = new System.Drawing.Size(78, 15);
+            this.lblProveedores.Size = new System.Drawing.Size(96, 20);
             this.lblProveedores.TabIndex = 25;
             this.lblProveedores.Text = "Proveedores";
             // 
@@ -83,10 +84,10 @@
             "Drogueria Suiza",
             "Drogueria del Sud",
             "Belleza"});
-            this.cmbProveedores.Location = new System.Drawing.Point(23, 159);
+            this.cmbProveedores.Location = new System.Drawing.Point(21, 211);
             this.cmbProveedores.Margin = new System.Windows.Forms.Padding(2);
             this.cmbProveedores.Name = "cmbProveedores";
-            this.cmbProveedores.Size = new System.Drawing.Size(291, 21);
+            this.cmbProveedores.Size = new System.Drawing.Size(291, 25);
             this.cmbProveedores.TabIndex = 26;
             this.cmbProveedores.Text = "Elegir Proveedor...";
             // 
@@ -95,7 +96,7 @@
             this.btnCanalProveedor.BackColor = System.Drawing.Color.DarkCyan;
             this.btnCanalProveedor.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCanalProveedor.ForeColor = System.Drawing.Color.White;
-            this.btnCanalProveedor.Location = new System.Drawing.Point(122, 205);
+            this.btnCanalProveedor.Location = new System.Drawing.Point(120, 257);
             this.btnCanalProveedor.Margin = new System.Windows.Forms.Padding(2);
             this.btnCanalProveedor.Name = "btnCanalProveedor";
             this.btnCanalProveedor.Size = new System.Drawing.Size(192, 47);
@@ -107,20 +108,20 @@
             // lblHacerPedido1
             // 
             this.lblHacerPedido1.AutoSize = true;
-            this.lblHacerPedido1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHacerPedido1.Location = new System.Drawing.Point(49, 25);
+            this.lblHacerPedido1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHacerPedido1.Location = new System.Drawing.Point(17, 81);
             this.lblHacerPedido1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblHacerPedido1.Name = "lblHacerPedido1";
-            this.lblHacerPedido1.Size = new System.Drawing.Size(156, 20);
+            this.lblHacerPedido1.Size = new System.Drawing.Size(188, 23);
             this.lblHacerPedido1.TabIndex = 29;
-            this.lblHacerPedido1.Text = "Selecionar proveedor";
+            this.lblHacerPedido1.Text = "Seleccionar proveedor";
             // 
             // btnCancelar
             // 
             this.btnCancelar.BackColor = System.Drawing.Color.PowderBlue;
             this.btnCancelar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelar.ForeColor = System.Drawing.Color.Teal;
-            this.btnCancelar.Location = new System.Drawing.Point(23, 205);
+            this.btnCancelar.Location = new System.Drawing.Point(21, 257);
             this.btnCancelar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(95, 47);
@@ -132,10 +133,11 @@
             // cmbProductos
             // 
             this.cmbProductos.FormattingEnabled = true;
-            this.cmbProductos.Location = new System.Drawing.Point(23, 93);
+            this.cmbProductos.Location = new System.Drawing.Point(21, 145);
             this.cmbProductos.Name = "cmbProductos";
-            this.cmbProductos.Size = new System.Drawing.Size(291, 21);
+            this.cmbProductos.Size = new System.Drawing.Size(291, 25);
             this.cmbProductos.TabIndex = 40;
+            this.cmbProductos.TextUpdate += new System.EventHandler(this.cmbProductos_TextUpdate);
             // 
             // pctCerrar
             // 
@@ -160,11 +162,23 @@
             this.pictureBox5.TabIndex = 39;
             this.pictureBox5.TabStop = false;
             // 
+            // LblNuevoPedido
+            // 
+            this.LblNuevoPedido.AutoSize = true;
+            this.LblNuevoPedido.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblNuevoPedido.Location = new System.Drawing.Point(51, 21);
+            this.LblNuevoPedido.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblNuevoPedido.Name = "LblNuevoPedido";
+            this.LblNuevoPedido.Size = new System.Drawing.Size(139, 25);
+            this.LblNuevoPedido.TabIndex = 57;
+            this.LblNuevoPedido.Text = "Nuevo pedido";
+            // 
             // frmNuevoPedido
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(340, 272);
+            this.ClientSize = new System.Drawing.Size(340, 347);
+            this.Controls.Add(this.LblNuevoPedido);
             this.Controls.Add(this.pctCerrar);
             this.Controls.Add(this.cmbProductos);
             this.Controls.Add(this.pictureBox5);
@@ -200,5 +214,6 @@
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.ComboBox cmbProductos;
         private System.Windows.Forms.PictureBox pctCerrar;
+        private System.Windows.Forms.Label LblNuevoPedido;
     }
 }

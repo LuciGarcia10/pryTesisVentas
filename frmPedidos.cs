@@ -94,11 +94,10 @@ namespace pryTesisVentas
         private void CargarPedidosDesdeBD()
         {
             listaPedidos.Clear();
-            // Consultamos la tabla Pedidos uniendo con Proveedores y Estados (si existen)
             string query = @"
-             SELECT p.IdPedido, 
+            SELECT p.IdPedido, 
                p.FechaPedido, 
-               ISNULL(prov.RazonSocial, 'Sin Proveedor') AS Proveedor, 
+               ISNULL(prov.Nombre, 'Sin Proveedor') AS Proveedor, 
                CASE 
                    WHEN p.IdEstado = 1 THEN 'Pendiente'
                    WHEN p.IdEstado = 2 THEN 'Recibido'
@@ -106,8 +105,8 @@ namespace pryTesisVentas
                END AS Estado,
                p.Total,
                ISNULL((SELECT SUM(dp.Cantidad) FROM DetallePedido dp WHERE dp.IdPedido = p.IdPedido), 0) AS CantidadTotal
-            FROM Pedidos p
-            LEFT JOIN Proveedores prov ON p.IdProveedor = prov.IdProveedor
+            FROM dbo.Pedidos p
+            LEFT JOIN dbo.Proveedores prov ON p.IdProveedor = prov.IdProveedor
             ORDER BY p.IdPedido DESC";
 
             using (SqlConnection conexion = new SqlConnection(clsConsultas.cadena))

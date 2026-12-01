@@ -55,14 +55,15 @@
             this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctCerrar.TabIndex = 65;
             this.pctCerrar.TabStop = false;
+            this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
             // cmbProductos
             // 
             this.cmbProductos.FormattingEnabled = true;
-            this.cmbProductos.Location = new System.Drawing.Point(24, 69);
-            this.cmbProductos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cmbProductos.Location = new System.Drawing.Point(24, 71);
+            this.cmbProductos.Margin = new System.Windows.Forms.Padding(2);
             this.cmbProductos.Name = "cmbProductos";
-            this.cmbProductos.Size = new System.Drawing.Size(184, 23);
+            this.cmbProductos.Size = new System.Drawing.Size(225, 28);
             this.cmbProductos.TabIndex = 64;
             // 
             // pictureBox5
@@ -96,7 +97,7 @@
             this.lblProveedorWpp.Location = new System.Drawing.Point(44, 20);
             this.lblProveedorWpp.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblProveedorWpp.Name = "lblProveedorWpp";
-            this.lblProveedorWpp.Size = new System.Drawing.Size(81, 20);
+            this.lblProveedorWpp.Size = new System.Drawing.Size(106, 25);
             this.lblProveedorWpp.TabIndex = 61;
             this.lblProveedorWpp.Text = "Proveedor";
             // 
@@ -120,7 +121,7 @@
             this.lblCantidad.Location = new System.Drawing.Point(23, 104);
             this.lblCantidad.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCantidad.Name = "lblCantidad";
-            this.lblCantidad.Size = new System.Drawing.Size(55, 15);
+            this.lblCantidad.Size = new System.Drawing.Size(71, 20);
             this.lblCantidad.TabIndex = 58;
             this.lblCantidad.Text = "Cantidad";
             // 
@@ -131,7 +132,7 @@
             this.lblNombreProducto.Location = new System.Drawing.Point(22, 51);
             this.lblNombreProducto.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNombreProducto.Name = "lblNombreProducto";
-            this.lblNombreProducto.Size = new System.Drawing.Size(127, 15);
+            this.lblNombreProducto.Size = new System.Drawing.Size(160, 20);
             this.lblNombreProducto.TabIndex = 57;
             this.lblNombreProducto.Text = "Nombre del Producto";
             // 
@@ -140,7 +141,7 @@
             this.btnAgregar.BackColor = System.Drawing.Color.Teal;
             this.btnAgregar.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAgregar.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnAgregar.Location = new System.Drawing.Point(216, 64);
+            this.btnAgregar.Location = new System.Drawing.Point(214, 119);
             this.btnAgregar.Name = "btnAgregar";
             this.btnAgregar.Size = new System.Drawing.Size(35, 32);
             this.btnAgregar.TabIndex = 66;
@@ -152,7 +153,7 @@
             // 
             this.numCantidad.Location = new System.Drawing.Point(26, 126);
             this.numCantidad.Name = "numCantidad";
-            this.numCantidad.Size = new System.Drawing.Size(225, 23);
+            this.numCantidad.Size = new System.Drawing.Size(182, 27);
             this.numCantidad.TabIndex = 67;
             // 
             // dgvDetallePedido
@@ -160,6 +161,7 @@
             this.dgvDetallePedido.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDetallePedido.Location = new System.Drawing.Point(18, 173);
             this.dgvDetallePedido.Name = "dgvDetallePedido";
+            this.dgvDetallePedido.RowHeadersWidth = 51;
             this.dgvDetallePedido.RowTemplate.Height = 24;
             this.dgvDetallePedido.Size = new System.Drawing.Size(240, 163);
             this.dgvDetallePedido.TabIndex = 68;
@@ -167,7 +169,7 @@
             // 
             // FrmPedidoWhatsApp
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(280, 405);
             this.ControlBox = false;
