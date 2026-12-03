@@ -423,6 +423,9 @@
     <None Include="Resources\AgregarCliente.png" />
     <None Include="Resources\flecha-atras.png" />
     <None Include="Resources\recargar.png" />
+    <None Include="Resources\recargar2.png" />
+    <None Include="Resources\flecha-adelante2.png" />
+    <None Include="Resources\flecha-atras2.png" />
     <Content Include="SQLConsultaBase.sql" />
     <None Include="Resources\Acciones.png" />
     <None Include="Resources\Captura de pantalla 2026-07-17 183404.png" />

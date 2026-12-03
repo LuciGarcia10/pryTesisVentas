@@ -33,22 +33,39 @@ namespace pryTesisVentas
                 return;
             }
 
-            // Inicializa el motor de WebView2
-            await webView21.EnsureCoreWebView2Async();
-
-            // Actualiza la barra cuando cambia de página dentro del sitio
-            webView21.CoreWebView2.NavigationCompleted += (s, args) =>
+            try
             {
-                if (args.IsSuccess)
-                {
-                    LblUrlActual.Text = webView21.CoreWebView2.Source;
-                    BtnAtras.Enabled = webView21.CoreWebView2.CanGoBack;
-                    BtnAdelante.Enabled = webView21.CoreWebView2.CanGoForward;
-                }
-            };
+                // Inicializa el motor de WebView2
+                await webView21.EnsureCoreWebView2Async();
 
-            // Navega hacia la web del proveedor
-            webView21.CoreWebView2.Navigate(_urlProveedor);
+                // Redirige ventanas emergentes/nuevas pestañas al mismo WebView2
+                webView21.CoreWebView2.NewWindowRequested += (s, args) =>
+                {
+                    var deferral = args.GetDeferral();
+                    args.Handled = true;
+                    webView21.Source = new Uri(args.Uri);
+                    deferral.Complete();
+                };
+
+                // Actualiza la barra cuando cambia de página dentro del sitio
+                webView21.CoreWebView2.NavigationCompleted += (s, args) =>
+                {
+                    if (args.IsSuccess)
+                    {
+                        LblUrlActual.Text = webView21.CoreWebView2.Source;
+                        BtnAtras.Enabled = webView21.CoreWebView2.CanGoBack;
+                        BtnAdelante.Enabled = webView21.CoreWebView2.CanGoForward;
+                    }
+                };
+
+                // Navega hacia la web del proveedor
+                webView21.CoreWebView2.Navigate(_urlProveedor);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar el navegador del proveedor: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void BtnAtras_Click(object sender, EventArgs e)

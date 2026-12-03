@@ -31,10 +31,10 @@
             this.webView21 = new Microsoft.Web.WebView2.WinForms.WebView2();
             this.panel1 = new System.Windows.Forms.Panel();
             this.LblUrlActual = new System.Windows.Forms.Label();
+            this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.BtnRecargar = new System.Windows.Forms.Button();
             this.BtnAdelante = new System.Windows.Forms.Button();
             this.BtnAtras = new System.Windows.Forms.Button();
-            this.pctCerrar = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.webView21)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).BeginInit();
@@ -70,46 +70,16 @@
             this.LblUrlActual.BackColor = System.Drawing.Color.White;
             this.LblUrlActual.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.LblUrlActual.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LblUrlActual.Location = new System.Drawing.Point(259, 19);
+            this.LblUrlActual.Location = new System.Drawing.Point(187, 17);
             this.LblUrlActual.Name = "LblUrlActual";
             this.LblUrlActual.Size = new System.Drawing.Size(647, 27);
             this.LblUrlActual.TabIndex = 3;
-            // 
-            // BtnRecargar
-            // 
-            this.BtnRecargar.Image = global::pryTesisVentas.Properties.Resources.recargar;
-            this.BtnRecargar.Location = new System.Drawing.Point(184, 12);
-            this.BtnRecargar.Name = "BtnRecargar";
-            this.BtnRecargar.Size = new System.Drawing.Size(69, 41);
-            this.BtnRecargar.TabIndex = 2;
-            this.BtnRecargar.UseVisualStyleBackColor = true;
-            this.BtnRecargar.Click += new System.EventHandler(this.BtnRecargar_Click);
-            // 
-            // BtnAdelante
-            // 
-            this.BtnAdelante.Location = new System.Drawing.Point(98, 12);
-            this.BtnAdelante.Name = "BtnAdelante";
-            this.BtnAdelante.Size = new System.Drawing.Size(80, 34);
-            this.BtnAdelante.TabIndex = 1;
-            this.BtnAdelante.Text = "Adelante";
-            this.BtnAdelante.UseVisualStyleBackColor = true;
-            this.BtnAdelante.Click += new System.EventHandler(this.BtnAdelante_Click);
-            // 
-            // BtnAtras
-            // 
-            this.BtnAtras.Location = new System.Drawing.Point(12, 12);
-            this.BtnAtras.Name = "BtnAtras";
-            this.BtnAtras.Size = new System.Drawing.Size(80, 34);
-            this.BtnAtras.TabIndex = 0;
-            this.BtnAtras.Text = "Atrás";
-            this.BtnAtras.UseVisualStyleBackColor = true;
-            this.BtnAtras.Click += new System.EventHandler(this.BtnAtras_Click);
             // 
             // pctCerrar
             // 
             this.pctCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
-            this.pctCerrar.Location = new System.Drawing.Point(961, 12);
+            this.pctCerrar.Location = new System.Drawing.Point(952, 17);
             this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.pctCerrar.Name = "pctCerrar";
             this.pctCerrar.Size = new System.Drawing.Size(28, 22);
@@ -118,9 +88,39 @@
             this.pctCerrar.TabStop = false;
             this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
+            // BtnRecargar
+            // 
+            this.BtnRecargar.Image = global::pryTesisVentas.Properties.Resources.recargar2;
+            this.BtnRecargar.Location = new System.Drawing.Point(122, 12);
+            this.BtnRecargar.Name = "BtnRecargar";
+            this.BtnRecargar.Size = new System.Drawing.Size(49, 33);
+            this.BtnRecargar.TabIndex = 2;
+            this.BtnRecargar.UseVisualStyleBackColor = true;
+            this.BtnRecargar.Click += new System.EventHandler(this.BtnRecargar_Click);
+            // 
+            // BtnAdelante
+            // 
+            this.BtnAdelante.Image = global::pryTesisVentas.Properties.Resources.flecha_adelante2;
+            this.BtnAdelante.Location = new System.Drawing.Point(67, 12);
+            this.BtnAdelante.Name = "BtnAdelante";
+            this.BtnAdelante.Size = new System.Drawing.Size(49, 34);
+            this.BtnAdelante.TabIndex = 1;
+            this.BtnAdelante.UseVisualStyleBackColor = true;
+            this.BtnAdelante.Click += new System.EventHandler(this.BtnAdelante_Click);
+            // 
+            // BtnAtras
+            // 
+            this.BtnAtras.Image = global::pryTesisVentas.Properties.Resources.flecha_atras2;
+            this.BtnAtras.Location = new System.Drawing.Point(12, 13);
+            this.BtnAtras.Name = "BtnAtras";
+            this.BtnAtras.Size = new System.Drawing.Size(49, 34);
+            this.BtnAtras.TabIndex = 0;
+            this.BtnAtras.UseVisualStyleBackColor = true;
+            this.BtnAtras.Click += new System.EventHandler(this.BtnAtras_Click);
+            // 
             // FrmNavProveedor
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1000, 703);
             this.Controls.Add(this.webView21);

@@ -207,8 +207,9 @@ namespace pryTesisVentas
                 return;
             }
 
-            string mensaje = $"Hola {_nombreProveedor}, desde la farmacia queremos realizar el siguiente pedido:\n\n" +
-                             string.Join("\n", itemsPedido);
+            string mensaje = $"Hola {_nombreProveedor}, les escribimos desde *DigitalFarma* para solicitar el siguiente pedido:\n\n" +
+                 string.Join("\n", itemsPedido) +
+                 "\n\nAgradecemos nos confirmen disponibilidad y plazos de entrega. Muchas gracias.";
 
             string urlWhatsApp = $"https://api.whatsapp.com/send?phone={telefonoLimpio}&text={Uri.EscapeDataString(mensaje)}";
 
