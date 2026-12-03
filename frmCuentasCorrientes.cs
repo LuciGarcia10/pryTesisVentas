@@ -24,6 +24,18 @@ namespace pryTesisVentas
             InitializeComponent();
         }
 
+
+        private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
+        private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
+        private void btnPedidos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmPedidos());
+        private void btnProductos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
+        private void btnClientes_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
+        private void btnAyuda_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
+        private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
+        private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
+
+
+
         private void frmCuentasCorrientes_Load(object sender, EventArgs e)/////
         {
             // 1. Configuramos los aspectos visuales de la grilla antes de cargar los datos
@@ -150,40 +162,7 @@ namespace pryTesisVentas
             }
         }
 
-        private void btnInicio_Click(object sender, EventArgs e)
-        {
-            frmInicio frm = new frmInicio();
-            frm.ShowDialog();
-            this.Hide();
-        }
-
-        private void btnVentas_Click(object sender, EventArgs e)
-        {
-            frmVentas frm = new frmVentas();
-            frm.ShowDialog();
-            this.Hide();
-        }
-
-        private void btnPedidos_Click(object sender, EventArgs e)
-        {
-            frmPedidos frm = new frmPedidos();
-            frm.ShowDialog();
-            this.Hide();
-        }
-
-        private void btnProductos_Click(object sender, EventArgs e)
-        {
-            frmProductos frm = new frmProductos();
-            frm.ShowDialog();
-            this.Hide();
-        }
-
-        private void btnAyuda_Click(object sender, EventArgs e)
-        {
-            frmAyuda frm = new frmAyuda();
-            frm.ShowDialog();
-            this.Hide();
-        }
+        
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
@@ -309,19 +288,6 @@ namespace pryTesisVentas
             }
         }
 
-        private void btnUsuario_Click(object sender, EventArgs e)
-        {
-            FrmPerfil frm = new FrmPerfil();
-            frm.ShowDialog();
-            this.Hide();
-        }
-
-        private void btnEstadisticas_Click(object sender, EventArgs e)
-        {
-            frmEstadisticas frm = new frmEstadisticas();    
-            frm.ShowDialog();
-            this.Hide();
-        }
 
         private void btnExp_Click(object sender, EventArgs e)
         {   // Validamos que la grilla tenga datos para exportar
@@ -408,7 +374,7 @@ namespace pryTesisVentas
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void frmCuentasCorrientes_Resize(object sender, EventArgs e)

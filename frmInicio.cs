@@ -18,15 +18,19 @@ namespace pryTesisVentas
     {
         // Lista en memoria con los datos cargados desde la base de datos
         private List<Producto> listaProductos = new List<Producto>();
-        public string NombreUsuario { get; set; } = "Usuario";
-        public string RolUsuario { get; set; } = "Invitado";
+
+        private static string _nombre = "Usuario";
+        private static string _rol = "Invitado";
+        private static bool _avisoMostrado = false;
+        public string NombreUsuario { get => _nombre; set => _nombre = value; }
+        public string RolUsuario { get => _rol; set => _rol = value; }
+
         // Define tu cadena de conexión aquí (ajusta el nombre del servidor y BD)
         string cadenaConexion = clsConsultas.cadena;
         public frmInicio()
         {
             InitializeComponent();
-            ConfigurarColumnasGrilla();
-            CargarDatosDesdeBD();
+            
         }
 
         
@@ -122,8 +126,9 @@ namespace pryTesisVentas
             lblRol.Text = RolUsuario;
 
             // Control de permisos según Rol de usuario
-            if (RolUsuario == "Farmaceutica" || RolUsuario == "Empleado")
-            {   
+            if (!_avisoMostrado && (RolUsuario == "Farmaceutica" || RolUsuario == "Empleado"))
+            {
+                _avisoMostrado = true;
                 MessageBox.Show($"Sesión iniciada: {NombreUsuario} ({RolUsuario}). Acceso limitado a funciones de caja y mostrador.",
                                 "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -158,8 +163,15 @@ namespace pryTesisVentas
             control.Region = new Region(gp);
         }
 
-        
-            
+        private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
+        private void btnventas1_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
+        private void btnProductos_Click_1(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
+        private void btnUsuario1_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
+        private void btnPedidos_Click_1(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmPedidos());
+        private void btnClientes_Click_1(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
+        private void btnAyuda_Click_1(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
+        private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
+
         private void ConfigurarColumnasGrilla()
         {
             dgvVentas.Columns.Clear();
@@ -241,13 +253,7 @@ namespace pryTesisVentas
         }
 
 
-        private void btnInicio_Click(object sender, EventArgs e)
-        {
-            // Si el contenido del dashboard está en un control de usuario o quieres recargarlo:
-            if (this.pnlContenedorPrincipal.Controls.Count > 0)
-                this.pnlContenedorPrincipal.Controls.RemoveAt(0);
-  
-        }
+        
 
         /*private void txtBuscador_TextChanged_1(object sender, EventArgs e)
         {
@@ -317,48 +323,7 @@ namespace pryTesisVentas
             }
         }
 
-        private void btnventas1_Click(object sender, EventArgs e)
-        {
-            frmVentas frm = new frmVentas();
-            frm.ShowDialog();
-        }
-
-        private void btnProductos_Click_1(object sender, EventArgs e)
-        {
-            frmProductos frm = new frmProductos();
-            frm.ShowDialog();
-        }
-
-        private void btnUsuario1_Click(object sender, EventArgs e)
-        {
-            FrmPerfil frm = new FrmPerfil();
-            frm.ShowDialog();
-        }
-
-        private void btnPedidos_Click_1(object sender, EventArgs e)
-        {
-            frmPedidos frm = new frmPedidos();
-            frm.ShowDialog();
-        }
-
-        private void btnClientes_Click_1(object sender, EventArgs e)
-        {
-            frmCuentasCorrientes frm = new frmCuentasCorrientes();
-            frm.ShowDialog();
-        }
-
-        private void btnAyuda_Click_1(object sender, EventArgs e)
-        {
-            frmAyuda frm = new frmAyuda();
-            frm.ShowDialog();
-        }
-
-        private void btnEstadisticas_Click(object sender, EventArgs e)
-        {
-            frmEstadisticas frm = new frmEstadisticas();
-            frm.ShowDialog();
-        }
-
+        
         private void txtBuscador_KeyDown(object sender, KeyEventArgs e)
         {
             // Si el usuario presiona Enter
@@ -386,7 +351,7 @@ namespace pryTesisVentas
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void frmInicio_Resize(object sender, EventArgs e)
@@ -400,55 +365,6 @@ namespace pryTesisVentas
 
 
 
-
-
-        //Para cargar los datos en la Grilla desde la BD
-
-        // private void ConfigurarColumnasGrilla()
-        // {
-        //     dgvVentas.Columns.Clear();
-        //     dgvVentas.Columns.Add("Producto", "Producto");
-        //     dgvVentas.Columns.Add("Stock", "Stock");
-        //     dgvVentas.Columns.Add("Precio", "Precio");
-        //     dgvVentas.Columns.Add("Ventas", "Ventas");
-        //
-        //     // Permite que el texto largo de la descripción se vea en varias líneas
-        //     dgvVentas.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-        //     dgvVentas.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-        // }
-
-        // private void CargarDatosDesdeBD()
-        // {
-        //     // Consulta SQL (ajusta los nombres de tus columnas reales)
-        //     string query = "SELECT nombre, stock, precio, ventas FROM Productos";
-        //
-        //     using (SqlConnection conexion = new SqlConnection(cadenaConexion))
-        //     {
-        //         try
-        //         {
-        //             conexion.Open();
-        //             SqlCommand comando = new SqlCommand(query, conexion);
-        //             SqlDataReader lector = comando.ExecuteReader();
-        //
-        //             dgvVentas.Rows.Clear();
-        //
-        //             while (lector.Read())
-        //             {
-        //                 dgvVentas.Rows.Add(
-        //                     lector["nombre"].ToString(),
-        //                     lector["stock"].ToString() + " en stock",
-        //                     "$ " + lector["precio"].ToString(),
-        //                     lector["ventas"].ToString()
-        //                 );
-        //             }
-        //         }
-        //         catch (Exception ex)
-        //         {
-        //             // Si falla la BD, mostramos los de ejemplo para no ver la grilla vacía
-        //             dgvVentas.Rows.Add("Ibuprofeno 600\n(Error de conexión)", "0", "$ 0", "0");
-        //             Console.WriteLine("Error: " + ex.Message);
-        //         }
-        //     }
 
     }
 }

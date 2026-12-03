@@ -26,25 +26,15 @@ namespace pryTesisVentas
                           ControlStyles.UserPaint, true);
             this.UpdateStyles();
         }
-        // Método para cargar la grilla de tickets desde una base de datos SQL
-        // public void CargarGrillaTickets()
-        // {
-        //     try 
-        //     {
-        //         using (SqlConnection conexion = new SqlConnection(cadenaConexion))
-        //         {
-        //             string query = "SELECT IDTicket, Fecha, TituloProblema, Estado FROM Tickets";
-        //             SqlDataAdapter adaptador = new SqlDataAdapter(query, conexion);
-        //             DataTable dt = new DataTable();
-        //             adaptador.Fill(dt); 
-        //             dgvTickets.DataSource = dt; 
-        //         }
-        //     }
-        //     catch (Exception ex)
-        //     {
-        //         MessageBox.Show("Error al conectar con la base de datos: " + ex.Message);
-        //     }
-        // }
+
+        private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
+        private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
+        private void btnPedidos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmPedidos());
+        private void btnProductos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
+        private void btnClientes_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
+        private void btnAyuda_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
+        private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
+        private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
         private void label9_Click(object sender, EventArgs e)
         {
 
@@ -81,48 +71,6 @@ namespace pryTesisVentas
         }
 
         
-
-        private void btnInicio_Click(object sender, EventArgs e)
-        {
-            frmInicio frm = new frmInicio();
-            frm.ShowDialog();
-        }
-
-        private void btnVentas_Click(object sender, EventArgs e)
-        {
-            frmVentas frm = new frmVentas();
-            frm.ShowDialog();
-        }
-
-        private void btnPedidos_Click(object sender, EventArgs e)
-        {
-            frmPedidos frm = new frmPedidos();
-            frm.ShowDialog();
-        }
-
-        private void btnProductos_Click(object sender, EventArgs e)
-        {
-            frmProductos frm = new frmProductos();
-            frm.ShowDialog();
-        }
-
-        private void btnClientes_Click(object sender, EventArgs e)
-        {
-            frmCuentasCorrientes frm = new frmCuentasCorrientes();
-            frm.ShowDialog();
-        }
-
-        private void btnUsuario_Click(object sender, EventArgs e)
-        {
-            FrmPerfil frm = new FrmPerfil();
-            frm.ShowDialog();
-        }
-
-        private void btnEstadisticas_Click(object sender, EventArgs e)
-        {
-            frmEstadisticas frm = new frmEstadisticas();
-            frm.ShowDialog();
-        }
         private void CargarPreguntasFrecuentes()
         {
             List<PreguntaFrecuente> listaFaqs = new List<PreguntaFrecuente>()
@@ -248,7 +196,7 @@ namespace pryTesisVentas
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
     }
 }

@@ -115,6 +115,7 @@
     <Compile Include="clsDetallePedido.cs" />
     <Compile Include="clsDetalleVentas.cs" />
     <Compile Include="clsEmailProveedor.cs" />
+    <Compile Include="ClsNavegacion.cs" />
     <Compile Include="clsPedido.cs" />
     <Compile Include="ClsUsuario.cs" />
     <Compile Include="frmAñadirProducto.cs">

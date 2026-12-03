@@ -23,6 +23,18 @@ namespace pryTesisVentas
             InitializeComponent();
 
         }
+
+
+        private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
+        private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
+        private void btnPedidos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmPedidos());
+        private void btnProductos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
+        private void btnClientes_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
+        private void btnAyuda_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
+        private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
+        private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
+
+
         private void EstilizarGrillaProductos()
         {
             // 1. Fondos y bordes limpios
@@ -61,11 +73,6 @@ namespace pryTesisVentas
 
         }
 
-        private void btnAyuda_Click(object sender, EventArgs e)
-        {
-            frmAyuda frm = new frmAyuda();
-            frm.ShowDialog();
-        }
         private void dgvProductos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             // Evitar errores si se hace clic en el encabezado
@@ -565,42 +572,6 @@ namespace pryTesisVentas
             }
         }
 
-        
-        private void btnInicio_Click(object sender, EventArgs e)
-        {
-            frmInicio frm = new frmInicio();
-            frm.ShowDialog();
-        }
-
-        private void btnVentas_Click(object sender, EventArgs e)
-        {
-            frmVentas frm = new frmVentas();
-            frm.ShowDialog();
-        }
-
-        private void btnPedidos_Click(object sender, EventArgs e)
-        {
-            frmPedidos frm = new frmPedidos();
-            frm.ShowDialog();
-        }
-
-        private void btnClientes_Click(object sender, EventArgs e)
-        {
-            frmCuentasCorrientes frm = new frmCuentasCorrientes();
-            frm.ShowDialog();
-        }
-
-        private void btnUsuario_Click(object sender, EventArgs e)
-        {
-            FrmPerfil frm = new FrmPerfil();
-            frm.ShowDialog();
-        }
-
-        private void btnEstadisticas_Click(object sender, EventArgs e)
-        {
-            frmEstadisticas frm = new frmEstadisticas();
-            frm.ShowDialog();
-        }
 
         private void frmProductos_Paint(object sender, PaintEventArgs e)
         {
@@ -758,7 +729,7 @@ namespace pryTesisVentas
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
     }
 }
