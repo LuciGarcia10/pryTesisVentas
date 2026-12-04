@@ -831,7 +831,6 @@
             // 
             // panel11
             // 
-            this.panel11.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel11.BackColor = System.Drawing.SystemColors.HighlightText;
             this.panel11.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.panel11.Controls.Add(this.pcbPedidosTotales);
@@ -948,7 +947,6 @@
             // 
             // panel13
             // 
-            this.panel13.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel13.BackColor = System.Drawing.SystemColors.HighlightText;
             this.panel13.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.panel13.Controls.Add(this.lblNumPedidosPendientes);
@@ -1004,7 +1002,6 @@
             // 
             // panel14
             // 
-            this.panel14.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel14.BackColor = System.Drawing.SystemColors.HighlightText;
             this.panel14.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.panel14.Controls.Add(this.label11);

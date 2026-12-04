@@ -155,7 +155,43 @@ namespace pryTesisVentas
             btninicio1.ImageAlign = ContentAlignment.MiddleLeft;
             btninicio1.TextImageRelation = TextImageRelation.Overlay;
             btninicio1.Padding = new Padding(0, 0, 0, 0);
+            this.BeginInvoke(new Action(AcomodarTarjetas));
         }
+
+
+        private void AcomodarTarjetas()
+        {
+            // Cambiá estos dos nombres por los tuyos
+            TableLayoutPanel tabla = tlpGraficos;   // la tabla de las 3 tarjetas
+            Control banner = pictureBox11;                 // el cartel verde
+
+            // La tabla empieza y termina igual que el cartel
+            int x = tabla.Parent.PointToClient(
+                banner.Parent.PointToScreen(banner.Location)).X;
+
+            tabla.Dock = DockStyle.None;
+            tabla.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            tabla.AutoSize = false;
+            tabla.MaximumSize = Size.Empty;
+            tabla.SetBounds(x, tabla.Top, banner.Width, tabla.Height);
+
+            // 3 columnas iguales
+            tabla.ColumnStyles.Clear();
+            for (int i = 0; i < 3; i++)
+                tabla.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+
+            // Cada tarjeta llena su columna, con 20 px de separación
+            foreach (Control tarjeta in tabla.Controls)
+            {
+                int columna = tabla.GetColumn(tarjeta);
+                tarjeta.MaximumSize = Size.Empty;
+                tarjeta.Margin = new Padding(0, 0, columna < 2 ? 20 : 0, 0);
+                tarjeta.Dock = DockStyle.Fill;
+            }
+        }
+
+
+
         public void HacerCirculo(Control control)
         {
             GraphicsPath gp = new GraphicsPath();
