@@ -19,6 +19,78 @@ namespace pryTesisVentas
             InitializeComponent();
         }
 
+        private void AgregarLeyendaClientes()
+        {
+            // Evita que se duplique
+            if (pnlClintes.Controls.ContainsKey("lblLeyenda0")) return;
+
+            string[] textos = { "Nuevos (15%)", "Segundo grupo (20%)", "Resto (65%)" };
+            Color[] colores = {
+            Color.FromArgb(236, 0, 140),
+            Color.FromArgb(124, 77, 255),
+            Color.FromArgb(200, 200, 215)
+            };
+
+            for (int i = 0; i < textos.Length; i++)
+            {
+                var lbl = new Label
+                {
+                    Name = "lblLeyenda" + i,
+                    Text = "● " + textos[i],
+                    ForeColor = colores[i],
+                    Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                    AutoSize = true,
+                    Location = new Point(280, 80 + i * 35)
+                };
+                pnlClintes.Controls.Add(lbl);
+                lbl.BringToFront();
+            }
+        }
+
+        private void AjustarGanancias()
+        {
+            Control fondo = crtGananciasMensuales.Parent;
+            Control contenedor = lblBalance.Parent.Parent;   // el panel transparente
+            Control zona = contenedor.Parent;
+
+            // Achica el gráfico y su panel
+            crtGananciasMensuales.Dock = DockStyle.None;
+            crtGananciasMensuales.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            crtGananciasMensuales.Width = crtGananciasMensuales.Width * 3 / 4;
+
+            fondo.Dock = DockStyle.None;
+            fondo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            fondo.AutoSize = false;
+            fondo.Width = crtGananciasMensuales.Right + 10;
+
+            // Inicio: junto al gráfico. Fin: borde derecho de la ventana
+            int inicio = zona.PointToClient(
+                fondo.Parent.PointToScreen(new Point(fondo.Right + 10, 0))).X;
+            int fin = zona.PointToClient(
+                this.PointToScreen(new Point(this.ClientSize.Width - 15, 0))).X;
+
+            // Estira el panel transparente
+            contenedor.Dock = DockStyle.None;
+            contenedor.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            contenedor.AutoSize = false;
+            contenedor.MaximumSize = Size.Empty;
+            contenedor.SetBounds(inicio, contenedor.Top, fin - inicio, contenedor.Height);
+
+            // Si es una tabla, la columna ocupa todo el ancho
+            if (contenedor is TableLayoutPanel tabla && tabla.ColumnStyles.Count == 1)
+                tabla.ColumnStyles[0] = new ColumnStyle(SizeType.Percent, 100);
+
+            // Estira las tarjetas de adentro
+            foreach (Control tarjeta in contenedor.Controls)
+            {
+                tarjeta.Dock = DockStyle.None;
+                tarjeta.AutoSize = false;
+                tarjeta.MaximumSize = Size.Empty;
+                tarjeta.Left = 0;
+                tarjeta.Width = contenedor.ClientSize.Width - tarjeta.Margin.Horizontal;
+                tarjeta.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            }
+        }
 
         private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
         private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
@@ -40,6 +112,7 @@ namespace pryTesisVentas
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
                 this.Close();
+                return;   
             }
 
             // FUNDAMENTAL: Detiene el renderizado fallido en el editor de Visual Studio
@@ -77,22 +150,20 @@ namespace pryTesisVentas
                 Console.WriteLine("Error al cargar indicadores: " + ex.Message);
             }
 
-            // 3. AJUSTE DE CONTENEDORES (UI) 
+            // AJUSTE DE CONTENEDORES (UI)
             Control contenedor = chartClientes.Parent;
             if (contenedor != null)
             {
-                contenedor.Width = 220;
                 contenedor.Height = 220;
                 if (contenedor is Panel) ((Panel)contenedor).AutoScroll = false;
             }
 
             chartClientes.Location = new Point(10, 10);
-            chartClientes.Width = 200;
-            chartClientes.Height = 200;
+            chartClientes.Size = new Size(200, 200);
 
-            // 4. LLAMADAS LIMPIAS A TUS MÉTODOS DE CONFIGURACIÓN
+            // LLAMADAS A LOS MÉTODOS DE CONFIGURACIÓN
             ConfigurarGraficoClientes();
-            ConfigurarGraficoBarras(); // Esto ya dibuja las barras y les saca las líneas grises
+            ConfigurarGraficoBarras();
 
             // El botón no escala las imágenes, así que la achicamos a 24x24
             using (var icono = Properties.Resources.Estadisticas)
@@ -102,6 +173,10 @@ namespace pryTesisVentas
             btnEstadisticas.ImageAlign = ContentAlignment.MiddleLeft;
             btnEstadisticas.TextImageRelation = TextImageRelation.Overlay;
 
+            // Ancho suficiente para que entre la leyenda
+            pnlClintes.Width = 500;
+            AgregarLeyendaClientes();
+            this.BeginInvoke(new Action(AjustarGanancias));
         }
 
         private void ConfigurarGraficoBarras()

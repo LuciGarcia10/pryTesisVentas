@@ -110,7 +110,7 @@
             this.lblNumeroClientesNuevos = new System.Windows.Forms.Label();
             this.lblClientesnuevos = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.panel6 = new System.Windows.Forms.Panel();
+            this.panelTotal = new System.Windows.Forms.Panel();
             this.lblNumeroClientes = new System.Windows.Forms.Label();
             this.lblPorcentajeClientes = new System.Windows.Forms.Label();
             this.lblClientes = new System.Windows.Forms.Label();
@@ -167,7 +167,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pcbPedido)).BeginInit();
             this.panelGanancias.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-            this.panel6.SuspendLayout();
+            this.panelTotal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbClientes)).BeginInit();
             this.panel12.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbPendientes)).BeginInit();
@@ -196,7 +196,7 @@
             this.pnlContenedorPrincipal.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlContenedorPrincipal.Location = new System.Drawing.Point(0, 0);
             this.pnlContenedorPrincipal.Name = "pnlContenedorPrincipal";
-            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1069);
+            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1226);
             this.pnlContenedorPrincipal.TabIndex = 12;
             // 
             // panel5
@@ -241,7 +241,7 @@
             this.panel4.Controls.Add(this.pictureBox10);
             this.panel4.Controls.Add(this.btnPerfil);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 971);
+            this.panel4.Location = new System.Drawing.Point(0, 1128);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(291, 98);
             this.panel4.TabIndex = 52;
@@ -654,7 +654,7 @@
             this.pnlPrevisualizacion.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlPrevisualizacion.Location = new System.Drawing.Point(309, 300);
             this.pnlPrevisualizacion.Name = "pnlPrevisualizacion";
-            this.pnlPrevisualizacion.Size = new System.Drawing.Size(633, 332);
+            this.pnlPrevisualizacion.Size = new System.Drawing.Size(605, 338);
             this.pnlPrevisualizacion.TabIndex = 13;
             // 
             // lblPorcentajesdelmes
@@ -710,7 +710,7 @@
             series7.Name = "Series1";
             series7.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen;
             this.crtGananciasMensuales.Series.Add(series7);
-            this.crtGananciasMensuales.Size = new System.Drawing.Size(568, 182);
+            this.crtGananciasMensuales.Size = new System.Drawing.Size(540, 188);
             this.crtGananciasMensuales.TabIndex = 4;
             this.crtGananciasMensuales.Text = "chart1";
             // 
@@ -727,8 +727,6 @@
             // 
             // pnlClintes
             // 
-            this.pnlClintes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlClintes.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.pnlClintes.Controls.Add(this.lbl15);
             this.pnlClintes.Controls.Add(this.lblSubClientes);
@@ -736,7 +734,7 @@
             this.pnlClintes.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlClintes.Location = new System.Drawing.Point(312, 717);
             this.pnlClintes.Name = "pnlClintes";
-            this.pnlClintes.Size = new System.Drawing.Size(372, 345);
+            this.pnlClintes.Size = new System.Drawing.Size(585, 345);
             this.pnlClintes.TabIndex = 14;
             // 
             // lbl15
@@ -775,7 +773,7 @@
             chartArea8.Position.X = 5F;
             chartArea8.Position.Y = 5F;
             this.chartClientes.ChartAreas.Add(chartArea8);
-            this.chartClientes.Location = new System.Drawing.Point(0, 96);
+            this.chartClientes.Location = new System.Drawing.Point(106, 96);
             this.chartClientes.Margin = new System.Windows.Forms.Padding(2);
             this.chartClientes.Name = "chartClientes";
             this.chartClientes.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Bright;
@@ -798,8 +796,9 @@
             this.pnlGanancias.Controls.Add(this.lblGana);
             this.pnlGanancias.Controls.Add(this.pcbGanancias);
             this.pnlGanancias.Location = new System.Drawing.Point(7, 6);
+            this.pnlGanancias.Margin = new System.Windows.Forms.Padding(0);
             this.pnlGanancias.Name = "pnlGanancias";
-            this.pnlGanancias.Size = new System.Drawing.Size(268, 100);
+            this.pnlGanancias.Size = new System.Drawing.Size(302, 100);
             this.pnlGanancias.TabIndex = 15;
             // 
             // label11
@@ -855,13 +854,15 @@
             // pnlBalance
             // 
             this.pnlBalance.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.pnlBalance.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pnlBalance.Controls.Add(this.lblBalance);
             this.pnlBalance.Controls.Add(this.lblPorcentaje2);
             this.pnlBalance.Controls.Add(this.lblBalan);
             this.pnlBalance.Controls.Add(this.pcbBalance);
             this.pnlBalance.Location = new System.Drawing.Point(8, 232);
+            this.pnlBalance.Margin = new System.Windows.Forms.Padding(0);
             this.pnlBalance.Name = "pnlBalance";
-            this.pnlBalance.Size = new System.Drawing.Size(268, 100);
+            this.pnlBalance.Size = new System.Drawing.Size(301, 100);
             this.pnlBalance.TabIndex = 16;
             // 
             // lblBalance
@@ -915,10 +916,10 @@
             this.panel11.Controls.Add(this.lblPedidoT);
             this.panel11.Controls.Add(this.pictureBox11);
             this.panel11.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel11.Location = new System.Drawing.Point(3, 4);
+            this.panel11.Location = new System.Drawing.Point(0, 0);
             this.panel11.Margin = new System.Windows.Forms.Padding(0, 0, 20, 0);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(298, 100);
+            this.panel11.Size = new System.Drawing.Size(287, 108);
             this.panel11.TabIndex = 17;
             // 
             // label12
@@ -974,13 +975,15 @@
             // pnlVentasTotales
             // 
             this.pnlVentasTotales.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.pnlVentasTotales.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pnlVentasTotales.Controls.Add(this.lblPedidosTotales);
             this.pnlVentasTotales.Controls.Add(this.lblPorcentaje3);
             this.pnlVentasTotales.Controls.Add(this.lblVentaTotal);
             this.pnlVentasTotales.Controls.Add(this.pcbPedido);
             this.pnlVentasTotales.Location = new System.Drawing.Point(7, 119);
+            this.pnlVentasTotales.Margin = new System.Windows.Forms.Padding(0);
             this.pnlVentasTotales.Name = "pnlVentasTotales";
-            this.pnlVentasTotales.Size = new System.Drawing.Size(270, 100);
+            this.pnlVentasTotales.Size = new System.Drawing.Size(302, 100);
             this.pnlVentasTotales.TabIndex = 18;
             // 
             // lblPedidosTotales
@@ -1027,6 +1030,7 @@
             // 
             // panelGanancias
             // 
+            this.panelGanancias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panelGanancias.BackColor = System.Drawing.SystemColors.HighlightText;
             this.panelGanancias.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.panelGanancias.Controls.Add(this.lblPorcentajeClientesNuevos);
@@ -1080,18 +1084,19 @@
             this.pictureBox3.TabIndex = 0;
             this.pictureBox3.TabStop = false;
             // 
-            // panel6
+            // panelTotal
             // 
-            this.panel6.BackColor = System.Drawing.SystemColors.HighlightText;
-            this.panel6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.panel6.Controls.Add(this.lblNumeroClientes);
-            this.panel6.Controls.Add(this.lblPorcentajeClientes);
-            this.panel6.Controls.Add(this.lblClientes);
-            this.panel6.Controls.Add(this.pcbClientes);
-            this.panel6.Location = new System.Drawing.Point(3, 135);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(248, 100);
-            this.panel6.TabIndex = 20;
+            this.panelTotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelTotal.BackColor = System.Drawing.SystemColors.HighlightText;
+            this.panelTotal.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.panelTotal.Controls.Add(this.lblNumeroClientes);
+            this.panelTotal.Controls.Add(this.lblPorcentajeClientes);
+            this.panelTotal.Controls.Add(this.lblClientes);
+            this.panelTotal.Controls.Add(this.pcbClientes);
+            this.panelTotal.Location = new System.Drawing.Point(3, 135);
+            this.panelTotal.Name = "panelTotal";
+            this.panelTotal.Size = new System.Drawing.Size(248, 100);
+            this.panelTotal.TabIndex = 20;
             // 
             // lblNumeroClientes
             // 
@@ -1143,10 +1148,10 @@
             this.panel12.Controls.Add(this.lblPedidospendientes);
             this.panel12.Controls.Add(this.pcbPendientes);
             this.panel12.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel12.Location = new System.Drawing.Point(307, 4);
+            this.panel12.Location = new System.Drawing.Point(307, 0);
             this.panel12.Margin = new System.Windows.Forms.Padding(0, 0, 20, 0);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(297, 100);
+            this.panel12.Size = new System.Drawing.Size(287, 108);
             this.panel12.TabIndex = 21;
             // 
             // lblNumeroPedidospendientes
@@ -1189,10 +1194,10 @@
             this.panel13.Controls.Add(this.lblPedidoscancelados);
             this.panel13.Controls.Add(this.pictureBox12);
             this.panel13.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel13.Location = new System.Drawing.Point(612, 4);
+            this.panel13.Location = new System.Drawing.Point(614, 0);
             this.panel13.Margin = new System.Windows.Forms.Padding(0);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(297, 100);
+            this.panel13.Size = new System.Drawing.Size(310, 108);
             this.panel13.TabIndex = 22;
             // 
             // label13
@@ -1275,7 +1280,6 @@
             // 
             // btnActualizar
             // 
-            this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnActualizar.BackColor = System.Drawing.Color.Teal;
             this.btnActualizar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnActualizar.ForeColor = System.Drawing.Color.White;
@@ -1322,17 +1326,17 @@
             this.panel14.Controls.Add(this.pnlGanancias);
             this.panel14.Controls.Add(this.pnlBalance);
             this.panel14.Controls.Add(this.pnlVentasTotales);
-            this.panel14.Location = new System.Drawing.Point(952, 300);
+            this.panel14.Location = new System.Drawing.Point(920, 297);
             this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(278, 338);
+            this.panel14.Size = new System.Drawing.Size(316, 337);
             this.panel14.TabIndex = 58;
             // 
             // panel15
             // 
             this.panel15.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panel15.Controls.Add(this.panelGanancias);
-            this.panel15.Controls.Add(this.panel6);
-            this.panel15.Location = new System.Drawing.Point(696, 717);
+            this.panel15.Controls.Add(this.panelTotal);
+            this.panel15.Location = new System.Drawing.Point(952, 717);
             this.panel15.Name = "panel15";
             this.panel15.Size = new System.Drawing.Size(260, 244);
             this.panel15.TabIndex = 59;
@@ -1354,7 +1358,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1242, 1069);
+            this.ClientSize = new System.Drawing.Size(1242, 1226);
             this.Controls.Add(this.panel15);
             this.Controls.Add(this.panel14);
             this.Controls.Add(this.tableLayoutPanel1);
@@ -1421,8 +1425,8 @@
             this.panelGanancias.ResumeLayout(false);
             this.panelGanancias.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
+            this.panelTotal.ResumeLayout(false);
+            this.panelTotal.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbClientes)).EndInit();
             this.panel12.ResumeLayout(false);
             this.panel12.PerformLayout();
@@ -1517,7 +1521,7 @@
         private System.Windows.Forms.Label lblNumeroClientesNuevos;
         private System.Windows.Forms.Label lblClientesnuevos;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.Panel panel6;
+        private System.Windows.Forms.Panel panelTotal;
         private System.Windows.Forms.Label lblNumeroClientes;
         private System.Windows.Forms.Label lblPorcentajeClientes;
         private System.Windows.Forms.Label lblClientes;
