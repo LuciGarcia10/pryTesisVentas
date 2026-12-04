@@ -19,33 +19,6 @@ namespace pryTesisVentas
             InitializeComponent();
         }
 
-        private void AgregarLeyendaClientes()
-        {
-            // Evita que se duplique
-            if (pnlClintes.Controls.ContainsKey("lblLeyenda0")) return;
-
-            string[] textos = { "Nuevos (15%)", "Segundo grupo (20%)", "Resto (65%)" };
-            Color[] colores = {
-            Color.FromArgb(236, 0, 140),
-            Color.FromArgb(124, 77, 255),
-            Color.FromArgb(200, 200, 215)
-            };
-
-            for (int i = 0; i < textos.Length; i++)
-            {
-                var lbl = new Label
-                {
-                    Name = "lblLeyenda" + i,
-                    Text = "● " + textos[i],
-                    ForeColor = colores[i],
-                    Font = new Font("Segoe UI", 11, FontStyle.Bold),
-                    AutoSize = true,
-                    Location = new Point(280, 80 + i * 35)
-                };
-                pnlClintes.Controls.Add(lbl);
-                lbl.BringToFront();
-            }
-        }
 
         private void AjustarGanancias()
         {
@@ -90,6 +63,40 @@ namespace pryTesisVentas
                 tarjeta.Width = contenedor.ClientSize.Width - tarjeta.Margin.Horizontal;
                 tarjeta.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             }
+
+            //Seccion Clientes
+            Control cajaClientes = panel15;  
+
+            // El panel del círculo termina donde termina el de ganancias
+            int finGrafico = pnlClintes.Parent.PointToClient(
+                fondo.Parent.PointToScreen(new Point(fondo.Right, 0))).X;
+            pnlClintes.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnlClintes.Width = finGrafico - pnlClintes.Left;
+
+            // La caja de las 2 tarjetas copia la posición y el ancho de la de arriba
+            int x = cajaClientes.Parent.PointToClient(
+                contenedor.Parent.PointToScreen(contenedor.Location)).X;
+            cajaClientes.Dock = DockStyle.None;
+            cajaClientes.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            cajaClientes.AutoSize = false;
+            cajaClientes.MaximumSize = Size.Empty;
+            cajaClientes.SetBounds(x, cajaClientes.Top, contenedor.Width, cajaClientes.Height);
+
+            if (cajaClientes is TableLayoutPanel t && t.ColumnStyles.Count == 1)
+                t.ColumnStyles[0] = new ColumnStyle(SizeType.Percent, 100);
+
+            // Estira las 2 tarjetas
+            foreach (Control tarjeta in cajaClientes.Controls)
+            {
+                tarjeta.Dock = DockStyle.None;
+                tarjeta.AutoSize = false;
+                tarjeta.MaximumSize = Size.Empty;
+                tarjeta.Left = 0;
+                tarjeta.Width = cajaClientes.ClientSize.Width - tarjeta.Margin.Horizontal;
+                tarjeta.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            }
+
+
         }
 
         private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
@@ -175,7 +182,6 @@ namespace pryTesisVentas
 
             // Ancho suficiente para que entre la leyenda
             pnlClintes.Width = 500;
-            AgregarLeyendaClientes();
             this.BeginInvoke(new Action(AjustarGanancias));
         }
 
