@@ -105,8 +105,8 @@ namespace pryTesisVentas
         {
 
             bool esAdmin = frmIngresar.RolSesion == "Administrador";
-
             pnlEstadisticas.Visible = esAdmin;
+
             // Estilos estéticos de la grilla de ventas
             dgvVentas.DefaultCellStyle.ForeColor = Color.FromArgb(64, 64, 64);
             dgvVentas.ColumnHeadersDefaultCellStyle.ForeColor = Color.Gray;
@@ -115,28 +115,21 @@ namespace pryTesisVentas
             ConfigurarColumnasGrilla();
             CargarDatosDesdeBD();
 
-            //Funciones para graficos, Pedidos total, pendientes y cancelados
+            // Funciones para gráficos, pedidos totales, pendientes y cancelados
             ObtenerPedidosTotales();
             ObtenerPedidosPendientes();
             ObtenerPedidosCancelados();
-
-
-            // Cargar datos de la sesión del usuario abajo a la izquierda
-            btnUsuario.Text = NombreUsuario;
-            lblRol.Text = RolUsuario;
 
             // Control de permisos según Rol de usuario
             if (!_avisoMostrado && (RolUsuario == "Farmaceutica" || RolUsuario == "Empleado"))
             {
                 _avisoMostrado = true;
-                MessageBox.Show($"Sesión iniciada: {NombreUsuario} ({RolUsuario}). Acceso limitado a funciones de caja y mostrador.",
-                                "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    $"Sesión iniciada: {NombreUsuario} ({RolUsuario}). Acceso limitado a funciones de caja y mostrador.",
+                    "Información",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
-            else if (RolUsuario == "Administrador")
-            {
-            }
-
-            frmInicio_Resize(sender, e);
 
             using (var original = Properties.Resources.Inicio)
             {
@@ -147,15 +140,27 @@ namespace pryTesisVentas
                     g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                     g.SmoothingMode = SmoothingMode.HighQuality;
                     float escala = Math.Min((float)lado / original.Width, (float)lado / original.Height);
-                    float w = original.Width * escala, h = original.Height * escala;
+                    float w = original.Width * escala;
+                    float h = original.Height * escala;
                     g.DrawImage(original, (lado - w) / 2, (lado - h) / 2, w, h);
                 }
+
+                btninicio1.Image?.Dispose();
                 btninicio1.Image = bmp;
             }
+
             btninicio1.ImageAlign = ContentAlignment.MiddleLeft;
             btninicio1.TextImageRelation = TextImageRelation.Overlay;
             btninicio1.Padding = new Padding(0, 0, 0, 0);
+
+            if (!string.IsNullOrWhiteSpace(NombreUsuario) && NombreUsuario != "Usuario")
+            {
+                btnUsuario1.Text = NombreUsuario;
+            }
+
+            frmInicio_Resize(sender, e);
             this.BeginInvoke(new Action(AcomodarTarjetas));
+
         }
 
 

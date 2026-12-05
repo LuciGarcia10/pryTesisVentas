@@ -1023,7 +1023,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmPerfil";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmPerfil_FormClosed);
+
             this.Load += new System.EventHandler(this.FrmPerfil_Load);
             this.Resize += new System.EventHandler(this.FrmPerfil_Resize);
             this.pnlContenedorPrincipal.ResumeLayout(false);

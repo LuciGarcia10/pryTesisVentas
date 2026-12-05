@@ -62,11 +62,6 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.btninicio1 = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label10 = new System.Windows.Forms.Label();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
-            this.lblRol = new System.Windows.Forms.Label();
-            this.btnUsuario = new System.Windows.Forms.Button();
             this.lblDigitalFarma = new System.Windows.Forms.Label();
             this.pctLogo = new System.Windows.Forms.PictureBox();
             this.lblFlechaProductos = new System.Windows.Forms.Label();
@@ -127,8 +122,6 @@
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pctLogo)).BeginInit();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ptbBotonVentas)).BeginInit();
@@ -160,9 +153,10 @@
             cmbVentas.FormattingEnabled = true;
             cmbVentas.Items.AddRange(new object[] {
             "Ultimos 30 dias"});
-            cmbVentas.Location = new System.Drawing.Point(718, 12);
+            cmbVentas.Location = new System.Drawing.Point(638, 10);
+            cmbVentas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             cmbVentas.Name = "cmbVentas";
-            cmbVentas.Size = new System.Drawing.Size(146, 29);
+            cmbVentas.Size = new System.Drawing.Size(130, 25);
             cmbVentas.TabIndex = 12;
             // 
             // pnlContenedorPrincipal
@@ -176,13 +170,13 @@
             this.pnlContenedorPrincipal.Controls.Add(this.panel7);
             this.pnlContenedorPrincipal.Controls.Add(this.panel3);
             this.pnlContenedorPrincipal.Controls.Add(this.panel1);
-            this.pnlContenedorPrincipal.Controls.Add(this.panel2);
             this.pnlContenedorPrincipal.Controls.Add(this.lblDigitalFarma);
             this.pnlContenedorPrincipal.Controls.Add(this.pctLogo);
             this.pnlContenedorPrincipal.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlContenedorPrincipal.Location = new System.Drawing.Point(0, 0);
+            this.pnlContenedorPrincipal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlContenedorPrincipal.Name = "pnlContenedorPrincipal";
-            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 944);
+            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(259, 1102);
             this.pnlContenedorPrincipal.TabIndex = 11;
             // 
             // pnlEstadisticas
@@ -191,10 +185,11 @@
             this.pnlEstadisticas.Controls.Add(this.label4);
             this.pnlEstadisticas.Controls.Add(this.pictureBox12);
             this.pnlEstadisticas.Controls.Add(this.btnEstadisticas);
-            this.pnlEstadisticas.Location = new System.Drawing.Point(17, 600);
+            this.pnlEstadisticas.Location = new System.Drawing.Point(15, 480);
+            this.pnlEstadisticas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlEstadisticas.Name = "pnlEstadisticas";
-            this.pnlEstadisticas.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.pnlEstadisticas.Size = new System.Drawing.Size(242, 48);
+            this.pnlEstadisticas.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.pnlEstadisticas.Size = new System.Drawing.Size(215, 38);
             this.pnlEstadisticas.TabIndex = 54;
             // 
             // label4
@@ -202,18 +197,19 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.White;
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(208, 12);
+            this.label4.Location = new System.Drawing.Point(185, 10);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(18, 20);
+            this.label4.Size = new System.Drawing.Size(14, 16);
             this.label4.TabIndex = 39;
             this.label4.Text = ">";
             // 
             // pictureBox12
             // 
             this.pictureBox12.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox12.Image")));
-            this.pictureBox12.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox12.Location = new System.Drawing.Point(4, 5);
+            this.pictureBox12.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox12.Name = "pictureBox12";
-            this.pictureBox12.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox12.Size = new System.Drawing.Size(34, 27);
             this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox12.TabIndex = 38;
             this.pictureBox12.TabStop = false;
@@ -225,9 +221,10 @@
             this.btnEstadisticas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEstadisticas.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEstadisticas.ForeColor = System.Drawing.Color.Black;
-            this.btnEstadisticas.Location = new System.Drawing.Point(3, 3);
+            this.btnEstadisticas.Location = new System.Drawing.Point(3, 2);
+            this.btnEstadisticas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnEstadisticas.Name = "btnEstadisticas";
-            this.btnEstadisticas.Size = new System.Drawing.Size(236, 42);
+            this.btnEstadisticas.Size = new System.Drawing.Size(210, 34);
             this.btnEstadisticas.TabIndex = 34;
             this.btnEstadisticas.Text = "Estadisticas";
             this.btnEstadisticas.UseVisualStyleBackColor = false;
@@ -235,12 +232,13 @@
             // 
             // pnlUsuario
             // 
-            this.pnlUsuario.Controls.Add(this.label2);
             this.pnlUsuario.Controls.Add(this.pictureBox10);
+            this.pnlUsuario.Controls.Add(this.label2);
             this.pnlUsuario.Controls.Add(this.btnUsuario1);
-            this.pnlUsuario.Location = new System.Drawing.Point(3, 844);
+            this.pnlUsuario.Location = new System.Drawing.Point(3, 675);
+            this.pnlUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlUsuario.Name = "pnlUsuario";
-            this.pnlUsuario.Size = new System.Drawing.Size(288, 101);
+            this.pnlUsuario.Size = new System.Drawing.Size(256, 81);
             this.pnlUsuario.TabIndex = 52;
             // 
             // label2
@@ -249,9 +247,9 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label2.Location = new System.Drawing.Point(249, 39);
+            this.label2.Location = new System.Drawing.Point(221, 31);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(18, 20);
+            this.label2.Size = new System.Drawing.Size(14, 16);
             this.label2.TabIndex = 38;
             this.label2.Text = ">";
             // 
@@ -259,9 +257,11 @@
             // 
             this.pictureBox10.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.pictureBox10.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox10.Image")));
-            this.pictureBox10.Location = new System.Drawing.Point(24, 29);
+            this.pictureBox10.Location = new System.Drawing.Point(21, 23);
+            this.pictureBox10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox10.Name = "pictureBox10";
-            this.pictureBox10.Size = new System.Drawing.Size(53, 44);
+            this.pictureBox10.Padding = new System.Windows.Forms.Padding(72, 0, 0, 0);
+            this.pictureBox10.Size = new System.Drawing.Size(47, 35);
             this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox10.TabIndex = 39;
             this.pictureBox10.TabStop = false;
@@ -270,12 +270,14 @@
             // 
             this.btnUsuario1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.btnUsuario1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUsuario1.Location = new System.Drawing.Point(12, 9);
+            this.btnUsuario1.Location = new System.Drawing.Point(11, 7);
+            this.btnUsuario1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUsuario1.Name = "btnUsuario1";
-            this.btnUsuario1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 15);
-            this.btnUsuario1.Size = new System.Drawing.Size(273, 88);
+            this.btnUsuario1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 12);
+            this.btnUsuario1.Size = new System.Drawing.Size(243, 70);
             this.btnUsuario1.TabIndex = 40;
             this.btnUsuario1.Text = "Funes Garcia";
+            this.btnUsuario1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnUsuario1.UseVisualStyleBackColor = true;
             this.btnUsuario1.Click += new System.EventHandler(this.btnUsuario1_Click);
             // 
@@ -285,10 +287,11 @@
             this.panel10.Controls.Add(this.label9);
             this.panel10.Controls.Add(this.pictureBox8);
             this.panel10.Controls.Add(this.btnAyuda);
-            this.panel10.Location = new System.Drawing.Point(14, 534);
+            this.panel10.Location = new System.Drawing.Point(12, 427);
+            this.panel10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel10.Name = "panel10";
-            this.panel10.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel10.Size = new System.Drawing.Size(242, 48);
+            this.panel10.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel10.Size = new System.Drawing.Size(215, 38);
             this.panel10.TabIndex = 51;
             // 
             // label9
@@ -296,18 +299,19 @@
             this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.Color.White;
             this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(208, 12);
+            this.label9.Location = new System.Drawing.Point(185, 10);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(18, 20);
+            this.label9.Size = new System.Drawing.Size(14, 16);
             this.label9.TabIndex = 39;
             this.label9.Text = ">";
             // 
             // pictureBox8
             // 
             this.pictureBox8.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox8.Image")));
-            this.pictureBox8.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox8.Location = new System.Drawing.Point(4, 5);
+            this.pictureBox8.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox8.Size = new System.Drawing.Size(34, 27);
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox8.TabIndex = 38;
             this.pictureBox8.TabStop = false;
@@ -319,9 +323,10 @@
             this.btnAyuda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAyuda.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAyuda.ForeColor = System.Drawing.Color.Black;
-            this.btnAyuda.Location = new System.Drawing.Point(3, 3);
+            this.btnAyuda.Location = new System.Drawing.Point(3, 2);
+            this.btnAyuda.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAyuda.Name = "btnAyuda";
-            this.btnAyuda.Size = new System.Drawing.Size(236, 40);
+            this.btnAyuda.Size = new System.Drawing.Size(210, 32);
             this.btnAyuda.TabIndex = 34;
             this.btnAyuda.Text = "Ayuda";
             this.btnAyuda.UseVisualStyleBackColor = false;
@@ -333,10 +338,11 @@
             this.panel9.Controls.Add(this.label8);
             this.panel9.Controls.Add(this.pictureBox7);
             this.panel9.Controls.Add(this.btnClientes);
-            this.panel9.Location = new System.Drawing.Point(14, 458);
+            this.panel9.Location = new System.Drawing.Point(12, 366);
+            this.panel9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel9.Name = "panel9";
-            this.panel9.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel9.Size = new System.Drawing.Size(242, 48);
+            this.panel9.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel9.Size = new System.Drawing.Size(215, 38);
             this.panel9.TabIndex = 50;
             // 
             // label8
@@ -344,18 +350,19 @@
             this.label8.AutoSize = true;
             this.label8.BackColor = System.Drawing.Color.Transparent;
             this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label8.Location = new System.Drawing.Point(212, 12);
+            this.label8.Location = new System.Drawing.Point(188, 10);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(18, 20);
+            this.label8.Size = new System.Drawing.Size(14, 16);
             this.label8.TabIndex = 39;
             this.label8.Text = ">";
             // 
             // pictureBox7
             // 
             this.pictureBox7.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox7.Image")));
-            this.pictureBox7.Location = new System.Drawing.Point(4, 8);
+            this.pictureBox7.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox7.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox7.Size = new System.Drawing.Size(34, 27);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox7.TabIndex = 38;
             this.pictureBox7.TabStop = false;
@@ -367,9 +374,10 @@
             this.btnClientes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClientes.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClientes.ForeColor = System.Drawing.Color.Black;
-            this.btnClientes.Location = new System.Drawing.Point(3, 3);
+            this.btnClientes.Location = new System.Drawing.Point(3, 2);
+            this.btnClientes.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnClientes.Name = "btnClientes";
-            this.btnClientes.Size = new System.Drawing.Size(236, 40);
+            this.btnClientes.Size = new System.Drawing.Size(210, 32);
             this.btnClientes.TabIndex = 34;
             this.btnClientes.Text = "Clientes";
             this.btnClientes.UseVisualStyleBackColor = false;
@@ -381,10 +389,11 @@
             this.panel8.Controls.Add(this.label7);
             this.panel8.Controls.Add(this.pictureBox6);
             this.panel8.Controls.Add(this.btnProductos);
-            this.panel8.Location = new System.Drawing.Point(14, 385);
+            this.panel8.Location = new System.Drawing.Point(12, 308);
+            this.panel8.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel8.Name = "panel8";
-            this.panel8.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel8.Size = new System.Drawing.Size(242, 48);
+            this.panel8.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel8.Size = new System.Drawing.Size(215, 38);
             this.panel8.TabIndex = 49;
             // 
             // label7
@@ -392,18 +401,19 @@
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.Color.White;
             this.label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label7.Location = new System.Drawing.Point(212, 14);
+            this.label7.Location = new System.Drawing.Point(188, 11);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(18, 20);
+            this.label7.Size = new System.Drawing.Size(14, 16);
             this.label7.TabIndex = 39;
             this.label7.Text = ">";
             // 
             // pictureBox6
             // 
             this.pictureBox6.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox6.Image")));
-            this.pictureBox6.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox6.Location = new System.Drawing.Point(4, 5);
+            this.pictureBox6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox6.Size = new System.Drawing.Size(34, 27);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox6.TabIndex = 38;
             this.pictureBox6.TabStop = false;
@@ -415,9 +425,10 @@
             this.btnProductos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnProductos.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProductos.ForeColor = System.Drawing.Color.Black;
-            this.btnProductos.Location = new System.Drawing.Point(4, 3);
+            this.btnProductos.Location = new System.Drawing.Point(4, 2);
+            this.btnProductos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnProductos.Name = "btnProductos";
-            this.btnProductos.Size = new System.Drawing.Size(234, 40);
+            this.btnProductos.Size = new System.Drawing.Size(208, 32);
             this.btnProductos.TabIndex = 34;
             this.btnProductos.Text = "Productos";
             this.btnProductos.UseVisualStyleBackColor = false;
@@ -429,10 +440,11 @@
             this.panel7.Controls.Add(this.label6);
             this.panel7.Controls.Add(this.pictureBox5);
             this.panel7.Controls.Add(this.btnPedidos);
-            this.panel7.Location = new System.Drawing.Point(15, 305);
+            this.panel7.Location = new System.Drawing.Point(13, 244);
+            this.panel7.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel7.Name = "panel7";
-            this.panel7.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel7.Size = new System.Drawing.Size(242, 48);
+            this.panel7.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel7.Size = new System.Drawing.Size(215, 38);
             this.panel7.TabIndex = 48;
             // 
             // label6
@@ -440,18 +452,19 @@
             this.label6.AutoSize = true;
             this.label6.BackColor = System.Drawing.Color.White;
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(210, 12);
+            this.label6.Location = new System.Drawing.Point(187, 10);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(18, 20);
+            this.label6.Size = new System.Drawing.Size(14, 16);
             this.label6.TabIndex = 39;
             this.label6.Text = ">";
             // 
             // pictureBox5
             // 
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
-            this.pictureBox5.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox5.Location = new System.Drawing.Point(4, 5);
+            this.pictureBox5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox5.Size = new System.Drawing.Size(34, 27);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 38;
             this.pictureBox5.TabStop = false;
@@ -463,9 +476,10 @@
             this.btnPedidos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPedidos.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPedidos.ForeColor = System.Drawing.Color.Black;
-            this.btnPedidos.Location = new System.Drawing.Point(2, 3);
+            this.btnPedidos.Location = new System.Drawing.Point(2, 2);
+            this.btnPedidos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnPedidos.Name = "btnPedidos";
-            this.btnPedidos.Size = new System.Drawing.Size(236, 40);
+            this.btnPedidos.Size = new System.Drawing.Size(210, 32);
             this.btnPedidos.TabIndex = 34;
             this.btnPedidos.Text = "Pedidos";
             this.btnPedidos.UseVisualStyleBackColor = false;
@@ -477,18 +491,20 @@
             this.panel3.Controls.Add(this.pictureBox4);
             this.panel3.Controls.Add(this.label3);
             this.panel3.Controls.Add(this.btnventas1);
-            this.panel3.Location = new System.Drawing.Point(15, 222);
+            this.panel3.Location = new System.Drawing.Point(13, 178);
+            this.panel3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel3.Name = "panel3";
-            this.panel3.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel3.Size = new System.Drawing.Size(242, 48);
+            this.panel3.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel3.Size = new System.Drawing.Size(215, 38);
             this.panel3.TabIndex = 47;
             // 
             // pictureBox4
             // 
             this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
-            this.pictureBox4.Location = new System.Drawing.Point(4, 6);
+            this.pictureBox4.Location = new System.Drawing.Point(4, 5);
+            this.pictureBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(38, 34);
+            this.pictureBox4.Size = new System.Drawing.Size(34, 27);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox4.TabIndex = 38;
             this.pictureBox4.TabStop = false;
@@ -498,9 +514,9 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label3.Location = new System.Drawing.Point(208, 12);
+            this.label3.Location = new System.Drawing.Point(185, 10);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(18, 20);
+            this.label3.Size = new System.Drawing.Size(14, 16);
             this.label3.TabIndex = 37;
             this.label3.Text = ">";
             // 
@@ -511,9 +527,10 @@
             this.btnventas1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnventas1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnventas1.ForeColor = System.Drawing.Color.Black;
-            this.btnventas1.Location = new System.Drawing.Point(4, 3);
+            this.btnventas1.Location = new System.Drawing.Point(4, 2);
+            this.btnventas1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnventas1.Name = "btnventas1";
-            this.btnventas1.Size = new System.Drawing.Size(236, 40);
+            this.btnventas1.Size = new System.Drawing.Size(210, 32);
             this.btnventas1.TabIndex = 34;
             this.btnventas1.Text = "Ventas";
             this.btnventas1.UseVisualStyleBackColor = false;
@@ -524,10 +541,11 @@
             this.panel1.BackColor = System.Drawing.Color.Teal;
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.btninicio1);
-            this.panel1.Location = new System.Drawing.Point(14, 142);
+            this.panel1.Location = new System.Drawing.Point(12, 114);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel1.Size = new System.Drawing.Size(242, 48);
+            this.panel1.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.panel1.Size = new System.Drawing.Size(215, 38);
             this.panel1.TabIndex = 44;
             // 
             // label1
@@ -535,9 +553,9 @@
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Teal;
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(208, 12);
+            this.label1.Location = new System.Drawing.Point(185, 10);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 20);
+            this.label1.Size = new System.Drawing.Size(14, 16);
             this.label1.TabIndex = 37;
             this.label1.Text = ">";
             // 
@@ -550,72 +568,20 @@
             this.btninicio1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btninicio1.ForeColor = System.Drawing.Color.White;
             this.btninicio1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btninicio1.Location = new System.Drawing.Point(7, 3);
+            this.btninicio1.Location = new System.Drawing.Point(6, 2);
+            this.btninicio1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btninicio1.Name = "btninicio1";
-            this.btninicio1.Size = new System.Drawing.Size(236, 40);
+            this.btninicio1.Size = new System.Drawing.Size(210, 32);
             this.btninicio1.TabIndex = 34;
             this.btninicio1.Text = "Inicio";
             this.btninicio1.UseVisualStyleBackColor = false;
             // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.label10);
-            this.panel2.Controls.Add(this.pictureBox9);
-            this.panel2.Controls.Add(this.lblRol);
-            this.panel2.Controls.Add(this.btnUsuario);
-            this.panel2.Location = new System.Drawing.Point(3, 1274);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(288, 98);
-            this.panel2.TabIndex = 42;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(249, 38);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(18, 20);
-            this.label10.TabIndex = 38;
-            this.label10.Text = ">";
-            // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Location = new System.Drawing.Point(24, 29);
-            this.pictureBox9.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(38, 34);
-            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox9.TabIndex = 39;
-            this.pictureBox9.TabStop = false;
-            // 
-            // lblRol
-            // 
-            this.lblRol.AutoSize = true;
-            this.lblRol.BackColor = System.Drawing.Color.Transparent;
-            this.lblRol.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRol.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.lblRol.Location = new System.Drawing.Point(132, 95);
-            this.lblRol.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblRol.Name = "lblRol";
-            this.lblRol.Size = new System.Drawing.Size(120, 19);
-            this.lblRol.TabIndex = 1;
-            this.lblRol.Text = "Farmacia Cordoba";
-            // 
-            // btnUsuario
-            // 
-            this.btnUsuario.Location = new System.Drawing.Point(12, 5);
-            this.btnUsuario.Margin = new System.Windows.Forms.Padding(2);
-            this.btnUsuario.Name = "btnUsuario";
-            this.btnUsuario.Size = new System.Drawing.Size(273, 88);
-            this.btnUsuario.TabIndex = 40;
-            this.btnUsuario.Text = "Funes Garcia";
-            this.btnUsuario.UseVisualStyleBackColor = true;
-            // 
             // lblDigitalFarma
             // 
-            this.lblDigitalFarma.Location = new System.Drawing.Point(94, 38);
+            this.lblDigitalFarma.Location = new System.Drawing.Point(84, 30);
             this.lblDigitalFarma.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDigitalFarma.Name = "lblDigitalFarma";
-            this.lblDigitalFarma.Size = new System.Drawing.Size(164, 32);
+            this.lblDigitalFarma.Size = new System.Drawing.Size(146, 26);
             this.lblDigitalFarma.TabIndex = 33;
             this.lblDigitalFarma.Text = "DigitalFarma";
             // 
@@ -623,9 +589,10 @@
             // 
             this.pctLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pctLogo.Image = ((System.Drawing.Image)(resources.GetObject("pctLogo.Image")));
-            this.pctLogo.Location = new System.Drawing.Point(21, 18);
+            this.pctLogo.Location = new System.Drawing.Point(19, 14);
+            this.pctLogo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pctLogo.Name = "pctLogo";
-            this.pctLogo.Size = new System.Drawing.Size(72, 71);
+            this.pctLogo.Size = new System.Drawing.Size(64, 57);
             this.pctLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctLogo.TabIndex = 32;
             this.pctLogo.TabStop = false;
@@ -711,7 +678,7 @@
             this.lblInicio.Location = new System.Drawing.Point(139, 8);
             this.lblInicio.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblInicio.Name = "lblInicio";
-            this.lblInicio.Size = new System.Drawing.Size(18, 20);
+            this.lblInicio.Size = new System.Drawing.Size(14, 16);
             this.lblInicio.TabIndex = 37;
             this.lblInicio.Text = ">";
             // 
@@ -753,17 +720,19 @@
             this.pnlVentasdeProductos.Controls.Add(this.lblVentas);
             this.pnlVentasdeProductos.Controls.Add(this.dgvVentas);
             this.pnlVentasdeProductos.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlVentasdeProductos.Location = new System.Drawing.Point(321, 526);
+            this.pnlVentasdeProductos.Location = new System.Drawing.Point(285, 421);
+            this.pnlVentasdeProductos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlVentasdeProductos.Name = "pnlVentasdeProductos";
-            this.pnlVentasdeProductos.Size = new System.Drawing.Size(945, 405);
+            this.pnlVentasdeProductos.Size = new System.Drawing.Size(840, 671);
             this.pnlVentasdeProductos.TabIndex = 8;
             // 
             // ptbVentas
             // 
             this.ptbVentas.Image = ((System.Drawing.Image)(resources.GetObject("ptbVentas.Image")));
-            this.ptbVentas.Location = new System.Drawing.Point(10, 15);
+            this.ptbVentas.Location = new System.Drawing.Point(9, 12);
+            this.ptbVentas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ptbVentas.Name = "ptbVentas";
-            this.ptbVentas.Size = new System.Drawing.Size(39, 31);
+            this.ptbVentas.Size = new System.Drawing.Size(35, 25);
             this.ptbVentas.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.ptbVentas.TabIndex = 13;
             this.ptbVentas.TabStop = false;
@@ -772,9 +741,9 @@
             // 
             this.lblVentas.AutoSize = true;
             this.lblVentas.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVentas.Location = new System.Drawing.Point(56, 15);
+            this.lblVentas.Location = new System.Drawing.Point(50, 12);
             this.lblVentas.Name = "lblVentas";
-            this.lblVentas.Size = new System.Drawing.Size(248, 32);
+            this.lblVentas.Size = new System.Drawing.Size(205, 28);
             this.lblVentas.TabIndex = 0;
             this.lblVentas.Text = "Ventas de productos";
             // 
@@ -797,12 +766,13 @@
             this.VentasTotales});
             this.dgvVentas.EnableHeadersVisualStyles = false;
             this.dgvVentas.GridColor = System.Drawing.SystemColors.AppWorkspace;
-            this.dgvVentas.Location = new System.Drawing.Point(62, 60);
+            this.dgvVentas.Location = new System.Drawing.Point(55, 48);
+            this.dgvVentas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvVentas.Name = "dgvVentas";
             this.dgvVentas.RowHeadersVisible = false;
             this.dgvVentas.RowHeadersWidth = 62;
             this.dgvVentas.RowTemplate.Height = 70;
-            this.dgvVentas.Size = new System.Drawing.Size(854, 266);
+            this.dgvVentas.Size = new System.Drawing.Size(759, 560);
             this.dgvVentas.TabIndex = 11;
             // 
             // Productos
@@ -838,18 +808,20 @@
             this.panel11.Controls.Add(this.lblPedidosTotal);
             this.panel11.Controls.Add(this.label5);
             this.panel11.Controls.Add(this.lblPedidoT);
-            this.panel11.Location = new System.Drawing.Point(3, 3);
+            this.panel11.Location = new System.Drawing.Point(3, 2);
+            this.panel11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(309, 106);
+            this.panel11.Size = new System.Drawing.Size(274, 85);
             this.panel11.TabIndex = 12;
             // 
             // pcbPedidosTotales
             // 
             this.pcbPedidosTotales.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.pcbPedidosTotales.Image = ((System.Drawing.Image)(resources.GetObject("pcbPedidosTotales.Image")));
-            this.pcbPedidosTotales.Location = new System.Drawing.Point(11, 13);
+            this.pcbPedidosTotales.Location = new System.Drawing.Point(10, 10);
+            this.pcbPedidosTotales.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pcbPedidosTotales.Name = "pcbPedidosTotales";
-            this.pcbPedidosTotales.Size = new System.Drawing.Size(90, 82);
+            this.pcbPedidosTotales.Size = new System.Drawing.Size(80, 66);
             this.pcbPedidosTotales.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pcbPedidosTotales.TabIndex = 22;
             this.pcbPedidosTotales.TabStop = false;
@@ -859,19 +831,19 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.Teal;
-            this.label12.Location = new System.Drawing.Point(107, 61);
+            this.label12.Location = new System.Drawing.Point(95, 49);
             this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(152, 21);
+            this.label12.Size = new System.Drawing.Size(134, 19);
             this.label12.TabIndex = 5;
             this.label12.Text = "↓ 11% esta semana";
             // 
             // lblPedidosTotal
             // 
             this.lblPedidosTotal.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPedidosTotal.Location = new System.Drawing.Point(104, 32);
+            this.lblPedidosTotal.Location = new System.Drawing.Point(92, 26);
             this.lblPedidosTotal.Name = "lblPedidosTotal";
-            this.lblPedidosTotal.Size = new System.Drawing.Size(100, 38);
+            this.lblPedidosTotal.Size = new System.Drawing.Size(89, 30);
             this.lblPedidosTotal.TabIndex = 3;
             this.lblPedidosTotal.Text = "198";
             // 
@@ -880,18 +852,18 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.Teal;
-            this.label5.Location = new System.Drawing.Point(112, 69);
+            this.label5.Location = new System.Drawing.Point(100, 55);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(0, 21);
+            this.label5.Size = new System.Drawing.Size(0, 19);
             this.label5.TabIndex = 4;
             // 
             // lblPedidoT
             // 
             this.lblPedidoT.AutoSize = true;
             this.lblPedidoT.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPedidoT.Location = new System.Drawing.Point(106, 14);
+            this.lblPedidoT.Location = new System.Drawing.Point(94, 11);
             this.lblPedidoT.Name = "lblPedidoT";
-            this.lblPedidoT.Size = new System.Drawing.Size(102, 19);
+            this.lblPedidoT.Size = new System.Drawing.Size(89, 15);
             this.lblPedidoT.TabIndex = 1;
             this.lblPedidoT.Text = "Pedidos Totales";
             // 
@@ -904,9 +876,10 @@
             this.pnlBuscar.Controls.Add(this.txtBuscador);
             this.pnlBuscar.Controls.Add(this.ptbLupa);
             this.pnlBuscar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlBuscar.Location = new System.Drawing.Point(1038, 8);
+            this.pnlBuscar.Location = new System.Drawing.Point(923, 6);
+            this.pnlBuscar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlBuscar.Name = "pnlBuscar";
-            this.pnlBuscar.Size = new System.Drawing.Size(232, 32);
+            this.pnlBuscar.Size = new System.Drawing.Size(206, 26);
             this.pnlBuscar.TabIndex = 16;
             // 
             // lblBuscador
@@ -916,9 +889,9 @@
             this.lblBuscador.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.lblBuscador.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBuscador.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.lblBuscador.Location = new System.Drawing.Point(38, 8);
+            this.lblBuscador.Location = new System.Drawing.Point(34, 6);
             this.lblBuscador.Name = "lblBuscador";
-            this.lblBuscador.Size = new System.Drawing.Size(56, 21);
+            this.lblBuscador.Size = new System.Drawing.Size(49, 19);
             this.lblBuscador.TabIndex = 18;
             this.lblBuscador.Text = "Buscar";
             // 
@@ -928,9 +901,10 @@
             this.txtBuscador.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtBuscador.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBuscador.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.txtBuscador.Location = new System.Drawing.Point(40, 5);
+            this.txtBuscador.Location = new System.Drawing.Point(36, 4);
+            this.txtBuscador.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtBuscador.Name = "txtBuscador";
-            this.txtBuscador.Size = new System.Drawing.Size(126, 22);
+            this.txtBuscador.Size = new System.Drawing.Size(112, 18);
             this.txtBuscador.TabIndex = 9;
             this.txtBuscador.TextChanged += new System.EventHandler(this.txtBuscador_TextChanged);
             this.txtBuscador.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtBuscador_KeyDown);
@@ -939,8 +913,9 @@
             // 
             this.ptbLupa.Image = ((System.Drawing.Image)(resources.GetObject("ptbLupa.Image")));
             this.ptbLupa.Location = new System.Drawing.Point(2, 2);
+            this.ptbLupa.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ptbLupa.Name = "ptbLupa";
-            this.ptbLupa.Size = new System.Drawing.Size(32, 28);
+            this.ptbLupa.Size = new System.Drawing.Size(28, 22);
             this.ptbLupa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.ptbLupa.TabIndex = 11;
             this.ptbLupa.TabStop = false;
@@ -953,18 +928,19 @@
             this.panel13.Controls.Add(this.lblPorcentajeClientes);
             this.panel13.Controls.Add(this.lblPedidosPendientes);
             this.panel13.Controls.Add(this.pictureBox13);
-            this.panel13.Location = new System.Drawing.Point(318, 3);
+            this.panel13.Location = new System.Drawing.Point(283, 2);
+            this.panel13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(309, 106);
+            this.panel13.Size = new System.Drawing.Size(274, 85);
             this.panel13.TabIndex = 20;
             // 
             // lblNumPedidosPendientes
             // 
             this.lblNumPedidosPendientes.AutoSize = true;
             this.lblNumPedidosPendientes.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNumPedidosPendientes.Location = new System.Drawing.Point(106, 26);
+            this.lblNumPedidosPendientes.Location = new System.Drawing.Point(94, 21);
             this.lblNumPedidosPendientes.Name = "lblNumPedidosPendientes";
-            this.lblNumPedidosPendientes.Size = new System.Drawing.Size(33, 38);
+            this.lblNumPedidosPendientes.Size = new System.Drawing.Size(28, 32);
             this.lblNumPedidosPendientes.TabIndex = 5;
             this.lblNumPedidosPendientes.Text = "4";
             // 
@@ -973,9 +949,9 @@
             this.lblPorcentajeClientes.AutoSize = true;
             this.lblPorcentajeClientes.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPorcentajeClientes.ForeColor = System.Drawing.Color.Crimson;
-            this.lblPorcentajeClientes.Location = new System.Drawing.Point(106, 59);
+            this.lblPorcentajeClientes.Location = new System.Drawing.Point(94, 47);
             this.lblPorcentajeClientes.Name = "lblPorcentajeClientes";
-            this.lblPorcentajeClientes.Size = new System.Drawing.Size(115, 21);
+            this.lblPorcentajeClientes.Size = new System.Drawing.Size(102, 19);
             this.lblPorcentajeClientes.TabIndex = 4;
             this.lblPorcentajeClientes.Text = "↓ 2% este mes";
             // 
@@ -983,9 +959,9 @@
             // 
             this.lblPedidosPendientes.AutoSize = true;
             this.lblPedidosPendientes.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPedidosPendientes.Location = new System.Drawing.Point(106, 10);
+            this.lblPedidosPendientes.Location = new System.Drawing.Point(94, 8);
             this.lblPedidosPendientes.Name = "lblPedidosPendientes";
-            this.lblPedidosPendientes.Size = new System.Drawing.Size(127, 19);
+            this.lblPedidosPendientes.Size = new System.Drawing.Size(110, 15);
             this.lblPedidosPendientes.TabIndex = 1;
             this.lblPedidosPendientes.Text = "Pedidos pendientes";
             // 
@@ -993,9 +969,10 @@
             // 
             this.pictureBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.pictureBox13.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox13.Image")));
-            this.pictureBox13.Location = new System.Drawing.Point(9, 9);
+            this.pictureBox13.Location = new System.Drawing.Point(8, 7);
+            this.pictureBox13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox13.Name = "pictureBox13";
-            this.pictureBox13.Size = new System.Drawing.Size(97, 86);
+            this.pictureBox13.Size = new System.Drawing.Size(86, 69);
             this.pictureBox13.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox13.TabIndex = 0;
             this.pictureBox13.TabStop = false;
@@ -1008,9 +985,10 @@
             this.panel14.Controls.Add(this.lblNumPedidoscancelados);
             this.panel14.Controls.Add(this.lblPedidoscancelados);
             this.panel14.Controls.Add(this.pictureBox14);
-            this.panel14.Location = new System.Drawing.Point(633, 3);
+            this.panel14.Location = new System.Drawing.Point(563, 2);
+            this.panel14.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(310, 106);
+            this.panel14.Size = new System.Drawing.Size(276, 85);
             this.panel14.TabIndex = 21;
             // 
             // label11
@@ -1018,9 +996,9 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.Teal;
-            this.label11.Location = new System.Drawing.Point(104, 57);
+            this.label11.Location = new System.Drawing.Point(92, 46);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(152, 21);
+            this.label11.Size = new System.Drawing.Size(134, 19);
             this.label11.TabIndex = 7;
             this.label11.Text = "↑ 11% esta semana";
             // 
@@ -1028,9 +1006,9 @@
             // 
             this.lblNumPedidoscancelados.AutoSize = true;
             this.lblNumPedidoscancelados.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNumPedidoscancelados.Location = new System.Drawing.Point(105, 26);
+            this.lblNumPedidoscancelados.Location = new System.Drawing.Point(93, 21);
             this.lblNumPedidoscancelados.Name = "lblNumPedidoscancelados";
-            this.lblNumPedidoscancelados.Size = new System.Drawing.Size(33, 38);
+            this.lblNumPedidoscancelados.Size = new System.Drawing.Size(28, 32);
             this.lblNumPedidoscancelados.TabIndex = 6;
             this.lblNumPedidoscancelados.Text = "1";
             // 
@@ -1038,9 +1016,9 @@
             // 
             this.lblPedidoscancelados.AutoSize = true;
             this.lblPedidoscancelados.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPedidoscancelados.Location = new System.Drawing.Point(104, 7);
+            this.lblPedidoscancelados.Location = new System.Drawing.Point(92, 6);
             this.lblPedidoscancelados.Name = "lblPedidoscancelados";
-            this.lblPedidoscancelados.Size = new System.Drawing.Size(126, 19);
+            this.lblPedidoscancelados.Size = new System.Drawing.Size(111, 15);
             this.lblPedidoscancelados.TabIndex = 1;
             this.lblPedidoscancelados.Text = "Pedidos cancelados";
             // 
@@ -1048,9 +1026,10 @@
             // 
             this.pictureBox14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.pictureBox14.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox14.Image")));
-            this.pictureBox14.Location = new System.Drawing.Point(8, 10);
+            this.pictureBox14.Location = new System.Drawing.Point(7, 8);
+            this.pictureBox14.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox14.Name = "pictureBox14";
-            this.pictureBox14.Size = new System.Drawing.Size(93, 80);
+            this.pictureBox14.Size = new System.Drawing.Size(83, 64);
             this.pictureBox14.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox14.TabIndex = 0;
             this.pictureBox14.TabStop = false;
@@ -1066,21 +1045,22 @@
             this.tlpGraficos.Controls.Add(this.panel11, 0, 0);
             this.tlpGraficos.Controls.Add(this.panel13, 1, 0);
             this.tlpGraficos.Controls.Add(this.panel14, 2, 0);
-            this.tlpGraficos.Location = new System.Drawing.Point(319, 46);
+            this.tlpGraficos.Location = new System.Drawing.Point(284, 37);
+            this.tlpGraficos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tlpGraficos.Name = "tlpGraficos";
             this.tlpGraficos.RowCount = 1;
             this.tlpGraficos.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpGraficos.Size = new System.Drawing.Size(947, 112);
+            this.tlpGraficos.Size = new System.Drawing.Size(842, 90);
             this.tlpGraficos.TabIndex = 57;
             // 
             // pctCerrar
             // 
             this.pctCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
-            this.pctCerrar.Location = new System.Drawing.Point(1312, 8);
+            this.pctCerrar.Location = new System.Drawing.Point(1166, 6);
             this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.pctCerrar.Name = "pctCerrar";
-            this.pctCerrar.Size = new System.Drawing.Size(32, 28);
+            this.pctCerrar.Size = new System.Drawing.Size(28, 22);
             this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctCerrar.TabIndex = 56;
             this.pctCerrar.TabStop = false;
@@ -1092,9 +1072,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureBox11.BackColor = System.Drawing.Color.LightSeaGreen;
             this.pictureBox11.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox11.Image")));
-            this.pictureBox11.Location = new System.Drawing.Point(319, 165);
+            this.pictureBox11.Location = new System.Drawing.Point(284, 132);
+            this.pictureBox11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox11.Name = "pictureBox11";
-            this.pictureBox11.Size = new System.Drawing.Size(947, 355);
+            this.pictureBox11.Size = new System.Drawing.Size(842, 284);
             this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox11.TabIndex = 22;
             this.pictureBox11.TabStop = false;
@@ -1111,9 +1092,9 @@
             // 
             // frmInicio
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1350, 944);
+            this.ClientSize = new System.Drawing.Size(1200, 1102);
             this.Controls.Add(this.tlpGraficos);
             this.Controls.Add(this.pctCerrar);
             this.Controls.Add(this.pictureBox11);
@@ -1121,6 +1102,7 @@
             this.Controls.Add(this.pnlContenedorPrincipal);
             this.Controls.Add(this.pnlVentasdeProductos);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "frmInicio";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmInicio";
@@ -1151,9 +1133,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pctLogo)).EndInit();
             this.panel6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.ptbBotonVentas)).EndInit();
@@ -1205,11 +1184,6 @@
         private System.Windows.Forms.Button btnVentas;
         private System.Windows.Forms.PictureBox ptbBotonVentas;
         private System.Windows.Forms.PictureBox ptbBotonProductos;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.PictureBox pictureBox9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label lblRol;
-        private System.Windows.Forms.Button btnUsuario;
         private System.Windows.Forms.Label lblFlechaProductos;
         private System.Windows.Forms.Label lblDescri;
         private System.Windows.Forms.Panel panel1;

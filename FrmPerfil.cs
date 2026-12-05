@@ -767,12 +767,7 @@ namespace pryTesisVentas
             }
         }
 
-        private void FrmPerfil_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            // Si cierran la ventana directamente de la X de Windows, cerramos toda la aplicación
-            // para que no queden procesos "fantasma" corriendo de fondo.
-            Application.Exit();
-        }
+
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
