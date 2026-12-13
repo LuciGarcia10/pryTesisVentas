@@ -122,57 +122,7 @@ namespace pryTesisVentas
             }
         }
 
-        private void BtnCanalProveedor_Click(object sender, EventArgs e)
-        {
-            if (cmbProveedores.SelectedIndex == -1 || !(cmbProveedores.SelectedItem is DataRowView filaProv))
-            {
-                MessageBox.Show("Seleccioná un proveedor primero.", "DigitalFarma",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            string nombreProveedor = filaProv["Nombre"]?.ToString().Trim() ?? "Proveedor";
-            string canal = filaProv["Canal"]?.ToString().Trim() ?? "";
-
-            if (string.Equals(canal, "Web", StringComparison.OrdinalIgnoreCase))
-            {
-                string urlProveedor = filaProv["UrlWeb"]?.ToString().Trim() ?? "";
-                if (string.IsNullOrWhiteSpace(urlProveedor))
-                {
-                    MessageBox.Show($"'{nombreProveedor}' tiene canal Web pero no tiene URL cargada.",
-                        "DigitalFarma", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                FrmNavProveedor frmWeb = new FrmNavProveedor(nombreProveedor, urlProveedor);
-                frmWeb.Show();
-            }
-            else if (string.Equals(canal, "WhatsApp", StringComparison.OrdinalIgnoreCase))
-            {
-                string telefonoProveedor = filaProv["Telefono"]?.ToString().Trim() ?? "";
-                if (string.IsNullOrWhiteSpace(telefonoProveedor))
-                {
-                    MessageBox.Show($"'{nombreProveedor}' tiene canal WhatsApp pero no tiene teléfono cargado.",
-                        "DigitalFarma", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                int idProveedor = Convert.ToInt32(filaProv["IdProveedor"]);
-                string productoInicial = cmbProductos.SelectedIndex != -1 ? cmbProductos.Text.Trim() : "";
-
-                FrmPedidoWhatsApp frmWpp = new FrmPedidoWhatsApp(idProveedor, nombreProveedor, telefonoProveedor, productoInicial);
-                if (frmWpp.ShowDialog() == DialogResult.OK)
-                {
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("El proveedor seleccionado no tiene un canal válido configurado.",
-                    "DigitalFarma", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
+        
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -212,8 +162,10 @@ namespace pryTesisVentas
                     return;
                 }
 
-                var frmWeb = new FrmNavProveedor(nombreProveedor, urlProveedor);
-                frmWeb.Show();
+                using (var frmWeb = new FrmNavProveedor(nombreProveedor, urlProveedor))
+                {
+                    frmWeb.ShowDialog(this);
+                }
             }
             else if (string.Equals(canal, "WhatsApp", StringComparison.OrdinalIgnoreCase))
             {
@@ -225,9 +177,17 @@ namespace pryTesisVentas
                     return;
                 }
 
+                int idProveedor = Convert.ToInt32(filaProv["IdProveedor"]);
                 string productoInicial = cmbProductos.SelectedIndex != -1 ? cmbProductos.Text.Trim() : "";
-                var frmWpp = new FrmPedidoWhatsApp(nombreProveedor, telefonoProveedor, productoInicial);
-                frmWpp.ShowDialog();
+
+                using (var frmWpp = new FrmPedidoWhatsApp(idProveedor, nombreProveedor, telefonoProveedor, productoInicial))
+                {
+                    if (frmWpp.ShowDialog(this) == DialogResult.OK)
+                    {
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                }
             }
             else
             {

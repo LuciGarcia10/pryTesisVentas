@@ -46,7 +46,7 @@ namespace pryTesisVentas
                 frmIngresar.RolSesion = "Empleado";
                 frmIngresar.UsuarioSesion = "Valeria";
             }
-            // Puedes agregar más roles aquí usando otros 'else if'
+          
             // Si el rolUsuario cambió, significa que las credenciales son correctas
             if (rolUsuario != "")
             {
@@ -72,7 +72,7 @@ namespace pryTesisVentas
             }
             else
             {
-                // Requerimiento 17.1: Mostrar mensaje si son incorrectos 
+                
                 MessageBox.Show("Mail o contraseña incorrectos");
 
             }
