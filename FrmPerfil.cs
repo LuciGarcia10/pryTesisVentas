@@ -41,18 +41,17 @@ namespace pryTesisVentas
 
         private void FrmPerfil_Load(object sender, EventArgs e)
         {
-            // Configurar contraseñas ocultas inicialmente
             txtContraActual.PasswordChar = '●';
             txtContraNueva.PasswordChar = '●';
-            string usuarioLogueado = !string.IsNullOrEmpty(frmIngresar.UsuarioSesion) ? frmIngresar.UsuarioSesion : "Valeria.Admin";
-            // Cargar datos de prueba para la grilla de control de permisos
+
+            string usuarioLogueado = !string.IsNullOrWhiteSpace(frmIngresar.UsuarioSesion)
+                ? frmIngresar.UsuarioSesion.Trim()
+                : "Valeria";
+
+            CargarDatosUsuarioPorNombre(usuarioLogueado);
             CargarGrillaUsuarios();
             AcomodarTarjetaDatosPersonales();
-            VerificarPermisosUsuario();
-            if (pnlEstadisticas != null)
-            {
-                pnlEstadisticas.Visible = (frmIngresar.RolSesion == "Administrador");
-            }
+            VerificarPermisosUsuario(usuarioLogueado);
 
             using (var original = Properties.Resources.Perfil)
             {
@@ -71,6 +70,60 @@ namespace pryTesisVentas
             btnUsuario.ImageAlign = ContentAlignment.MiddleLeft;
             btnUsuario.TextImageRelation = TextImageRelation.Overlay;
             btnUsuario.Padding = new Padding(0, 0, 0, 0);
+        }
+
+        private bool usuarioEsAdmin = false;
+        private void VerificarPermisosUsuario(string nombreUsuarioSesion)
+        {
+            bool esAdmin = false;
+
+            if (!string.IsNullOrWhiteSpace(frmIngresar.RolSesion))
+            {
+                esAdmin = frmIngresar.RolSesion.Trim().ToLower().Contains("admin");
+            }
+
+            if (!esAdmin && !string.IsNullOrWhiteSpace(nombreUsuarioSesion))
+            {
+                string query = @"SELECT R.nombre_rol
+                         FROM Usuarios U
+                         INNER JOIN Roles R ON U.id_rol = R.id_rol
+                         WHERE LTRIM(RTRIM(U.nombre)) = @NombreUsuario";
+
+                try
+                {
+                    using (SqlConnection conexion = new SqlConnection(cadenaConexion))
+                    using (SqlCommand comando = new SqlCommand(query, conexion))
+                    {
+                        comando.Parameters.AddWithValue("@NombreUsuario", nombreUsuarioSesion.Trim());
+                        conexion.Open();
+                        object resultado = comando.ExecuteScalar();
+
+                        if (resultado != null && resultado != DBNull.Value)
+                        {
+                            esAdmin = resultado.ToString().Trim().ToLower().Contains("admin");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al comprobar permisos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+
+            usuarioEsAdmin = esAdmin;
+
+            if (btnEstadisticas != null)
+                btnEstadisticas.Visible = esAdmin;
+
+            if (pnlEstadisticas != null)
+                pnlEstadisticas.Visible = esAdmin;
+
+            // Oculta toda la tarjeta blanca de "Permisos de cuentas"
+            if (DgvPermisos.Parent != null)
+                DgvPermisos.Parent.Visible = esAdmin;
+
+            // Reacomoda la tarjeta de Datos Personales (la centra si no es admin)
+            AcomodarTarjetaDatosPersonales();
         }
 
         private void ConfigurarEstilosExclusivos()
@@ -125,10 +178,37 @@ namespace pryTesisVentas
             DgvPermisos.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 240, 235);
             DgvPermisos.DefaultCellStyle.SelectionForeColor = Color.FromArgb(0, 70, 60); // Texto verde oscuro al marcar la fila
         }
+
+        private int? leftOriginalPanel = null;
+
         private void AcomodarTarjetaDatosPersonales()
         {
             Control panel = PctFotoPerfil.Parent;
             if (panel == null) return;
+
+            // Guardamos la posición original del diseñador la primera vez
+            if (leftOriginalPanel == null)
+            {
+                leftOriginalPanel = panel.Left;
+            }
+
+            if (!usuarioEsAdmin && panel.Parent != null)
+            {
+                int inicioArea = 0;
+                foreach (Control c in panel.Parent.Controls)
+                {
+                    if (c.Dock == DockStyle.Left && c.Visible)
+                        inicioArea = Math.Max(inicioArea, c.Right);
+                }
+
+                int anchoDisponible = panel.Parent.ClientSize.Width - inicioArea;
+                panel.Left = inicioArea + Math.Max(0, (anchoDisponible - panel.Width) / 2);
+            }
+            else if (leftOriginalPanel.HasValue)
+            {
+                // Si es Administrador, vuelve a su posición original junto al panel de permisos
+                panel.Left = leftOriginalPanel.Value;
+            }
 
             int anchoPanel = panel.ClientSize.Width;
             int altoPanel = panel.ClientSize.Height;
@@ -147,7 +227,7 @@ namespace pryTesisVentas
             txtContraActual.Width = anchoCampos;
             txtContraActual.Left = posXCentrada;
 
-            txtContraNueva.Width = anchoCampos - 35; 
+            txtContraNueva.Width = anchoCampos - 35;
             txtContraNueva.Left = posXCentrada;
             BtnVerContra.Left = txtContraNueva.Right + 5;
 
@@ -324,57 +404,7 @@ namespace pryTesisVentas
                 MessageBox.Show("Error al cargar la tabla de permisos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void VerificarPermisosUsuario()
-        {
-            // Consulta directa a la base de datos uniendo Usuarios y Roles
-            string query = @"SELECT R.nombre_rol 
-                     FROM Usuarios U 
-                     INNER JOIN Roles R ON U.id_rol = R.id_rol 
-                     WHERE U.nombre = @NombreUsuario";
-
-            try
-            {
-                using (SqlConnection conexion = new SqlConnection(cadenaConexion))
-                {
-                    using (SqlCommand comando = new SqlCommand(query, conexion))
-                    {
-                        // Toma el nombre que figura actualmente en el formulario
-                        comando.Parameters.AddWithValue("@NombreUsuario", txtUsuario.Text.Trim());
-
-                        conexion.Open();
-                        object resultado = comando.ExecuteScalar();
-
-                        if (resultado != null)
-                        {
-                            string rol = resultado.ToString().ToLower();
-
-                            // Si el rol NO contiene "admin", aplicamos las restricciones
-                            if (!rol.Contains("admin"))
-                            {
-                                // 1. Ocultar el botón de estadísticas del menú lateral
-                                btnEstadisticas.Visible = false;
-
-                                // 2. Ocultar la grilla de permisos de la derecha para que no edite otros roles
-                                DgvPermisos.Visible = false;
-                                TxtBuscarU.Visible = false;
-                            }
-                            else
-                            {
-                                // Si es administrador, tiene acceso completo
-                                btnEstadisticas.Visible = true;
-                                DgvPermisos.Visible = true;
-                                TxtBuscarU.Visible = true;
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al comprobar permisos: " + ex.Message);
-            }
-        }
-
+        
         private void CargarDatosUsuarioPorNombre(string nombreUsuario)
         {
             string query = "SELECT id_usuario, nombre, mail, legajo, telefono, contrasenia, foto FROM Usuarios WHERE nombre = @Nombre";

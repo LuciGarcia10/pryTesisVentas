@@ -24,57 +24,74 @@ namespace pryTesisVentas
         {
             string mailIngresado = txtMail.Text.Trim();
             string contraIngresada = txtContra.Text.Trim();
-            // Requerimiento: Verificar que los campos no estén vacíos
-            if (string.IsNullOrEmpty(txtMail.Text) || string.IsNullOrEmpty(txtContra.Text) || txtMail.Text == "Mail" || txtContra.Text == "Contraseña")
+
+            if (string.IsNullOrWhiteSpace(mailIngresado) || string.IsNullOrWhiteSpace(contraIngresada) ||
+                mailIngresado == "Mail" || contraIngresada == "Contraseña")
             {
                 MessageBox.Show("Por favor, complete todos los campos.");
                 return;
             }
-            // Variable para guardar el rol que inició sesión
-            string rolUsuario = "";
-            // Validación de credenciales para ADMINISTRADOR
-            if (txtMail.Text == "admin.digitalfarma@gmail.com" && txtContra.Text == "1234")
+
+            string usuarioEncontrado = "";
+            string rolEncontrado = "";
+
+            string query = @"SELECT TOP 1 U.nombre, R.nombre_rol
+                     FROM Usuarios U
+                     INNER JOIN Roles R ON U.id_rol = R.id_rol
+                     WHERE LOWER(LTRIM(RTRIM(U.mail))) = LOWER(@Mail)
+                       AND U.contrasenia = @Contra
+                       AND U.activo = 1";
+
+            try
             {
-                rolUsuario = "Administrador";
-                frmIngresar.RolSesion = "Administrador";
-                frmIngresar.UsuarioSesion = "Administrador";
+                using (SqlConnection conexion = new SqlConnection(clsConsultas.cadena))
+                using (SqlCommand comando = new SqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@Mail", mailIngresado);
+                    comando.Parameters.AddWithValue("@Contra", contraIngresada);
+
+                    conexion.Open();
+                    using (SqlDataReader lector = comando.ExecuteReader())
+                    {
+                        if (lector.Read())
+                        {
+                            usuarioEncontrado = lector["nombre"].ToString().Trim();
+                            rolEncontrado = lector["nombre_rol"].ToString().Trim();
+                        }
+                    }
+                }
             }
-            //NUEVO ROL: Validación de credenciales para EMPLEADO/VENDEDOR
-            else if (txtMail.Text == "valeria.digitalfarma@gmail.com" && txtContra.Text == "5678")
+            catch (Exception ex)
             {
-                rolUsuario = "Empleado";
-                frmIngresar.RolSesion = "Empleado";
-                frmIngresar.UsuarioSesion = "Valeria";
+                MessageBox.Show("Error al validar el usuario en la base de datos: " + ex.Message,
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            // Puedes agregar más roles aquí usando otros 'else if'
-            // Si el rolUsuario cambió, significa que las credenciales son correctas
-            if (rolUsuario != "")
+
+            if (!string.IsNullOrEmpty(usuarioEncontrado) && !string.IsNullOrEmpty(rolEncontrado))
             {
+                frmIngresar.UsuarioSesion = usuarioEncontrado;
+                frmIngresar.RolSesion = rolEncontrado;
+
                 if (chkRecordar.Checked)
                 {
-                    // Guardamos el mail ingresado y activamos el estado en la memoria del disco
                     Properties.Settings.Default.UsuarioRecordado = mailIngresado;
                     Properties.Settings.Default.RecordarCredenciales = true;
                 }
                 else
                 {
-                    // Si entraron bien pero desmarcaron el botón, borramos el recuerdo
                     Properties.Settings.Default.UsuarioRecordado = string.Empty;
                     Properties.Settings.Default.RecordarCredenciales = false;
                 }
-                // Impactamos el guardado de manera física
                 Properties.Settings.Default.Save();
 
                 frmInicio frm = new frmInicio();
                 frm.Show();
-
                 this.Hide();
             }
             else
             {
-                // Requerimiento 17.1: Mostrar mensaje si son incorrectos 
                 MessageBox.Show("Mail o contraseña incorrectos");
-
             }
         }
 
