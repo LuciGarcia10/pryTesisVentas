@@ -53,7 +53,7 @@
             this.lblDetallePedido.Location = new System.Drawing.Point(38, 15);
             this.lblDetallePedido.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblDetallePedido.Name = "lblDetallePedido";
-            this.lblDetallePedido.Size = new System.Drawing.Size(150, 28);
+            this.lblDetallePedido.Size = new System.Drawing.Size(99, 17);
             this.lblDetallePedido.TabIndex = 0;
             this.lblDetallePedido.Text = "Detalle Pedido";
             // 
@@ -64,7 +64,7 @@
             this.lblNPedido.Location = new System.Drawing.Point(223, 55);
             this.lblNPedido.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNPedido.Name = "lblNPedido";
-            this.lblNPedido.Size = new System.Drawing.Size(87, 25);
+            this.lblNPedido.Size = new System.Drawing.Size(58, 15);
             this.lblNPedido.TabIndex = 1;
             this.lblNPedido.Text = "N°Pedido";
             // 
@@ -135,7 +135,7 @@
             this.lblPrecioTotal.Location = new System.Drawing.Point(322, 356);
             this.lblPrecioTotal.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPrecioTotal.Name = "lblPrecioTotal";
-            this.lblPrecioTotal.Size = new System.Drawing.Size(95, 21);
+            this.lblPrecioTotal.Size = new System.Drawing.Size(66, 13);
             this.lblPrecioTotal.TabIndex = 5;
             this.lblPrecioTotal.Text = "Precio Total";
             this.lblPrecioTotal.Click += new System.EventHandler(this.lblPrecioTotal_Click);
@@ -144,11 +144,12 @@
             // 
             this.txtPrecioTotal.BackColor = System.Drawing.Color.White;
             this.txtPrecioTotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPrecioTotal.Location = new System.Drawing.Point(401, 354);
+            this.txtPrecioTotal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPrecioTotal.Location = new System.Drawing.Point(392, 351);
             this.txtPrecioTotal.Margin = new System.Windows.Forms.Padding(2);
             this.txtPrecioTotal.Name = "txtPrecioTotal";
             this.txtPrecioTotal.ReadOnly = true;
-            this.txtPrecioTotal.Size = new System.Drawing.Size(126, 29);
+            this.txtPrecioTotal.Size = new System.Drawing.Size(126, 25);
             this.txtPrecioTotal.TabIndex = 6;
             this.txtPrecioTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtPrecioTotal.TextChanged += new System.EventHandler(this.txtPrecioTotal_TextChanged);
@@ -178,7 +179,7 @@
             // 
             // frmDetallePedido
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.ClientSize = new System.Drawing.Size(537, 393);
