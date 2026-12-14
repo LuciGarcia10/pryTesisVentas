@@ -186,7 +186,6 @@ namespace pryTesisVentas
             Control panel = PctFotoPerfil.Parent;
             if (panel == null) return;
 
-            // Guardamos la posición original del diseñador la primera vez
             if (leftOriginalPanel == null)
             {
                 leftOriginalPanel = panel.Left;
@@ -206,7 +205,6 @@ namespace pryTesisVentas
             }
             else if (leftOriginalPanel.HasValue)
             {
-                // Si es Administrador, vuelve a su posición original junto al panel de permisos
                 panel.Left = leftOriginalPanel.Value;
             }
 
@@ -613,42 +611,46 @@ namespace pryTesisVentas
 
         private void LinkCerrarSesion_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            // Mostrar el cuadro de diálogo de confirmación
-            DialogResult res = MessageBox.Show(
-                "¿Está seguro de que desea cerrar la sesión actual?",
-                "Cerrar Sesión",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            );
+             DialogResult res = MessageBox.Show(
+             "¿Está seguro de que desea cerrar la sesión actual?",
+             "Cerrar Sesión",
+             MessageBoxButtons.YesNo,
+             MessageBoxIcon.Question
+              );
 
             if (res == DialogResult.Yes)
             {
-                // Ocultamos la pantalla actual (FrmPerfil)
-                this.Hide();
+                // Limpiamos los datos de la sesión actual
+                frmIngresar.UsuarioSesion = "";
+                frmIngresar.RolSesion = "";
 
-                // Buscamos si el formulario de Login ya está creado en la memoria de la app
-                Form loginAbierto = Application.OpenForms["FrmLogin"];
+                // Buscamos si frmIngresar ya existe abierto
+                Form ingresoAbierto = Application.OpenForms["frmIngresar"];
 
-                if (loginAbierto != null)
+                if (ingresoAbierto != null)
                 {
-                    // Si el Login ya existía de antes en segundo plano, lo volvemos a mostrar y limpiamos sus campos
-                    loginAbierto.Show();
+                    if (ingresoAbierto.Controls["txtMail"] != null)
+                    {
+                        ingresoAbierto.Controls["txtMail"].Text = "Mail";
+                        ingresoAbierto.Controls["txtMail"].ForeColor = Color.Gray;
+                    }
 
-                    // Opcional: si querés borrar lo que el usuario anterior escribió en el login
-                    if (loginAbierto.Controls["txtUsuario"] != null)
-                        loginAbierto.Controls["txtUsuario"].Text = "";
-                    if (loginAbierto.Controls["txtContrasena"] != null)
-                        loginAbierto.Controls["txtContrasena"].Text = "";
+                    if (ingresoAbierto.Controls["txtContra"] != null)
+                    {
+                        ingresoAbierto.Controls["txtContra"].Text = "Contraseña";
+                        ingresoAbierto.Controls["txtContra"].ForeColor = Color.Gray;
+                        ((TextBox)ingresoAbierto.Controls["txtContra"]).PasswordChar = '\0';
+                    }
+
+                    ingresoAbierto.Show();
+                    ingresoAbierto.BringToFront();
                 }
                 else
                 {
-                    // Si por alguna razón se había cerrado por completo, creamos uno nuevo
-                    // (Reemplazá "FrmLogin" por el nombre exacto de tu formulario de Login)
-                    frmLogin frmLogin = new frmLogin();
-                    frmLogin.Show();
+                    frmIngresar frm = new frmIngresar();
+                    frm.Show();
                 }
 
-                // Cerramos definitivamente esta pantalla de Perfil para liberar memoria
                 this.Close();
             }
         }
@@ -683,14 +685,7 @@ namespace pryTesisVentas
             }
         }
 
-        // Clase para ver la grilla de control del Administrador
-        //public class clsUsuarioSimulado
-        //{
-        //    public string Usuario { get; set; }
-        //    public string Rol { get; set; }
-        //    public string Estado { get; set; }
-        //}
-
+        
         private void TxtBuscarU_Enter(object sender, EventArgs e)
         {
             if (TxtBuscarU.Text == "Buscar usuarios...")

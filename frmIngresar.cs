@@ -39,7 +39,7 @@ namespace pryTesisVentas
                      FROM Usuarios U
                      INNER JOIN Roles R ON U.id_rol = R.id_rol
                      WHERE LOWER(LTRIM(RTRIM(U.mail))) = LOWER(@Mail)
-                       AND U.contrasenia = @Contra
+                       AND LTRIM(RTRIM(U.contrasenia)) = @Contra
                        AND U.activo = 1";
 
             try
@@ -106,7 +106,7 @@ namespace pryTesisVentas
             this.Hide();
         }
 
-        private void txtMail_Enter(object sender, EventArgs e)// LÓGICA PARA MAIL (Agregá estos eventos en el rayito del diseñador)
+        private void txtMail_Enter(object sender, EventArgs e)
         {
             if (txtMail.Text == "Mail")
             {
@@ -159,7 +159,7 @@ namespace pryTesisVentas
             if (Properties.Settings.Default.RecordarCredenciales)
             {
                 txtMail.Text = Properties.Settings.Default.UsuarioRecordado;
-                txtMail.ForeColor = Color.Black; // Le cambiamos el color a negro porque ya no es el placeholder gris
+                txtMail.ForeColor = Color.Black; 
                 chkRecordar.Checked = true;
 
                 // Le damos el foco directo a la contraseña para que solo tengan que tipear el número
@@ -176,7 +176,7 @@ namespace pryTesisVentas
         private void frmIngresar_Resize(object sender, EventArgs e)
         {
             // Obtiene el límite donde comienza el panel verde de la derecha
-            int anchoZonaBlanca = pnlIngresar.Left; // Ajusta 'pnlVerde' al nombre de tu panel derecho
+            int anchoZonaBlanca = pnlIngresar.Left; 
 
             // Centra pnlLogin horizontalmente en el área blanca y verticalmente en el formulario
             pnlIngresa.Left = (anchoZonaBlanca - pnlIngresa.Width) / 2;
