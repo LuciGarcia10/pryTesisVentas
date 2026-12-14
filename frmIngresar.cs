@@ -32,10 +32,11 @@ namespace pryTesisVentas
                 return;
             }
 
+            int? idUsuarioEncontrado = null;
             string usuarioEncontrado = "";
             string rolEncontrado = "";
 
-            string query = @"SELECT TOP 1 U.nombre, R.nombre_rol
+            string query = @"SELECT TOP 1 U.id_usuario, U.nombre, R.nombre_rol
                      FROM Usuarios U
                      INNER JOIN Roles R ON U.id_rol = R.id_rol
                      WHERE LOWER(LTRIM(RTRIM(U.mail))) = LOWER(@Mail)
@@ -47,14 +48,17 @@ namespace pryTesisVentas
                 using (SqlConnection conexion = new SqlConnection(clsConsultas.cadena))
                 using (SqlCommand comando = new SqlCommand(query, conexion))
                 {
-                    comando.Parameters.AddWithValue("@Mail", mailIngresado);
-                    comando.Parameters.AddWithValue("@Contra", contraIngresada);
+                    comando.Parameters.Add("@Mail", SqlDbType.VarChar, 150).Value = mailIngresado;
+                    comando.Parameters.Add("@Contra", SqlDbType.VarChar, 150).Value = contraIngresada;
 
                     conexion.Open();
                     using (SqlDataReader lector = comando.ExecuteReader())
                     {
                         if (lector.Read())
                         {
+                            if (lector["id_usuario"] != DBNull.Value)
+                                idUsuarioEncontrado = Convert.ToInt32(lector["id_usuario"]);
+
                             usuarioEncontrado = lector["nombre"].ToString().Trim();
                             rolEncontrado = lector["nombre_rol"].ToString().Trim();
                         }
@@ -70,8 +74,19 @@ namespace pryTesisVentas
 
             if (!string.IsNullOrEmpty(usuarioEncontrado) && !string.IsNullOrEmpty(rolEncontrado))
             {
+                ClsSesionActual.IniciarSesion(idUsuarioEncontrado ?? 0, usuarioEncontrado, rolEncontrado);
+
                 frmIngresar.UsuarioSesion = usuarioEncontrado;
                 frmIngresar.RolSesion = rolEncontrado;
+
+                ClsAuditoria.Registrar(
+                    clsConsultas.cadena,
+                    modulo: "Login",
+                    accion: "LOGIN_OK",
+                    entidad: "Usuario",
+                    idRegistro: idUsuarioEncontrado?.ToString(),
+                    detalle: $"Acceso exitoso ({mailIngresado}) - Rol: {rolEncontrado}"
+                );
 
                 if (chkRecordar.Checked)
                 {
@@ -91,6 +106,15 @@ namespace pryTesisVentas
             }
             else
             {
+                ClsAuditoria.Registrar(
+                    clsConsultas.cadena,
+                    modulo: "Login",
+                    accion: "LOGIN_FALLIDO",
+                    entidad: "Usuario",
+                    idRegistro: null,
+                    detalle: $"Intento fallido para el mail: '{mailIngresado}'"
+                );
+
                 MessageBox.Show("Mail o contraseña incorrectos");
             }
         }
@@ -99,10 +123,8 @@ namespace pryTesisVentas
         {
             frmLogin registro = new frmLogin();
 
-            // Mostrar el registro
             registro.Show();
 
-            // Ocultar el formulario actual de ingreso
             this.Hide();
         }
 
