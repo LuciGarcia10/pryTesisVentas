@@ -23,7 +23,7 @@ namespace pryTesisVentas
 
         private void frmCambiarRol_Load(object sender, EventArgs e)
         {
-            // Centra el cartel en el medio de la pantalla principal
+            // CentraR el cartel en el medio de la pantalla principal
             this.StartPosition = FormStartPosition.CenterParent;
             // Evita que el usuario maximice o deforme el tamaño de la ventanita
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -61,7 +61,7 @@ namespace pryTesisVentas
             dtEstado.Columns.Add("Texto");
             dtEstado.Columns.Add("Valor", typeof(int));
 
-            // 1 para Activo, 0 para Inactivo (calza con el BIT de tu BD)
+            // 1 para Activo, 0 para Inactivo
             dtEstado.Rows.Add("Activo", 1);
             dtEstado.Rows.Add("Inactivo", 0);
 
@@ -123,7 +123,6 @@ namespace pryTesisVentas
                 {
                     using (SqlCommand comando = new SqlCommand(query, conexion))
                     {
-                        // Casteo explícito a int para asegurar el tipo de dato en SQL Server
                         comando.Parameters.AddWithValue("@IdRol", Convert.ToInt32(cmbRoles.SelectedValue));
                         comando.Parameters.AddWithValue("@Activo", Convert.ToInt32(cmbEstado.SelectedValue));
                         comando.Parameters.AddWithValue("@IdUsuario", idUsuarioSeleccionado);
@@ -134,7 +133,7 @@ namespace pryTesisVentas
                         if (filas > 0)
                         {
                             MessageBox.Show("¡Permisos y rol actualizados correctamente!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            this.DialogResult = DialogResult.OK; // Esto avisa a FrmPerfil que refresque la grilla
+                            this.DialogResult = DialogResult.OK; // Esto avisa a FrmPerfil que actualice la grilla
                             this.Close();
                         }
                         else
@@ -152,7 +151,7 @@ namespace pryTesisVentas
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            // Cierra el formulario emergente indicando que se canceló la operación
+            // Cierra el formulario emergente indicando que se cancelo la operación
             this.DialogResult = DialogResult.Cancel;
             this.Close();
         }

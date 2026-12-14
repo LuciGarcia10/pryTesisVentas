@@ -120,6 +120,12 @@
     <Compile Include="clsPedido.cs" />
     <Compile Include="ClsSesionActual.cs" />
     <Compile Include="ClsUsuario.cs" />
+    <Compile Include="FrmAuditorias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAuditorias.Designer.cs">
+      <DependentUpon>FrmAuditorias.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmAñadirProducto.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -167,6 +173,12 @@
     </Compile>
     <Compile Include="frmEstadisticas.Designer.cs">
       <DependentUpon>frmEstadisticas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmFiltroAuditorias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmFiltroAuditorias.Designer.cs">
+      <DependentUpon>FrmFiltroAuditorias.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmFiltroClientes.cs">
       <SubType>Form</SubType>
@@ -279,6 +291,9 @@
     <Compile Include="Producto.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmAuditorias.resx">
+      <DependentUpon>FrmAuditorias.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAñadirProducto.resx">
       <DependentUpon>frmAñadirProducto.cs</DependentUpon>
     </EmbeddedResource>
@@ -303,6 +318,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmEstadisticas.resx">
       <DependentUpon>frmEstadisticas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmFiltroAuditorias.resx">
+      <DependentUpon>FrmFiltroAuditorias.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmFiltroClientes.resx">
       <DependentUpon>FrmFiltroClientes.cs</DependentUpon>

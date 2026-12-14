@@ -33,7 +33,7 @@ namespace pryTesisVentas
 
         private void btnAñadiraCompras_Click(object sender, EventArgs e)
         {
-            // 1. Validar cantidad
+            //Validamos la cantidad
             int cantidad = (int)numCantidad.Value;
             if (cantidad <= 0)
             {
@@ -41,7 +41,7 @@ namespace pryTesisVentas
                 return;
             }
 
-            // 2. Obtener el producto (Simulado o desde tu buscador)
+            //Obtenemos el producto
             string nombreProducto = txtBuscar.Text;
             decimal precioSimulado = 15.50m; // Aquí conectarías con tu base de datos para traer el precio real
 
@@ -51,7 +51,7 @@ namespace pryTesisVentas
                 return;
             }
 
-            // 3. Verificar si el producto ya existe en el carrito para sumar la cantidad
+            //Verificar si el producto ya existe en el carrito para sumar la cantidad
             var itemExistente = listaCompras.FirstOrDefault(p => p.Producto == nombreProducto);
             if (itemExistente != null)
             {
@@ -67,23 +67,19 @@ namespace pryTesisVentas
                     PrecioUnitario = precioSimulado
                 });
             }
-
-            // 4. Actualizar la interfaz
             ActualizarInterfaz();
         }
         private void ActualizarInterfaz()
         {
-            // Refrescar el DataGridView
+            //Actualizar dgv
             dgvCompras.DataSource = null;
             dgvCompras.DataSource = listaCompras;
 
-            // Calcular el precio total acumulado 
+            //Calcular el precio total
             decimal precioTotalGeneral = listaCompras.Sum(item => item.PrecioTotal);
 
-            // Mostrar el total en el TextBox correspondiente (formateado a dinero)
+            //Mostrar el total en el txt en pesos
             txtPrecioTotal.Text = precioTotalGeneral.ToString("C2");
-
-            // Resetear el control de cantidad a 0 o 1 para la siguiente entrada
             numCantidad.Value = 0;
         }
 
@@ -104,10 +100,8 @@ namespace pryTesisVentas
                 return;
             }
 
-            // Aquí ejecutas tu lógica de base de datos para guardar la venta (INSERT INTO Ventas...)
             MessageBox.Show("Venta procesada con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // Limpiar todo para una nueva venta
             listaCompras.Clear();
             ActualizarInterfaz();
         }
@@ -116,13 +110,12 @@ namespace pryTesisVentas
         {
             if (dgvCompras.CurrentRow != null)
             {
-                // Obtener el objeto seleccionado en la fila
+                //Obtener el objeto seleccionado en la fila
                 ItemCompra itemSeleccionado = (ItemCompra)dgvCompras.CurrentRow.DataBoundItem;
 
-                // Remover de la lista
+                //Sacar de la lista
                 listaCompras.Remove(itemSeleccionado);
 
-                // Actualizar la interfaz
                 ActualizarInterfaz();
             }
             else

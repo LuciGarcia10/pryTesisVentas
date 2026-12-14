@@ -14,8 +14,6 @@ namespace pryTesisVentas
 {
     public partial class frmAyuda : Form
     {
-        // cadena de conexión 
-        //string cadenaConexion = "Server=TU_SERVIDOR; Database=DigitalFarma; Integrated Security=True";
         public frmAyuda()
         {
             InitializeComponent();
@@ -128,7 +126,6 @@ namespace pryTesisVentas
         }
         private void CargarIndicadores()
         {
-            // Usar la cadena de conexión real de tu aplicación
             string cadenaConexion = clsConsultas.cadena;
 
             if (string.IsNullOrWhiteSpace(cadenaConexion))
@@ -145,7 +142,7 @@ namespace pryTesisVentas
                 {
                     conexion.Open();
 
-                    // 1. Contar Tickets Pendientes
+                    //Contar Tickets Pendientes
                     string queryTickets = "SELECT COUNT(*) FROM Tickets WHERE Estado = 'Pendiente'";
                     using (SqlCommand cmdTickets = new SqlCommand(queryTickets, conexion))
                     {
@@ -154,7 +151,7 @@ namespace pryTesisVentas
                         lblCantTickets.Text = cantTickets.ToString() + " Pendientes";
                     }
 
-                    // 2. Contar Mensajes
+                    //Contar Mensajes
                     string queryMensajes = "SELECT COUNT(*) FROM Mensajes WHERE Leido = 0";
                     using (SqlCommand cmdMensajes = new SqlCommand(queryMensajes, conexion))
                     {
@@ -163,13 +160,13 @@ namespace pryTesisVentas
                         lblCantMensajes.Text = cantMensajes.ToString() + " Nuevos";
                     }
 
-                    // 3. Sucursal
+                    //Sucursal
                     lblMaps.Text = "Sucursal Córdoba";
                 }
             }
             catch (Exception ex)
             {
-                // Si la tabla Tickets o Mensajes aún no existe en SQL, no bloquea la pantalla
+                // Si la tabla Tickets o Mensajes no existe en SQL, no bloquea la pantalla
                 lblCantTickets.Text = "0 Pendientes";
                 lblCantMensajes.Text = "0 Nuevos";
                 lblMaps.Text = "Sucursal Córdoba";

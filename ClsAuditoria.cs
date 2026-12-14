@@ -79,5 +79,39 @@ namespace pryTesisVentas
                 cmd.ExecuteNonQuery();
             }
         }
+
+        public static DataTable ObtenerAuditorias(string connectionString)
+        {
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new ArgumentException("La cadena de conexión no puede estar vacía.", nameof(connectionString));
+
+            const string sql = @"
+        SELECT
+            IdAuditoria,
+            FechaHora,
+            IdUsuario,
+            NombreUsuario,
+            Modulo,
+            Accion,
+            Entidad,
+            IdRegistro,
+            ValorAnterior,
+            ValorNuevo,
+            Detalle
+        FROM dbo.Auditoria
+        ORDER BY FechaHora DESC, IdAuditoria DESC;";
+
+            using (var conn = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand(sql, conn))
+            {
+                var dt = new DataTable();
+                conn.Open();
+                using (var adapter = new SqlDataAdapter(cmd))
+                {
+                    adapter.Fill(dt);
+                }
+                return dt;
+            }
+        }
     }
 }
