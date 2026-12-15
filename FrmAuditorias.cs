@@ -124,15 +124,26 @@ namespace pryTesisVentas
             dgvAuditorias.DataSource = _dtAuditorias.DefaultView;
         }
 
-        private void btnInicio_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmInicio());
-        private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
-        private void btnPedidos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmPedidos());
-        private void btnProductos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
-        private void btnClientes_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
-        private void btnAyuda_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
-        private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
-        private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
+        private void btnEstadisticas_Click(object sender, EventArgs e)=> ClsNavegacion.Actual.Ir(new frmEstadisticas());
 
+        private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
+
+        private void btnAyuda_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmAyuda());
+
+        private void btnClientes_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmCuentasCorrientes());
+
+        private void btnProductos_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmProductos());
+
+        private void btnPedidos_Click(object sender, EventArgs e)=> ClsNavegacion.Actual.Ir(new frmPedidos());
+
+        private void btnInicio_Click(object sender, EventArgs e)=> ClsNavegacion.Actual.Ir(new frmInicio());
+
+        private void btnVentas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmVentas());
+
+        private void pctCerrar_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
     public class FiltroAuditoria
     {
