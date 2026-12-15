@@ -391,6 +391,9 @@ namespace pryTesisVentas
                 }
             }
         }
+
+        private void btnAuditoria_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmAuditorias());
+
     }
     
 }
