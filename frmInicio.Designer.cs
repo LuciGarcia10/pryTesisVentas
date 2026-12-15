@@ -31,8 +31,8 @@
             System.Windows.Forms.ComboBox cmbVentas;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmInicio));
             this.pnlContenedorPrincipal = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label10 = new System.Windows.Forms.Label();
+            this.pnlAuditoria = new System.Windows.Forms.Panel();
+            this.lblAudi = new System.Windows.Forms.Label();
             this.btnAuditoria = new System.Windows.Forms.Button();
             this.pnlEstadisticas = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
@@ -110,7 +110,7 @@
             this.ptbBotonProductos = new System.Windows.Forms.PictureBox();
             cmbVentas = new System.Windows.Forms.ComboBox();
             this.pnlContenedorPrincipal.SuspendLayout();
-            this.panel2.SuspendLayout();
+            this.pnlAuditoria.SuspendLayout();
             this.pnlEstadisticas.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             this.pnlUsuario.SuspendLayout();
@@ -166,7 +166,7 @@
             // pnlContenedorPrincipal
             // 
             this.pnlContenedorPrincipal.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.pnlContenedorPrincipal.Controls.Add(this.panel2);
+            this.pnlContenedorPrincipal.Controls.Add(this.pnlAuditoria);
             this.pnlContenedorPrincipal.Controls.Add(this.pnlEstadisticas);
             this.pnlContenedorPrincipal.Controls.Add(this.pnlUsuario);
             this.pnlContenedorPrincipal.Controls.Add(this.panel10);
@@ -184,28 +184,28 @@
             this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1226);
             this.pnlContenedorPrincipal.TabIndex = 11;
             // 
-            // panel2
+            // pnlAuditoria
             // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.label10);
-            this.panel2.Controls.Add(this.btnAuditoria);
-            this.panel2.Location = new System.Drawing.Point(17, 671);
-            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel2.Name = "panel2";
-            this.panel2.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel2.Size = new System.Drawing.Size(242, 48);
-            this.panel2.TabIndex = 55;
+            this.pnlAuditoria.BackColor = System.Drawing.Color.White;
+            this.pnlAuditoria.Controls.Add(this.lblAudi);
+            this.pnlAuditoria.Controls.Add(this.btnAuditoria);
+            this.pnlAuditoria.Location = new System.Drawing.Point(17, 671);
+            this.pnlAuditoria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlAuditoria.Name = "pnlAuditoria";
+            this.pnlAuditoria.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.pnlAuditoria.Size = new System.Drawing.Size(242, 48);
+            this.pnlAuditoria.TabIndex = 55;
             // 
-            // label10
+            // lblAudi
             // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.White;
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(208, 12);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(18, 20);
-            this.label10.TabIndex = 39;
-            this.label10.Text = ">";
+            this.lblAudi.AutoSize = true;
+            this.lblAudi.BackColor = System.Drawing.Color.White;
+            this.lblAudi.ForeColor = System.Drawing.Color.Black;
+            this.lblAudi.Location = new System.Drawing.Point(208, 12);
+            this.lblAudi.Name = "lblAudi";
+            this.lblAudi.Size = new System.Drawing.Size(18, 20);
+            this.lblAudi.TabIndex = 39;
+            this.lblAudi.Text = ">";
             // 
             // btnAuditoria
             // 
@@ -1154,8 +1154,8 @@
             this.Load += new System.EventHandler(this.frmInicio_Load);
             this.Resize += new System.EventHandler(this.frmInicio_Resize);
             this.pnlContenedorPrincipal.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.pnlAuditoria.ResumeLayout(false);
+            this.pnlAuditoria.PerformLayout();
             this.pnlEstadisticas.ResumeLayout(false);
             this.pnlEstadisticas.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
@@ -1286,8 +1286,8 @@
         private System.Windows.Forms.PictureBox pictureBox11;
         private System.Windows.Forms.PictureBox pctCerrar;
         private System.Windows.Forms.TableLayoutPanel tlpGraficos;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Panel pnlAuditoria;
+        private System.Windows.Forms.Label lblAudi;
         private System.Windows.Forms.Button btnAuditoria;
     }
 }

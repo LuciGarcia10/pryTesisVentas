@@ -17,6 +17,19 @@ namespace pryTesisVentas
         {
             if (nuevoFormulario == null) return;
 
+            if ((nuevoFormulario is FrmAuditorias || nuevoFormulario is frmEstadisticas) &&
+                frmIngresar.RolSesion != "Administrador")
+            {
+                MessageBox.Show(
+                    "No tiene los permisos necesarios para acceder a este módulo.",
+                    "Acceso denegado",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                nuevoFormulario.Dispose();
+                return;
+            }
+
             // Si ya hay un formulario activo y no es el mismo, lo cerramos
             if (_formularioActual != null && !_formularioActual.IsDisposed)
             {
@@ -34,5 +47,17 @@ namespace pryTesisVentas
             nuevoFormulario.StartPosition = FormStartPosition.CenterScreen;
             nuevoFormulario.Show();
         }
+        public static void AplicarPermisosMenu(Control pnlEstadisticas, Control pnlAuditoria)
+        {
+            bool esAdmin = frmIngresar.RolSesion == "Administrador";
+
+            if (pnlEstadisticas != null)
+                pnlEstadisticas.Visible = esAdmin;
+
+            if (pnlAuditoria != null)
+                pnlAuditoria.Visible = esAdmin;
+        }
     }
+
+
 }

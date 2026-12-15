@@ -70,6 +70,7 @@ namespace pryTesisVentas
         }
         private void frmPedidos_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             ConfigurarColumnaBotonRecibido();
             EstilizarGrilla();
             CargarPedidosDesdeBD();

@@ -112,6 +112,7 @@ namespace pryTesisVentas
 
         private void frmEstadisticas_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             if (frmIngresar.RolSesion != "Administrador")
             {
                 MessageBox.Show("No tiene los permisos necesarios para acceder a estadísticas.",

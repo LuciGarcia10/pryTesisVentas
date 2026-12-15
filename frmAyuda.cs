@@ -45,9 +45,9 @@ namespace pryTesisVentas
 
         private void frmAyuda_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             CargarPreguntasFrecuentes();
             CargarIndicadores();
-            pnlEstadisticas.Visible = (frmIngresar.RolSesion == "Administrador");
 
             using (var original = Properties.Resources.Ayuda)
             {

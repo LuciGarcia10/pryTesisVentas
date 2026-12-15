@@ -30,6 +30,17 @@ namespace pryTesisVentas
 
         private void FrmAuditorias_Load(object sender, EventArgs e)
         {
+            if(frmIngresar.RolSesion != "Administrador")
+            {
+                MessageBox.Show(
+                    "No tiene los permisos necesarios para acceder a auditorías.",
+                    "Acceso denegado",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                this.Close();
+                return;
+            }
             ConfigurarGrilla();
             CargarAuditorias();
         }

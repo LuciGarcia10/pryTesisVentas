@@ -146,6 +146,7 @@ namespace pryTesisVentas
         }
         private void frmProductos_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             dgvProductos.AutoGenerateColumns = false;
             // Configurar columnas y estilo
             ConfigurarColumnasAcciones();

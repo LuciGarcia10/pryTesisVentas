@@ -41,6 +41,7 @@ namespace pryTesisVentas
 
         private void FrmPerfil_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             txtContraActual.PasswordChar = '●';
             txtContraNueva.PasswordChar = '●';
 

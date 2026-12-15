@@ -38,6 +38,7 @@ namespace pryTesisVentas
 
         private void frmCuentasCorrientes_Load(object sender, EventArgs e)/////
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             // 1. Configuramos los aspectos visuales de la grilla antes de cargar los datos
             dgvCuentasC.AutoGenerateColumns = false;
             EstilizarGrilla();

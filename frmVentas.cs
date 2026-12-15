@@ -35,6 +35,7 @@ namespace pryTesisVentas
 
         private void frmVentas_Load(object sender, EventArgs e)
         {
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             dgvVentas.AutoGenerateColumns = false;
             ConfigurarColumnasGrilla();
             CargarDatosDesdeBD();

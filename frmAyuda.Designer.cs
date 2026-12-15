@@ -31,6 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAyuda));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlContenedorPrincipal = new System.Windows.Forms.Panel();
+            this.pnlAuditoria = new System.Windows.Forms.Panel();
+            this.lblAudi = new System.Windows.Forms.Label();
+            this.btnAuditoria = new System.Windows.Forms.Button();
             this.pnlEstadisticas = new System.Windows.Forms.Panel();
             this.pictureBox12 = new System.Windows.Forms.PictureBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -94,10 +97,8 @@
             this.VentasTotales = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.panel11 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnAuditoria = new System.Windows.Forms.Button();
             this.pnlContenedorPrincipal.SuspendLayout();
+            this.pnlAuditoria.SuspendLayout();
             this.pnlEstadisticas.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             this.panel2.SuspendLayout();
@@ -129,13 +130,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvTickets)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
-            this.panel11.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlContenedorPrincipal
             // 
             this.pnlContenedorPrincipal.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.pnlContenedorPrincipal.Controls.Add(this.panel11);
+            this.pnlContenedorPrincipal.Controls.Add(this.pnlAuditoria);
             this.pnlContenedorPrincipal.Controls.Add(this.pnlEstadisticas);
             this.pnlContenedorPrincipal.Controls.Add(this.panel2);
             this.pnlContenedorPrincipal.Controls.Add(this.panel10);
@@ -151,6 +151,46 @@
             this.pnlContenedorPrincipal.Name = "pnlContenedorPrincipal";
             this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 937);
             this.pnlContenedorPrincipal.TabIndex = 2;
+            // 
+            // pnlAuditoria
+            // 
+            this.pnlAuditoria.BackColor = System.Drawing.Color.White;
+            this.pnlAuditoria.Controls.Add(this.lblAudi);
+            this.pnlAuditoria.Controls.Add(this.btnAuditoria);
+            this.pnlAuditoria.Location = new System.Drawing.Point(10, 620);
+            this.pnlAuditoria.Name = "pnlAuditoria";
+            this.pnlAuditoria.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.pnlAuditoria.Size = new System.Drawing.Size(242, 48);
+            this.pnlAuditoria.TabIndex = 55;
+            // 
+            // lblAudi
+            // 
+            this.lblAudi.AutoSize = true;
+            this.lblAudi.BackColor = System.Drawing.Color.White;
+            this.lblAudi.ForeColor = System.Drawing.Color.Black;
+            this.lblAudi.Location = new System.Drawing.Point(208, 12);
+            this.lblAudi.Name = "lblAudi";
+            this.lblAudi.Size = new System.Drawing.Size(18, 20);
+            this.lblAudi.TabIndex = 39;
+            this.lblAudi.Text = ">";
+            // 
+            // btnAuditoria
+            // 
+            this.btnAuditoria.BackColor = System.Drawing.Color.White;
+            this.btnAuditoria.FlatAppearance.BorderSize = 0;
+            this.btnAuditoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAuditoria.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAuditoria.ForeColor = System.Drawing.Color.Black;
+            this.btnAuditoria.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAuditoria.Location = new System.Drawing.Point(2, 3);
+            this.btnAuditoria.Name = "btnAuditoria";
+            this.btnAuditoria.Size = new System.Drawing.Size(237, 42);
+            this.btnAuditoria.TabIndex = 34;
+            this.btnAuditoria.Text = "               Auditoria";
+            this.btnAuditoria.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAuditoria.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAuditoria.UseVisualStyleBackColor = false;
+            this.btnAuditoria.Click += new System.EventHandler(this.btnAuditoria_Click);
             // 
             // pnlEstadisticas
             // 
@@ -903,46 +943,6 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(974, 109);
             this.tableLayoutPanel1.TabIndex = 57;
             // 
-            // panel11
-            // 
-            this.panel11.BackColor = System.Drawing.Color.White;
-            this.panel11.Controls.Add(this.label1);
-            this.panel11.Controls.Add(this.btnAuditoria);
-            this.panel11.Location = new System.Drawing.Point(10, 620);
-            this.panel11.Name = "panel11";
-            this.panel11.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel11.Size = new System.Drawing.Size(242, 48);
-            this.panel11.TabIndex = 55;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.White;
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(208, 12);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 20);
-            this.label1.TabIndex = 39;
-            this.label1.Text = ">";
-            // 
-            // btnAuditoria
-            // 
-            this.btnAuditoria.BackColor = System.Drawing.Color.White;
-            this.btnAuditoria.FlatAppearance.BorderSize = 0;
-            this.btnAuditoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAuditoria.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAuditoria.ForeColor = System.Drawing.Color.Black;
-            this.btnAuditoria.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAuditoria.Location = new System.Drawing.Point(2, 3);
-            this.btnAuditoria.Name = "btnAuditoria";
-            this.btnAuditoria.Size = new System.Drawing.Size(237, 42);
-            this.btnAuditoria.TabIndex = 34;
-            this.btnAuditoria.Text = "               Auditoria";
-            this.btnAuditoria.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAuditoria.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnAuditoria.UseVisualStyleBackColor = false;
-            this.btnAuditoria.Click += new System.EventHandler(this.btnAuditoria_Click);
-            // 
             // frmAyuda
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -961,6 +961,8 @@
             this.Load += new System.EventHandler(this.frmAyuda_Load);
             this.pnlContenedorPrincipal.ResumeLayout(false);
             this.pnlContenedorPrincipal.PerformLayout();
+            this.pnlAuditoria.ResumeLayout(false);
+            this.pnlAuditoria.PerformLayout();
             this.pnlEstadisticas.ResumeLayout(false);
             this.pnlEstadisticas.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
@@ -1006,8 +1008,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvTickets)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);
-            this.panel11.ResumeLayout(false);
-            this.panel11.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -1078,8 +1078,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Precio;
         private System.Windows.Forms.DataGridViewTextBoxColumn VentasTotales;
         private System.Windows.Forms.PictureBox pictureBox12;
-        private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel pnlAuditoria;
+        private System.Windows.Forms.Label lblAudi;
         private System.Windows.Forms.Button btnAuditoria;
     }
 }

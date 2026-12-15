@@ -35,7 +35,10 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.pnlContenedorPrincipal = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
+            this.pnlAuditoria = new System.Windows.Forms.Panel();
+            this.lblAudi = new System.Windows.Forms.Label();
+            this.btnAuditoria = new System.Windows.Forms.Button();
+            this.pnlEstadisticas = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
             this.btnEstadisticas = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
@@ -129,11 +132,9 @@
             this.panel14 = new System.Windows.Forms.Panel();
             this.panel15 = new System.Windows.Forms.Panel();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label10 = new System.Windows.Forms.Label();
-            this.btnAuditoria = new System.Windows.Forms.Button();
             this.pnlContenedorPrincipal.SuspendLayout();
-            this.panel5.SuspendLayout();
+            this.pnlAuditoria.SuspendLayout();
+            this.pnlEstadisticas.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             this.panel10.SuspendLayout();
@@ -173,14 +174,13 @@
             this.panel14.SuspendLayout();
             this.panel15.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).BeginInit();
-            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlContenedorPrincipal
             // 
             this.pnlContenedorPrincipal.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.pnlContenedorPrincipal.Controls.Add(this.panel2);
-            this.pnlContenedorPrincipal.Controls.Add(this.panel5);
+            this.pnlContenedorPrincipal.Controls.Add(this.pnlAuditoria);
+            this.pnlContenedorPrincipal.Controls.Add(this.pnlEstadisticas);
             this.pnlContenedorPrincipal.Controls.Add(this.panel4);
             this.pnlContenedorPrincipal.Controls.Add(this.panel10);
             this.pnlContenedorPrincipal.Controls.Add(this.panel9);
@@ -197,17 +197,56 @@
             this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1222);
             this.pnlContenedorPrincipal.TabIndex = 12;
             // 
-            // panel5
+            // pnlAuditoria
             // 
-            this.panel5.BackColor = System.Drawing.Color.Teal;
-            this.panel5.Controls.Add(this.label4);
-            this.panel5.Controls.Add(this.btnEstadisticas);
-            this.panel5.Location = new System.Drawing.Point(16, 606);
-            this.panel5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel5.Name = "panel5";
-            this.panel5.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel5.Size = new System.Drawing.Size(242, 48);
-            this.panel5.TabIndex = 53;
+            this.pnlAuditoria.BackColor = System.Drawing.Color.White;
+            this.pnlAuditoria.Controls.Add(this.lblAudi);
+            this.pnlAuditoria.Controls.Add(this.btnAuditoria);
+            this.pnlAuditoria.Location = new System.Drawing.Point(16, 679);
+            this.pnlAuditoria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlAuditoria.Name = "pnlAuditoria";
+            this.pnlAuditoria.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.pnlAuditoria.Size = new System.Drawing.Size(242, 48);
+            this.pnlAuditoria.TabIndex = 54;
+            // 
+            // lblAudi
+            // 
+            this.lblAudi.AutoSize = true;
+            this.lblAudi.BackColor = System.Drawing.Color.White;
+            this.lblAudi.ForeColor = System.Drawing.Color.Black;
+            this.lblAudi.Location = new System.Drawing.Point(208, 12);
+            this.lblAudi.Name = "lblAudi";
+            this.lblAudi.Size = new System.Drawing.Size(18, 20);
+            this.lblAudi.TabIndex = 39;
+            this.lblAudi.Text = ">";
+            // 
+            // btnAuditoria
+            // 
+            this.btnAuditoria.BackColor = System.Drawing.Color.White;
+            this.btnAuditoria.FlatAppearance.BorderSize = 0;
+            this.btnAuditoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAuditoria.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAuditoria.ForeColor = System.Drawing.Color.Black;
+            this.btnAuditoria.Location = new System.Drawing.Point(3, 2);
+            this.btnAuditoria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnAuditoria.Name = "btnAuditoria";
+            this.btnAuditoria.Size = new System.Drawing.Size(236, 40);
+            this.btnAuditoria.TabIndex = 34;
+            this.btnAuditoria.Text = "Auditoria";
+            this.btnAuditoria.UseVisualStyleBackColor = false;
+            this.btnAuditoria.Click += new System.EventHandler(this.btnAuditoria_Click);
+            // 
+            // pnlEstadisticas
+            // 
+            this.pnlEstadisticas.BackColor = System.Drawing.Color.Teal;
+            this.pnlEstadisticas.Controls.Add(this.label4);
+            this.pnlEstadisticas.Controls.Add(this.btnEstadisticas);
+            this.pnlEstadisticas.Location = new System.Drawing.Point(16, 606);
+            this.pnlEstadisticas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlEstadisticas.Name = "pnlEstadisticas";
+            this.pnlEstadisticas.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.pnlEstadisticas.Size = new System.Drawing.Size(242, 48);
+            this.pnlEstadisticas.TabIndex = 53;
             // 
             // label4
             // 
@@ -1340,45 +1379,6 @@
             this.pctCerrar.TabStop = false;
             this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.label10);
-            this.panel2.Controls.Add(this.btnAuditoria);
-            this.panel2.Location = new System.Drawing.Point(16, 679);
-            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel2.Name = "panel2";
-            this.panel2.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel2.Size = new System.Drawing.Size(242, 48);
-            this.panel2.TabIndex = 54;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.White;
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(208, 12);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(18, 20);
-            this.label10.TabIndex = 39;
-            this.label10.Text = ">";
-            // 
-            // btnAuditoria
-            // 
-            this.btnAuditoria.BackColor = System.Drawing.Color.White;
-            this.btnAuditoria.FlatAppearance.BorderSize = 0;
-            this.btnAuditoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAuditoria.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAuditoria.ForeColor = System.Drawing.Color.Black;
-            this.btnAuditoria.Location = new System.Drawing.Point(3, 2);
-            this.btnAuditoria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnAuditoria.Name = "btnAuditoria";
-            this.btnAuditoria.Size = new System.Drawing.Size(236, 40);
-            this.btnAuditoria.TabIndex = 34;
-            this.btnAuditoria.Text = "Auditoria";
-            this.btnAuditoria.UseVisualStyleBackColor = false;
-            this.btnAuditoria.Click += new System.EventHandler(this.btnAuditoria_Click);
-            // 
             // frmEstadisticas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -1403,8 +1403,10 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmEstadisticas_Load);
             this.pnlContenedorPrincipal.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
+            this.pnlAuditoria.ResumeLayout(false);
+            this.pnlAuditoria.PerformLayout();
+            this.pnlEstadisticas.ResumeLayout(false);
+            this.pnlEstadisticas.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
@@ -1461,8 +1463,6 @@
             this.panel14.ResumeLayout(false);
             this.panel15.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1501,7 +1501,7 @@
         private System.Windows.Forms.Button btnInicio;
         private System.Windows.Forms.Label lblDigitalFarma;
         private System.Windows.Forms.PictureBox pctLogo;
-        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel pnlEstadisticas;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btnEstadisticas;
         private System.Windows.Forms.Panel pnlPrevisualizacion;
@@ -1565,8 +1565,8 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Panel panel14;
         private System.Windows.Forms.Panel panel15;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Panel pnlAuditoria;
+        private System.Windows.Forms.Label lblAudi;
         private System.Windows.Forms.Button btnAuditoria;
     }
 }

@@ -103,7 +103,7 @@ namespace pryTesisVentas
         }
         private void frmInicio_Load(object sender, EventArgs e)
         {
-
+            ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
             bool esAdmin = frmIngresar.RolSesion == "Administrador";
             pnlEstadisticas.Visible = esAdmin;
 
