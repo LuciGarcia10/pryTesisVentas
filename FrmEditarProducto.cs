@@ -84,7 +84,6 @@ namespace pryTesisVentas
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            // 1. Validaciones
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 MessageBox.Show("El nombre del producto no puede estar vacío.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -106,7 +105,18 @@ namespace pryTesisVentas
                 return;
             }
 
-            // 2. Actualizar en SQL Server
+            // Capturamos valores anteriores (de ProductoSeleccionado) y nuevos (de los controles)
+            int stockAnterior = ProductoSeleccionado.Cantidad;
+            int stockNuevo = (int)nudStock.Value;
+
+            string nombreAnterior = ProductoSeleccionado.Nombre;
+            string nombreNuevo = txtNombre.Text.Trim();
+
+            decimal precioAnterior = ProductoSeleccionado.Precio;
+            string categoriaAnterior = ProductoSeleccionado.Categoria;
+            string categoriaNueva = cmbCategoria.Text;
+
+            // Actualizar en SQL Server + Auditoría en una única transacción
             string query = @"
                 UPDATE Productos 
                 SET Nombre = @nombre,
@@ -117,34 +127,72 @@ namespace pryTesisVentas
 
             using (SqlConnection conexion = new SqlConnection(clsConsultas.cadena))
             {
-                try
+                conexion.Open();
+                using (SqlTransaction tx = conexion.BeginTransaction())
                 {
-                    conexion.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, conexion))
+                    try
                     {
-                        cmd.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
-                        cmd.Parameters.AddWithValue("@stock", (int)nudStock.Value);
-                        cmd.Parameters.AddWithValue("@precio", precioNuevo);
-                        cmd.Parameters.AddWithValue("@idCategoria", cmbCategoria.SelectedValue);
-                        cmd.Parameters.AddWithValue("@id", ProductoSeleccionado.Id);
+                        using (SqlCommand cmd = new SqlCommand(query, conexion, tx))
+                        {
+                            cmd.Parameters.AddWithValue("@nombre", nombreNuevo);
+                            cmd.Parameters.AddWithValue("@stock", stockNuevo);
+                            cmd.Parameters.AddWithValue("@precio", precioNuevo);
+                            cmd.Parameters.AddWithValue("@idCategoria", cmbCategoria.SelectedValue);
+                            cmd.Parameters.AddWithValue("@id", ProductoSeleccionado.Id);
 
-                        cmd.ExecuteNonQuery();
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        // Auditar si cambió el stock
+                        if (stockNuevo != stockAnterior)
+                        {
+                            ClsAuditoria.Registrar(
+                                conexion,
+                                tx,
+                                modulo: "Stock",
+                                accion: "AJUSTE_STOCK",
+                                entidad: "Producto",
+                                idRegistro: ProductoSeleccionado.Id.ToString(),
+                                valorAnterior: $"Stock: {stockAnterior}",
+                                valorNuevo: $"Stock: {stockNuevo}",
+                                detalle: $"Producto: {nombreNuevo} | Ajuste desde Editar Producto"
+                            );
+                        }
+
+                        // Auditar si cambió nombre, precio o categoría
+                        if (nombreNuevo != nombreAnterior || precioNuevo != precioAnterior || categoriaNueva != categoriaAnterior)
+                        {
+                            ClsAuditoria.Registrar(
+                                conexion,
+                                tx,
+                                modulo: "Productos",
+                                accion: "EDITAR_PRODUCTO",
+                                entidad: "Producto",
+                                idRegistro: ProductoSeleccionado.Id.ToString(),
+                                valorAnterior: $"Nombre: {nombreAnterior} | Precio: ${precioAnterior} | Cat: {categoriaAnterior}",
+                                valorNuevo: $"Nombre: {nombreNuevo} | Precio: ${precioNuevo} | Cat: {categoriaNueva}",
+                                detalle: $"Edición de datos del producto ID {ProductoSeleccionado.Id}"
+                            );
+                        }
+
+                        tx.Commit();
+
+                        // Actualizar el objeto en memoria solo tras confirmar en BD
+                        ProductoSeleccionado.Nombre = nombreNuevo;
+                        ProductoSeleccionado.Cantidad = stockNuevo;
+                        ProductoSeleccionado.Precio = precioNuevo;
+                        ProductoSeleccionado.Categoria = categoriaNueva;
+                        ProductoSeleccionado.FechaVencimiento = dtpVencimiento.Value;
+
+                        MessageBox.Show("Producto actualizado con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
                     }
-
-                    // 3. Actualizar el objeto en memoria
-                    ProductoSeleccionado.Nombre = txtNombre.Text.Trim();
-                    ProductoSeleccionado.Cantidad = (int)nudStock.Value;
-                    ProductoSeleccionado.Precio = precioNuevo;
-                    ProductoSeleccionado.Categoria = cmbCategoria.Text;
-                    ProductoSeleccionado.FechaVencimiento = dtpVencimiento.Value;
-
-                    MessageBox.Show("Producto actualizado con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error al actualizar el producto: " + ex.Message, "Error BD", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    catch (Exception ex)
+                    {
+                        tx.Rollback();
+                        MessageBox.Show("Error al actualizar el producto: " + ex.Message, "Error BD", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
