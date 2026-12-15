@@ -34,6 +34,7 @@ namespace pryTesisVentas
             }
 
             txtTexto.Text = filtroActual.Texto ?? string.Empty;
+            ActualizarPlaceholderTexto();
         }
 
         private void CargarComboModulos()
@@ -51,14 +52,17 @@ namespace pryTesisVentas
             });
             cmbModulo.SelectedIndex = 0;
         }
-
+        private void ActualizarPlaceholderTexto()
+        {
+            lblBuscarTexto.Visible = string.IsNullOrWhiteSpace(txtTexto.Text);
+        }
         private void InicializarValoresPorDefecto()
         {
             dtpDesde.Value = DateTime.Today.AddDays(-30);
             dtpHasta.Value = DateTime.Today;
             if (cmbModulo.Items.Count > 0) cmbModulo.SelectedIndex = 0;
             txtTexto.Clear();
-            lblBuscarTexto.Visible = true;
+            ActualizarPlaceholderTexto();
         }
 
         private void btnHoy_Click(object sender, EventArgs e)
@@ -132,7 +136,7 @@ namespace pryTesisVentas
 
         private void txtTexto_TextChanged(object sender, EventArgs e)
         {
-            lblBuscarTexto.Visible = string.IsNullOrEmpty(txtTexto.Text);
+            ActualizarPlaceholderTexto();
         }
 
         private void lblBuscarTexto_Click(object sender, EventArgs e)
@@ -143,7 +147,13 @@ namespace pryTesisVentas
         private void lblResetearTexto_Click(object sender, EventArgs e)
         {
             txtTexto.Clear();
-            lblBuscarTexto.Visible = true;
+            ActualizarPlaceholderTexto();
+            txtTexto.Focus();
+        }
+
+        private void FrmFiltroAuditorias_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

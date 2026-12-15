@@ -57,7 +57,7 @@
             this.lblBuscarTexto.BackColor = System.Drawing.Color.White;
             this.lblBuscarTexto.Location = new System.Drawing.Point(19, 287);
             this.lblBuscarTexto.Name = "lblBuscarTexto";
-            this.lblBuscarTexto.Size = new System.Drawing.Size(201, 17);
+            this.lblBuscarTexto.Size = new System.Drawing.Size(295, 28);
             this.lblBuscarTexto.TabIndex = 92;
             this.lblBuscarTexto.Text = "Buscar usuario, acción o detalle...";
             this.lblBuscarTexto.Click += new System.EventHandler(this.lblBuscarTexto_Click);
@@ -78,7 +78,7 @@
             this.lblResetearTexto.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblResetearTexto.Location = new System.Drawing.Point(263, 249);
             this.lblResetearTexto.Name = "lblResetearTexto";
-            this.lblResetearTexto.Size = new System.Drawing.Size(67, 19);
+            this.lblResetearTexto.Size = new System.Drawing.Size(94, 28);
             this.lblResetearTexto.TabIndex = 90;
             this.lblResetearTexto.Text = "Resetear";
             this.lblResetearTexto.Click += new System.EventHandler(this.lblResetearTexto_Click);
@@ -89,7 +89,7 @@
             this.label5.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.Location = new System.Drawing.Point(16, 252);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(111, 19);
+            this.label5.Size = new System.Drawing.Size(157, 28);
             this.label5.TabIndex = 89;
             this.label5.Text = "Usuario / Texto";
             // 
@@ -99,7 +99,7 @@
             this.lblResetearModulo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblResetearModulo.Location = new System.Drawing.Point(263, 176);
             this.lblResetearModulo.Name = "lblResetearModulo";
-            this.lblResetearModulo.Size = new System.Drawing.Size(67, 19);
+            this.lblResetearModulo.Size = new System.Drawing.Size(94, 28);
             this.lblResetearModulo.TabIndex = 88;
             this.lblResetearModulo.Text = "Resetear";
             this.lblResetearModulo.Click += new System.EventHandler(this.lblResetearModulo_Click);
@@ -110,7 +110,7 @@
             this.LblModulo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblModulo.Location = new System.Drawing.Point(13, 179);
             this.LblModulo.Name = "LblModulo";
-            this.LblModulo.Size = new System.Drawing.Size(61, 19);
+            this.LblModulo.Size = new System.Drawing.Size(85, 28);
             this.LblModulo.TabIndex = 87;
             this.LblModulo.Text = "Módulo";
             // 
@@ -127,7 +127,7 @@
             this.cmbModulo.Location = new System.Drawing.Point(16, 207);
             this.cmbModulo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cmbModulo.Name = "cmbModulo";
-            this.cmbModulo.Size = new System.Drawing.Size(331, 25);
+            this.cmbModulo.Size = new System.Drawing.Size(331, 36);
             this.cmbModulo.TabIndex = 86;
             this.cmbModulo.Text = "Elegir módulo...";
             // 
@@ -199,7 +199,7 @@
             this.lblHasta.AutoSize = true;
             this.lblHasta.Location = new System.Drawing.Point(196, 70);
             this.lblHasta.Name = "lblHasta";
-            this.lblHasta.Size = new System.Drawing.Size(41, 17);
+            this.lblHasta.Size = new System.Drawing.Size(61, 28);
             this.lblHasta.TabIndex = 80;
             this.lblHasta.Text = "Hasta";
             // 
@@ -208,7 +208,7 @@
             this.lblDesde.AutoSize = true;
             this.lblDesde.Location = new System.Drawing.Point(13, 71);
             this.lblDesde.Name = "lblDesde";
-            this.lblDesde.Size = new System.Drawing.Size(45, 17);
+            this.lblDesde.Size = new System.Drawing.Size(66, 28);
             this.lblDesde.TabIndex = 79;
             this.lblDesde.Text = "Desde";
             // 
@@ -218,7 +218,7 @@
             this.dtpHasta.Location = new System.Drawing.Point(182, 89);
             this.dtpHasta.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpHasta.Name = "dtpHasta";
-            this.dtpHasta.Size = new System.Drawing.Size(166, 25);
+            this.dtpHasta.Size = new System.Drawing.Size(166, 33);
             this.dtpHasta.TabIndex = 78;
             // 
             // dtpDesde
@@ -227,7 +227,7 @@
             this.dtpDesde.Location = new System.Drawing.Point(16, 89);
             this.dtpDesde.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpDesde.Name = "dtpDesde";
-            this.dtpDesde.Size = new System.Drawing.Size(156, 25);
+            this.dtpDesde.Size = new System.Drawing.Size(156, 33);
             this.dtpDesde.TabIndex = 77;
             // 
             // lblResetearFecha
@@ -237,7 +237,7 @@
             this.lblResetearFecha.ForeColor = System.Drawing.Color.Teal;
             this.lblResetearFecha.Location = new System.Drawing.Point(263, 44);
             this.lblResetearFecha.Name = "lblResetearFecha";
-            this.lblResetearFecha.Size = new System.Drawing.Size(67, 19);
+            this.lblResetearFecha.Size = new System.Drawing.Size(94, 28);
             this.lblResetearFecha.TabIndex = 76;
             this.lblResetearFecha.Text = "Resetear";
             this.lblResetearFecha.Click += new System.EventHandler(this.lblResetearFecha_Click);
@@ -248,7 +248,7 @@
             this.lblRangoFecha.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRangoFecha.Location = new System.Drawing.Point(12, 44);
             this.lblRangoFecha.Name = "lblRangoFecha";
-            this.lblRangoFecha.Size = new System.Drawing.Size(115, 19);
+            this.lblRangoFecha.Size = new System.Drawing.Size(161, 28);
             this.lblRangoFecha.TabIndex = 75;
             this.lblRangoFecha.Text = "Rango de Fecha";
             // 
@@ -257,7 +257,7 @@
             this.lblFiltrarPor.AutoSize = true;
             this.lblFiltrarPor.Location = new System.Drawing.Point(13, 12);
             this.lblFiltrarPor.Name = "lblFiltrarPor";
-            this.lblFiltrarPor.Size = new System.Drawing.Size(69, 17);
+            this.lblFiltrarPor.Size = new System.Drawing.Size(103, 28);
             this.lblFiltrarPor.TabIndex = 74;
             this.lblFiltrarPor.Text = "Filtrar por:";
             // 
@@ -275,7 +275,7 @@
             // 
             // FrmFiltroAuditorias
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(364, 386);
             this.Controls.Add(this.pctCerrar);
@@ -303,6 +303,7 @@
             this.Name = "FrmFiltroAuditorias";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmFiltroAuditorias";
+            this.Load += new System.EventHandler(this.FrmFiltroAuditorias_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

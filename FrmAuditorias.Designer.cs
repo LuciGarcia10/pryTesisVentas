@@ -43,13 +43,6 @@
             this.btnLimpiar = new System.Windows.Forms.Button();
             this.lblCC = new System.Windows.Forms.Label();
             this.dgvAuditorias = new System.Windows.Forms.DataGridView();
-            this.ClmAuditoria = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FechaHora = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NombreUsuario = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Modulo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Accion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Entidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Resumen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlContenedorPrincipal = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.btnAuditoria = new System.Windows.Forms.Button();
@@ -89,6 +82,13 @@
             this.label3 = new System.Windows.Forms.Label();
             this.pctLogo = new System.Windows.Forms.PictureBox();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
+            this.ClmAuditoria = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FechaHora = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NombreUsuario = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Modulo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Accion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Entidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Resumen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlPedidos.SuspendLayout();
             this.pnlFiltrar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
@@ -199,6 +199,7 @@
             // 
             this.btnExp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnExp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnExp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExp.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExp.ForeColor = System.Drawing.Color.Black;
             this.btnExp.Location = new System.Drawing.Point(562, 10);
@@ -214,6 +215,7 @@
             // 
             this.btnLimpiar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLimpiar.BackColor = System.Drawing.Color.LightCyan;
+            this.btnLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLimpiar.ForeColor = System.Drawing.Color.Teal;
             this.btnLimpiar.Location = new System.Drawing.Point(873, 10);
@@ -278,75 +280,6 @@
             this.dgvAuditorias.RowTemplate.Height = 70;
             this.dgvAuditorias.Size = new System.Drawing.Size(993, 614);
             this.dgvAuditorias.TabIndex = 11;
-            // 
-            // ClmAuditoria
-            // 
-            this.ClmAuditoria.DataPropertyName = "IdAuditoria";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.ClmAuditoria.DefaultCellStyle = dataGridViewCellStyle2;
-            this.ClmAuditoria.HeaderText = "ID";
-            this.ClmAuditoria.MinimumWidth = 8;
-            this.ClmAuditoria.Name = "ClmAuditoria";
-            this.ClmAuditoria.Width = 76;
-            // 
-            // FechaHora
-            // 
-            this.FechaHora.DataPropertyName = "FechaHora";
-            dataGridViewCellStyle3.Format = "G";
-            dataGridViewCellStyle3.NullValue = null;
-            this.FechaHora.DefaultCellStyle = dataGridViewCellStyle3;
-            this.FechaHora.HeaderText = "Fecha";
-            this.FechaHora.MinimumWidth = 8;
-            this.FechaHora.Name = "FechaHora";
-            this.FechaHora.Visible = false;
-            this.FechaHora.Width = 150;
-            // 
-            // NombreUsuario
-            // 
-            this.NombreUsuario.DataPropertyName = "NombreUsuario";
-            this.NombreUsuario.HeaderText = "Usuario";
-            this.NombreUsuario.MinimumWidth = 8;
-            this.NombreUsuario.Name = "NombreUsuario";
-            this.NombreUsuario.Width = 67;
-            // 
-            // Modulo
-            // 
-            this.Modulo.DataPropertyName = "Modulo";
-            this.Modulo.HeaderText = "Módulo";
-            this.Modulo.MinimumWidth = 8;
-            this.Modulo.Name = "Modulo";
-            this.Modulo.Width = 67;
-            // 
-            // Accion
-            // 
-            this.Accion.DataPropertyName = "Accion";
-            this.Accion.HeaderText = "Acción";
-            this.Accion.MinimumWidth = 8;
-            this.Accion.Name = "Accion";
-            this.Accion.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Accion.Width = 85;
-            // 
-            // Entidad
-            // 
-            this.Entidad.DataPropertyName = "Entidad";
-            this.Entidad.HeaderText = "Entidad";
-            this.Entidad.MinimumWidth = 8;
-            this.Entidad.Name = "Entidad";
-            this.Entidad.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Entidad.Width = 115;
-            // 
-            // Resumen
-            // 
-            this.Resumen.DataPropertyName = "Resumen";
-            this.Resumen.HeaderText = "Resumen";
-            this.Resumen.MinimumWidth = 8;
-            this.Resumen.Name = "Resumen";
-            this.Resumen.ReadOnly = true;
-            this.Resumen.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Resumen.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.Resumen.Width = 55;
             // 
             // pnlContenedorPrincipal
             // 
@@ -848,6 +781,74 @@
             this.pctCerrar.TabStop = false;
             this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
+            // ClmAuditoria
+            // 
+            this.ClmAuditoria.DataPropertyName = "IdAuditoria";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.ClmAuditoria.DefaultCellStyle = dataGridViewCellStyle2;
+            this.ClmAuditoria.HeaderText = "ID";
+            this.ClmAuditoria.MinimumWidth = 8;
+            this.ClmAuditoria.Name = "ClmAuditoria";
+            this.ClmAuditoria.Width = 76;
+            // 
+            // FechaHora
+            // 
+            this.FechaHora.DataPropertyName = "FechaHora";
+            dataGridViewCellStyle3.Format = "G";
+            dataGridViewCellStyle3.NullValue = null;
+            this.FechaHora.DefaultCellStyle = dataGridViewCellStyle3;
+            this.FechaHora.HeaderText = "Fecha";
+            this.FechaHora.MinimumWidth = 8;
+            this.FechaHora.Name = "FechaHora";
+            this.FechaHora.Width = 150;
+            // 
+            // NombreUsuario
+            // 
+            this.NombreUsuario.DataPropertyName = "NombreUsuario";
+            this.NombreUsuario.HeaderText = "Usuario";
+            this.NombreUsuario.MinimumWidth = 8;
+            this.NombreUsuario.Name = "NombreUsuario";
+            this.NombreUsuario.Width = 67;
+            // 
+            // Modulo
+            // 
+            this.Modulo.DataPropertyName = "Modulo";
+            this.Modulo.HeaderText = "Módulo";
+            this.Modulo.MinimumWidth = 8;
+            this.Modulo.Name = "Modulo";
+            this.Modulo.Width = 67;
+            // 
+            // Accion
+            // 
+            this.Accion.DataPropertyName = "Accion";
+            this.Accion.HeaderText = "Acción";
+            this.Accion.MinimumWidth = 8;
+            this.Accion.Name = "Accion";
+            this.Accion.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Accion.Width = 85;
+            // 
+            // Entidad
+            // 
+            this.Entidad.DataPropertyName = "Entidad";
+            this.Entidad.HeaderText = "Entidad";
+            this.Entidad.MinimumWidth = 8;
+            this.Entidad.Name = "Entidad";
+            this.Entidad.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Entidad.Width = 115;
+            // 
+            // Resumen
+            // 
+            this.Resumen.DataPropertyName = "Resumen";
+            this.Resumen.HeaderText = "Resumen";
+            this.Resumen.MinimumWidth = 8;
+            this.Resumen.Name = "Resumen";
+            this.Resumen.ReadOnly = true;
+            this.Resumen.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Resumen.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.Resumen.Width = 55;
+            // 
             // FrmAuditorias
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
@@ -950,6 +951,7 @@
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.Button btnClientes;
         private System.Windows.Forms.Button btnAuditoria;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridViewTextBoxColumn ClmAuditoria;
         private System.Windows.Forms.DataGridViewTextBoxColumn FechaHora;
         private System.Windows.Forms.DataGridViewTextBoxColumn NombreUsuario;
@@ -957,6 +959,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Accion;
         private System.Windows.Forms.DataGridViewTextBoxColumn Entidad;
         private System.Windows.Forms.DataGridViewTextBoxColumn Resumen;
-        private System.Windows.Forms.Label label1;
     }
 }

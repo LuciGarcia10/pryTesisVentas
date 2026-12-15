@@ -33,22 +33,88 @@ namespace pryTesisVentas
             ConfigurarGrilla();
             CargarAuditorias();
         }
-
+        private static string EscaparRowFilter(string valor)
+        {
+            return (valor ?? string.Empty)
+                .Trim()
+                .Replace("'", "''")
+                .Replace("[", "[[]");
+        }
         private void ConfigurarGrilla()
         {
             dgvAuditorias.AutoGenerateColumns = false;
             dgvAuditorias.ReadOnly = true;
             dgvAuditorias.AllowUserToAddRows = false;
             dgvAuditorias.AllowUserToDeleteRows = false;
+            dgvAuditorias.AllowUserToResizeRows = false;
             dgvAuditorias.MultiSelect = false;
             dgvAuditorias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAuditorias.RowHeadersVisible = false;
+
+            // Fondo y bordes limpios
+            dgvAuditorias.BackgroundColor = Color.White;
+            dgvAuditorias.BorderStyle = BorderStyle.None;
+            dgvAuditorias.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvAuditorias.GridColor = Color.FromArgb(230, 235, 232);
+
+            // Encabezados (clave para que no salgan blancos ni se pinte solo "ID")
+            dgvAuditorias.EnableHeadersVisualStyles = false;
+            dgvAuditorias.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvAuditorias.ColumnHeadersHeight = 40;
+            dgvAuditorias.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(236, 245, 240);
+            dgvAuditorias.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(30, 70, 50);
+            dgvAuditorias.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgvAuditorias.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(236, 245, 240);
+            dgvAuditorias.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(30, 70, 50);
+
+            // Filas y celdas (soluciona el texto invisible)
+            dgvAuditorias.RowTemplate.Height = 38;
+            dgvAuditorias.DefaultCellStyle.BackColor = Color.White;
+            dgvAuditorias.DefaultCellStyle.ForeColor = Color.FromArgb(40, 45, 42);
+            dgvAuditorias.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            dgvAuditorias.DefaultCellStyle.SelectionBackColor = Color.FromArgb(218, 240, 228);
+            dgvAuditorias.DefaultCellStyle.SelectionForeColor = Color.FromArgb(20, 60, 40);
+            dgvAuditorias.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+
+            // Filas alternas suaves para mejorar lectura
+            dgvAuditorias.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 251, 250);
+            dgvAuditorias.AlternatingRowsDefaultCellStyle.ForeColor = Color.FromArgb(40, 45, 42);
+
+            // Distribuir columnas en todo el ancho de la grilla
+            dgvAuditorias.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            AjustarColumnas();
+        }
+        private void AjustarColumnas()
+        {
+            if (dgvAuditorias.Columns.Contains("ClmAuditoria"))
+            {
+                dgvAuditorias.Columns["ClmAuditoria"].FillWeight = 8;
+                dgvAuditorias.Columns["ClmAuditoria"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                dgvAuditorias.Columns["ClmAuditoria"].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            }
 
             if (dgvAuditorias.Columns.Contains("FechaHora"))
             {
-                dgvAuditorias.Columns["FechaHora"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm:ss";
+                dgvAuditorias.Columns["FechaHora"].FillWeight = 18;
+                dgvAuditorias.Columns["FechaHora"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
             }
-        }
 
+            if (dgvAuditorias.Columns.Contains("NombreUsuario"))
+                dgvAuditorias.Columns["NombreUsuario"].FillWeight = 16;
+
+            if (dgvAuditorias.Columns.Contains("modulo"))
+                dgvAuditorias.Columns["modulo"].FillWeight = 13;
+
+            if (dgvAuditorias.Columns.Contains("Accion"))
+                dgvAuditorias.Columns["Accion"].FillWeight = 15;
+
+            if (dgvAuditorias.Columns.Contains("Entidad"))
+                dgvAuditorias.Columns["Entidad"].FillWeight = 13;
+
+            if (dgvAuditorias.Columns.Contains("Resumen"))
+                dgvAuditorias.Columns["Resumen"].FillWeight = 24;
+        }
         private void CargarAuditorias()
         {
             try
@@ -96,28 +162,62 @@ namespace pryTesisVentas
 
             var filtros = new List<string>();
 
-            string desdeSql = _filtroActual.FechaDesde.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-            string hastaExclusivaSql = _filtroActual.FechaHasta.Date.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-            filtros.Add($"FechaHora >= #{desdeSql}# AND FechaHora < #{hastaExclusivaSql}#");
-
-            if (!string.IsNullOrWhiteSpace(_filtroActual.Modulo) && _filtroActual.Modulo != "Todos")
+            if (_dtAuditorias.Columns.Contains("FechaHora"))
             {
-                string moduloEscapado = _filtroActual.Modulo.Trim().Replace("'", "''");
+                string desdeSql = _filtroActual.FechaDesde.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                string hastaExclusivaSql = _filtroActual.FechaHasta.Date.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                filtros.Add($"FechaHora >= #{desdeSql}# AND FechaHora < #{hastaExclusivaSql}#");
+            }
+
+            if (_dtAuditorias.Columns.Contains("Modulo") &&
+                !string.IsNullOrWhiteSpace(_filtroActual.Modulo) &&
+                _filtroActual.Modulo != "Todos")
+            {
+                string moduloEscapado = EscaparRowFilter(_filtroActual.Modulo);
                 filtros.Add($"Modulo = '{moduloEscapado}'");
             }
 
             if (!string.IsNullOrWhiteSpace(_filtroActual.Texto))
             {
-                string texto = _filtroActual.Texto.Trim().Replace("'", "''");
-                filtros.Add($@"
-                    (NombreUsuario LIKE '%{texto}%' OR
-                     Modulo LIKE '%{texto}%' OR
-                     Accion LIKE '%{texto}%' OR
-                     Entidad LIKE '%{texto}%' OR
-                     IdRegistro LIKE '%{texto}%' OR
-                     Detalle LIKE '%{texto}%' OR
-                     ValorAnterior LIKE '%{texto}%' OR
-                     ValorNuevo LIKE '%{texto}%')");
+                string texto = EscaparRowFilter(_filtroActual.Texto);
+                var condicionesTexto = new List<string>();
+
+                string[] columnasTexto =
+                {
+            "NombreUsuario",
+            "Modulo",
+            "Accion",
+            "Entidad",
+            "Detalle",
+            "ValorAnterior",
+            "ValorNuevo"
+        };
+
+                foreach (string col in columnasTexto)
+                {
+                    if (_dtAuditorias.Columns.Contains(col))
+                    {
+                        condicionesTexto.Add($"{col} LIKE '%{texto}%'");
+                    }
+                }
+
+                if (_dtAuditorias.Columns.Contains("IdRegistro"))
+                {
+                    Type tipoId = _dtAuditorias.Columns["IdRegistro"].DataType;
+                    if (tipoId == typeof(string))
+                    {
+                        condicionesTexto.Add($"IdRegistro LIKE '%{texto}%'");
+                    }
+                    else if (long.TryParse(_filtroActual.Texto.Trim(), out long idNum))
+                    {
+                        condicionesTexto.Add($"IdRegistro = {idNum}");
+                    }
+                }
+
+                if (condicionesTexto.Count > 0)
+                {
+                    filtros.Add($"({string.Join(" OR ", condicionesTexto)})");
+                }
             }
 
             _dtAuditorias.DefaultView.RowFilter = string.Join(" AND ", filtros);
