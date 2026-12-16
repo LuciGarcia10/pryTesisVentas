@@ -126,11 +126,34 @@ namespace pryTesisVentas
             if (dgvAuditorias.Columns.Contains("Resumen"))
                 dgvAuditorias.Columns["Resumen"].FillWeight = 24;
         }
+
         private void CargarAuditorias()
         {
             try
             {
                 _dtAuditorias = ClsAuditoria.ObtenerAuditorias(_connectionString);
+
+                if (_dtAuditorias != null && !_dtAuditorias.Columns.Contains("Resumen"))
+                {
+                    _dtAuditorias.Columns.Add("Resumen", typeof(string));
+
+                    foreach (DataRow row in _dtAuditorias.Rows)
+                    {
+                        string detalle = row["Detalle"] != DBNull.Value ? row["Detalle"].ToString() : "";
+                        string anterior = row["ValorAnterior"] != DBNull.Value ? row["ValorAnterior"].ToString() : "";
+                        string nuevo = row["ValorNuevo"] != DBNull.Value ? row["ValorNuevo"].ToString() : "";
+
+                        if (!string.IsNullOrWhiteSpace(anterior) || !string.IsNullOrWhiteSpace(nuevo))
+                        {
+                            row["Resumen"] = $"{detalle} ({anterior} → {nuevo})".Trim();
+                        }
+                        else
+                        {
+                            row["Resumen"] = detalle;
+                        }
+                    }
+                }
+
                 AplicarFiltro();
             }
             catch (Exception ex)

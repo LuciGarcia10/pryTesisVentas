@@ -880,6 +880,7 @@
             this.LinkCerrarSesion.TabStop = true;
             this.LinkCerrarSesion.Text = "Cerrar sesión";
             this.LinkCerrarSesion.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.LinkCerrarSesion_LinkClicked);
+            this.LinkCerrarSesion.Click += new System.EventHandler(this.LinkCerrarSesion_Click);
             // 
             // BtnGuardar
             // 

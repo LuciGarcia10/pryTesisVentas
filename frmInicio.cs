@@ -33,7 +33,6 @@ namespace pryTesisVentas
             
         }
 
-        
         private void ObtenerPedidosTotales()
         {
             string query = "SELECT COUNT(*) FROM Pedidos;";

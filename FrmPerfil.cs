@@ -806,6 +806,40 @@ namespace pryTesisVentas
         }
 
         private void btnAuditoria_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmAuditorias());
-       
+
+        private void LinkCerrarSesion_Click(object sender, EventArgs e)
+        {
+            DialogResult respuesta = MessageBox.Show(
+            "¿Desea cerrar la sesión actual?",
+            "Cerrar sesión",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (respuesta != DialogResult.Yes)
+                return;
+
+            // Registrar LOGOUT antes de limpiar la sesión
+            ClsAuditoria.Registrar(
+                clsConsultas.cadena,
+                modulo: "Login",
+                accion: "LOGOUT",
+                entidad: "Usuario",
+                idRegistro: ClsSesionActual.IdUsuario?.ToString(),
+                detalle: $"Cierre de sesión del usuario {ClsSesionActual.NombreUsuario}"
+            );
+
+            // Limpiar sesión
+            ClsSesionActual.CerrarSesion();
+            frmIngresar.UsuarioSesion = string.Empty;
+            frmIngresar.RolSesion = string.Empty;
+
+            // Volver al formulario de ingreso
+            frmIngresar login = new frmIngresar();
+            login.Show();
+            this.FindForm().Hide();
+        }
+
     }
+
 }
