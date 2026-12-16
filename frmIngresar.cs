@@ -81,12 +81,12 @@ namespace pryTesisVentas
 
                 ClsAuditoria.Registrar(
                     clsConsultas.cadena,
-                    modulo: "Login",
-                    accion: "LOGIN_OK",
+                    modulo: "Cuenta",
+                    accion: "Ingresar",
                     entidad: "Usuario",
-                    idRegistro: idUsuarioEncontrado?.ToString(),
-                    detalle: $"Acceso exitoso ({mailIngresado}) - Rol: {rolEncontrado}"
-                );
+                    idRegistro: ClsSesionActual.IdUsuario?.ToString(),
+                    detalle: $"Login de usuario {ClsSesionActual.IdUsuario} ({ClsSesionActual.NombreUsuario}) - Rol: {ClsSesionActual.Rol}"
+                 );
 
                 if (chkRecordar.Checked)
                 {
@@ -108,12 +108,12 @@ namespace pryTesisVentas
             {
                 ClsAuditoria.Registrar(
                     clsConsultas.cadena,
-                    modulo: "Login",
-                    accion: "LOGIN_FALLIDO",
+                    modulo: "Cuenta",
+                    accion: "Ingreso fallido",
                     entidad: "Usuario",
                     idRegistro: null,
-                    detalle: $"Intento fallido para el mail: '{mailIngresado}'"
-                );
+                    detalle: $"Intento de ingreso fallido para '{mailIngresado}'"
+                 );
 
                 MessageBox.Show("Mail o contraseña incorrectos");
             }

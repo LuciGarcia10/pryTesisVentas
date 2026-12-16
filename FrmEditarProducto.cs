@@ -52,6 +52,7 @@ namespace pryTesisVentas
                 cmbCategoria.SelectedIndex = cmbCategoria.FindStringExact(ProductoSeleccionado.Categoria);
             }
 
+            txtPrecio.Text = ProductoSeleccionado.Precio.ToString("N2");
         }
         private void CargarComboCategorias()
         {
@@ -149,29 +150,50 @@ namespace pryTesisVentas
                             ClsAuditoria.Registrar(
                                 conexion,
                                 tx,
-                                modulo: "Stock",
-                                accion: "AJUSTE_STOCK",
-                                entidad: "Producto",
+                                modulo: "Productos",
+                                accion: "Editar",
+                                entidad: "Stock",
                                 idRegistro: ProductoSeleccionado.Id.ToString(),
                                 valorAnterior: $"Stock: {stockAnterior}",
                                 valorNuevo: $"Stock: {stockNuevo}",
-                                detalle: $"Producto: {nombreNuevo} | Ajuste desde Editar Producto"
+                                detalle: $"Edición del stock de {nombreNuevo}"
                             );
                         }
 
-                        // Auditar si cambió nombre, precio o categoría
-                        if (nombreNuevo != nombreAnterior || precioNuevo != precioAnterior || categoriaNueva != categoriaAnterior)
+                        // Auditar solo los datos que realmente cambiaron (nombre, precio o categoría)
+                        var cambiosAnteriores = new List<string>();
+                        var cambiosNuevos = new List<string>();
+
+                        if (nombreNuevo != nombreAnterior)
+                        {
+                            cambiosAnteriores.Add($"Nombre: {nombreAnterior}");
+                            cambiosNuevos.Add($"Nombre: {nombreNuevo}");
+                        }
+
+                        if (precioNuevo != precioAnterior)
+                        {
+                            cambiosAnteriores.Add($"Precio: ${precioAnterior:N2}");
+                            cambiosNuevos.Add($"Precio: ${precioNuevo:N2}");
+                        }
+
+                        if (categoriaNueva != categoriaAnterior)
+                        {
+                            cambiosAnteriores.Add($"Categoría: {categoriaAnterior}");
+                            cambiosNuevos.Add($"Categoría: {categoriaNueva}");
+                        }
+
+                        if (cambiosAnteriores.Count > 0)
                         {
                             ClsAuditoria.Registrar(
                                 conexion,
                                 tx,
                                 modulo: "Productos",
-                                accion: "EDITAR_PRODUCTO",
+                                accion: "Editar",
                                 entidad: "Producto",
                                 idRegistro: ProductoSeleccionado.Id.ToString(),
-                                valorAnterior: $"Nombre: {nombreAnterior} | Precio: ${precioAnterior} | Cat: {categoriaAnterior}",
-                                valorNuevo: $"Nombre: {nombreNuevo} | Precio: ${precioNuevo} | Cat: {categoriaNueva}",
-                                detalle: $"Edición de datos del producto ID {ProductoSeleccionado.Id}"
+                                valorAnterior: string.Join(" | ", cambiosAnteriores),
+                                valorNuevo: string.Join(" | ", cambiosNuevos),
+                                detalle: $"Edición de {nombreNuevo}"
                             );
                         }
 

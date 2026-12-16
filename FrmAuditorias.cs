@@ -278,6 +278,49 @@ namespace pryTesisVentas
         {
             Application.Exit();
         }
+
+        private void dgvAuditorias_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataRowView drv = dgvAuditorias.Rows[e.RowIndex].DataBoundItem as DataRowView;
+            if (drv == null) return;
+
+            string id = drv["IdAuditoria"]?.ToString() ?? "-";
+            string fecha = drv["FechaHora"] != DBNull.Value
+                ? Convert.ToDateTime(drv["FechaHora"]).ToString("dd/MM/yyyy HH:mm:ss")
+                : "-";
+            string usuario = drv["NombreUsuario"]?.ToString() ?? "-";
+            string modulo = drv["Modulo"]?.ToString() ?? "-";
+            string accion = drv["Accion"]?.ToString() ?? "-";
+            string entidad = drv["Entidad"]?.ToString() ?? "-";
+            string idReg = drv["IdRegistro"] != DBNull.Value && !string.IsNullOrWhiteSpace(drv["IdRegistro"].ToString())
+                ? drv["IdRegistro"].ToString()
+                : "-";
+            string valAnterior = drv["ValorAnterior"] != DBNull.Value && !string.IsNullOrWhiteSpace(drv["ValorAnterior"].ToString())
+                ? drv["ValorAnterior"].ToString()
+                : "Sin valor previo";
+            string valNuevo = drv["ValorNuevo"] != DBNull.Value && !string.IsNullOrWhiteSpace(drv["ValorNuevo"].ToString())
+                ? drv["ValorNuevo"].ToString()
+                : "Sin valor nuevo";
+            string detalle = drv["Detalle"]?.ToString() ?? "-";
+
+            string mensaje =
+                $"Auditoría #{id}\n" +
+                $"──────────────────────────────\n" +
+                $"Fecha y hora: {fecha}\n" +
+                $"Usuario: {usuario}\n" +
+                $"Módulo: {modulo}\n" +
+                $"Acción: {accion}\n" +
+                $"Entidad: {entidad} (ID: {idReg})\n" +
+                $"──────────────────────────────\n" +
+                $"Valor anterior: {valAnterior}\n" +
+                $"Valor nuevo: {valNuevo}\n" +
+                $"──────────────────────────────\n" +
+                $"Detalle:\n{detalle}";
+
+            MessageBox.Show(mensaje, "Detalle de Auditoría", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
     public class FiltroAuditoria
     {

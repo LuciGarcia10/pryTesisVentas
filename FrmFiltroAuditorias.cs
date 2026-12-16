@@ -43,13 +43,12 @@ namespace pryTesisVentas
             cmbModulo.Items.AddRange(new object[]
             {
                 "Todos",
-                "Login",
-                "Stock",
+                "Cuenta",
                 "Productos",
                 "Ventas",
                 "Pedidos",
                 "Proveedores",
-                "Usuarios"
+                "Clientes"
             });
             cmbModulo.SelectedIndex = 0;
         }

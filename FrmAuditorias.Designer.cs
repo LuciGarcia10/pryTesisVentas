@@ -282,6 +282,7 @@
             this.dgvAuditorias.RowTemplate.Height = 70;
             this.dgvAuditorias.Size = new System.Drawing.Size(993, 689);
             this.dgvAuditorias.TabIndex = 11;
+            this.dgvAuditorias.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAuditorias_CellDoubleClick);
             // 
             // ClmAuditoria
             // 

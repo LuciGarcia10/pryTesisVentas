@@ -819,14 +819,14 @@ namespace pryTesisVentas
             if (respuesta != DialogResult.Yes)
                 return;
 
-            // Registrar LOGOUT antes de limpiar la sesión
+            // Registrar cierra sesión (LOGOUT) antes de limpiar la sesión
             ClsAuditoria.Registrar(
-                clsConsultas.cadena,
-                modulo: "Login",
-                accion: "LOGOUT",
-                entidad: "Usuario",
-                idRegistro: ClsSesionActual.IdUsuario?.ToString(),
-                detalle: $"Cierre de sesión del usuario {ClsSesionActual.NombreUsuario}"
+                 clsConsultas.cadena,
+                 modulo: "Cuenta",
+                 accion: "Salir",
+                 entidad: "Usuario",
+                 idRegistro: ClsSesionActual.IdUsuario?.ToString(),
+                 detalle: $"Logout de usuario {ClsSesionActual.IdUsuario} ({ClsSesionActual.NombreUsuario})"
             );
 
             // Limpiar sesión
