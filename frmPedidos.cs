@@ -441,6 +441,18 @@ namespace pryTesisVentas
         }
 
         private void btnAuditoria_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmAuditorias());
+
+        private void BtnRegistrarComp_Click(object sender, EventArgs e)
+        {
+            using (var frmComp = new FrmRegistrarComp())
+            {
+                frmComp.StartPosition = FormStartPosition.CenterParent;
+                if (frmComp.ShowDialog(this) == DialogResult.OK)
+                {
+                    CargarPedidosDesdeBD();
+                }
+            }
+        }
     }
 }
 

@@ -31,6 +31,7 @@
             this.webView21 = new Microsoft.Web.WebView2.WinForms.WebView2();
             this.panel1 = new System.Windows.Forms.Panel();
             this.LblUrlActual = new System.Windows.Forms.Label();
+            this.BtnRegistrarComp = new System.Windows.Forms.Button();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.BtnRecargar = new System.Windows.Forms.Button();
             this.BtnAdelante = new System.Windows.Forms.Button();
@@ -46,14 +47,15 @@
             this.webView21.CreationProperties = null;
             this.webView21.DefaultBackgroundColor = System.Drawing.Color.White;
             this.webView21.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.webView21.Location = new System.Drawing.Point(0, 59);
+            this.webView21.Location = new System.Drawing.Point(0, 64);
             this.webView21.Name = "webView21";
-            this.webView21.Size = new System.Drawing.Size(1000, 644);
+            this.webView21.Size = new System.Drawing.Size(1000, 639);
             this.webView21.TabIndex = 0;
             this.webView21.ZoomFactor = 1D;
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.BtnRegistrarComp);
             this.panel1.Controls.Add(this.pctCerrar);
             this.panel1.Controls.Add(this.LblUrlActual);
             this.panel1.Controls.Add(this.BtnRecargar);
@@ -62,7 +64,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1000, 59);
+            this.panel1.Size = new System.Drawing.Size(1000, 64);
             this.panel1.TabIndex = 1;
             // 
             // LblUrlActual
@@ -72,8 +74,22 @@
             this.LblUrlActual.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblUrlActual.Location = new System.Drawing.Point(187, 17);
             this.LblUrlActual.Name = "LblUrlActual";
-            this.LblUrlActual.Size = new System.Drawing.Size(647, 27);
+            this.LblUrlActual.Size = new System.Drawing.Size(532, 27);
             this.LblUrlActual.TabIndex = 3;
+            // 
+            // BtnRegistrarComp
+            // 
+            this.BtnRegistrarComp.BackColor = System.Drawing.Color.DarkCyan;
+            this.BtnRegistrarComp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnRegistrarComp.ForeColor = System.Drawing.Color.White;
+            this.BtnRegistrarComp.Location = new System.Drawing.Point(740, 9);
+            this.BtnRegistrarComp.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnRegistrarComp.Name = "BtnRegistrarComp";
+            this.BtnRegistrarComp.Size = new System.Drawing.Size(192, 42);
+            this.BtnRegistrarComp.TabIndex = 58;
+            this.BtnRegistrarComp.Text = "Registrar comprobante";
+            this.BtnRegistrarComp.UseVisualStyleBackColor = false;
+            this.BtnRegistrarComp.Click += new System.EventHandler(this.BtnRegistrarComp_Click);
             // 
             // pctCerrar
             // 
@@ -120,7 +136,7 @@
             // 
             // FrmNavProveedor
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1000, 703);
             this.Controls.Add(this.webView21);
@@ -149,5 +165,6 @@
         private System.Windows.Forms.Button BtnAtras;
         private System.Windows.Forms.Label LblUrlActual;
         private System.Windows.Forms.PictureBox pctCerrar;
+        private System.Windows.Forms.Button BtnRegistrarComp;
     }
 }

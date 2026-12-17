@@ -137,6 +137,7 @@ namespace pryTesisVentas
 
         private void btnCanalProveedor_Click(object sender, EventArgs e)
         {
+
             if (cmbProveedores.SelectedIndex == -1 || !(cmbProveedores.SelectedItem is DataRowView filaProv))
             {
                 MessageBox.Show("Seleccioná un proveedor primero.", "DigitalFarma",
@@ -166,6 +167,9 @@ namespace pryTesisVentas
                 {
                     frmWeb.ShowDialog(this);
                 }
+
+                this.DialogResult = DialogResult.OK;
+                this.Close();
             }
             else if (string.Equals(canal, "WhatsApp", StringComparison.OrdinalIgnoreCase))
             {
@@ -194,6 +198,7 @@ namespace pryTesisVentas
                 MessageBox.Show("El proveedor seleccionado no tiene un canal válido configurado.",
                     "DigitalFarma", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+
 
         }
 

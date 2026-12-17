@@ -13,7 +13,6 @@ namespace pryTesisVentas
 {
     public partial class frmAñadirProducto : Form
     {
-        string cadenaConexion = "Server=.\\SQLEXPRESS; Database=DigitalFarma; Integrated Security=True";
         public frmAñadirProducto()
         {
             InitializeComponent();

@@ -89,5 +89,19 @@ namespace pryTesisVentas
         {
             this.Close();
         }
+        private int _idProveedorActual; // Seteado al abrir FrmNavProveedor desde frmNuevoPedido
+
+        private void BtnRegistrarComp_Click(object sender, EventArgs e)
+        {
+            using (var frmComprobante = new FrmRegistrarComp(_idProveedorActual))
+            {
+                frmComprobante.StartPosition = FormStartPosition.CenterParent;
+                if (frmComprobante.ShowDialog(this) == DialogResult.OK)
+                {
+                    MessageBox.Show("El pedido quedó registrado. Al volver a Pedidos se verá en la grilla.",
+                        "Pedido registrado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
     }
 }
