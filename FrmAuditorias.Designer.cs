@@ -134,7 +134,7 @@
             this.pnlPedidos.Location = new System.Drawing.Point(312, 32);
             this.pnlPedidos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlPedidos.Name = "pnlPedidos";
-            this.pnlPedidos.Size = new System.Drawing.Size(1018, 761);
+            this.pnlPedidos.Size = new System.Drawing.Size(1018, 752);
             this.pnlPedidos.TabIndex = 58;
             // 
             // pnlFiltrar
@@ -280,7 +280,7 @@
             this.dgvAuditorias.RowHeadersVisible = false;
             this.dgvAuditorias.RowHeadersWidth = 62;
             this.dgvAuditorias.RowTemplate.Height = 70;
-            this.dgvAuditorias.Size = new System.Drawing.Size(993, 689);
+            this.dgvAuditorias.Size = new System.Drawing.Size(993, 673);
             this.dgvAuditorias.TabIndex = 11;
             this.dgvAuditorias.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAuditorias_CellDoubleClick);
             // 
@@ -875,7 +875,9 @@
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "FrmAuditorias";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmAuditorias";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmAuditorias_Load);
             this.pnlPedidos.ResumeLayout(false);
             this.pnlPedidos.PerformLayout();

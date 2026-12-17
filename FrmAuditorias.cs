@@ -114,7 +114,9 @@ namespace pryTesisVentas
             if (dgvAuditorias.Columns.Contains("NombreUsuario"))
                 dgvAuditorias.Columns["NombreUsuario"].FillWeight = 16;
 
-            if (dgvAuditorias.Columns.Contains("modulo"))
+            if (dgvAuditorias.Columns.Contains("Modulo"))
+                dgvAuditorias.Columns["Modulo"].FillWeight = 13;
+            else if (dgvAuditorias.Columns.Contains("modulo"))
                 dgvAuditorias.Columns["modulo"].FillWeight = 13;
 
             if (dgvAuditorias.Columns.Contains("Accion"))
@@ -124,7 +126,7 @@ namespace pryTesisVentas
                 dgvAuditorias.Columns["Entidad"].FillWeight = 13;
 
             if (dgvAuditorias.Columns.Contains("Resumen"))
-                dgvAuditorias.Columns["Resumen"].FillWeight = 24;
+                dgvAuditorias.Columns["Resumen"].FillWeight = 32;
         }
 
         private void CargarAuditorias()
