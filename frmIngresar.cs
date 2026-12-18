@@ -204,5 +204,10 @@ namespace pryTesisVentas
             pnlIngresa.Left = (anchoZonaBlanca - pnlIngresa.Width) / 2;
             pnlIngresa.Top = (this.ClientSize.Height - pnlIngresa.Height) / 2;
         }
+
+        private void pctCerrar_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

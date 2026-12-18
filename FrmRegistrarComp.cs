@@ -135,21 +135,43 @@ namespace pryTesisVentas
 
         private int InsertarPedidoDesdeComprobante(int idProveedor, DateTime fechaPedido, decimal total)
         {
-            string sql = @"
-                INSERT INTO dbo.Pedidos (FechaPedido, FechaRecibido, Total, IdProveedor, IdEstado, DireccionEntrega)
-                VALUES (@FechaPedido, NULL, @Total, @IdProveedor, 1, NULL);
-                SELECT CAST(SCOPE_IDENTITY() AS int);";
+            string sqlContexto = @"
+            DECLARE @b VARBINARY(128) = CAST(@IdUsuario AS VARBINARY(4));
+            SET CONTEXT_INFO @b;";
+
+            string sqlInsert = @"
+            INSERT INTO dbo.Pedidos (FechaPedido, FechaRecibido, Total, IdProveedor, IdEstado, DireccionEntrega)
+            VALUES (@FechaPedido, NULL, @Total, @IdProveedor, 1, NULL);
+            SELECT CAST(SCOPE_IDENTITY() AS int);";
 
             using (var conexion = new SqlConnection(clsConsultas.cadena))
-            using (var cmd = new SqlCommand(sql, conexion))
             {
-                cmd.Parameters.Add("@FechaPedido", SqlDbType.DateTime).Value = fechaPedido;
-                cmd.Parameters.Add("@Total", SqlDbType.Decimal).Value = total;
-                cmd.Parameters.Add("@IdProveedor", SqlDbType.Int).Value = idProveedor;
-
                 conexion.Open();
-                return Convert.ToInt32(cmd.ExecuteScalar());
+
+                using (var cmdCtx = new SqlCommand(sqlContexto, conexion))
+                {
+                    cmdCtx.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = ObtenerIdUsuarioSesion();
+                    cmdCtx.ExecuteNonQuery();
+                }
+
+                using (var cmd = new SqlCommand(sqlInsert, conexion))
+                {
+                    cmd.Parameters.Add("@FechaPedido", SqlDbType.DateTime).Value = fechaPedido;
+                    cmd.Parameters.Add("@Total", SqlDbType.Decimal).Value = total;
+                    cmd.Parameters.Add("@IdProveedor", SqlDbType.Int).Value = idProveedor;
+
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
             }
         }
+
+        private int ObtenerIdUsuarioSesion()
+        {
+            if (ClsSesionActual.IdUsuario.HasValue && ClsSesionActual.IdUsuario.Value > 0)
+                return ClsSesionActual.IdUsuario.Value;
+
+            return 1; // Fallback si no hay sesión activa
+        }
+
     }
 }

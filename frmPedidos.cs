@@ -305,16 +305,20 @@ namespace pryTesisVentas
         }
         private void RegistrarRecepcionPedido(int idPedido)
         {
+            string queryContexto = @"
+            DECLARE @b VARBINARY(128) = CAST(@IdUsuario AS VARBINARY(4));
+            SET CONTEXT_INFO @b;";
+
             // Cambia el estado a 2 (Recibido)
             string queryPedido = "UPDATE Pedidos SET IdEstado = 2 WHERE IdPedido = @IdPedido AND IdEstado = 1";
 
             // Suma la cantidad comprada al stock de cada producto
             string queryStock = @"
-                 UPDATE prod
-                 SET prod.StockActual = prod.StockActual + dp.Cantidad
-                 FROM Productos prod
-                 INNER JOIN DetallePedido dp ON prod.IdProducto = dp.IdProducto
-                 WHERE dp.IdPedido = @IdPedido";
+             UPDATE prod
+             SET prod.StockActual = prod.StockActual + dp.Cantidad
+             FROM Productos prod
+             INNER JOIN DetallePedido dp ON prod.IdProducto = dp.IdProducto
+             WHERE dp.IdPedido = @IdPedido";
 
             try
             {
@@ -325,10 +329,21 @@ namespace pryTesisVentas
                     {
                         try
                         {
+                            // 0. Enviar el usuario de sesión al contexto de SQL Server para el trigger
+                            int idUsuarioSesion = (ClsSesionActual.IdUsuario.HasValue && ClsSesionActual.IdUsuario.Value > 0)
+                                ? ClsSesionActual.IdUsuario.Value
+                                : 1;
+
+                            using (SqlCommand cmdCtx = new SqlCommand(queryContexto, conexion, transaccion))
+                            {
+                                cmdCtx.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuarioSesion;
+                                cmdCtx.ExecuteNonQuery();
+                            }
+
                             // 1. Actualizar el pedido
                             using (SqlCommand cmdPedido = new SqlCommand(queryPedido, conexion, transaccion))
                             {
-                                cmdPedido.Parameters.AddWithValue("@IdPedido", idPedido);
+                                cmdPedido.Parameters.Add("@IdPedido", SqlDbType.Int).Value = idPedido;
                                 int filas = cmdPedido.ExecuteNonQuery();
 
                                 if (filas == 0)
@@ -342,7 +357,7 @@ namespace pryTesisVentas
                             // 2. Aumentar stock de productos
                             using (SqlCommand cmdStock = new SqlCommand(queryStock, conexion, transaccion))
                             {
-                                cmdStock.Parameters.AddWithValue("@IdPedido", idPedido);
+                                cmdStock.Parameters.Add("@IdPedido", SqlDbType.Int).Value = idPedido;
                                 cmdStock.ExecuteNonQuery();
                             }
 
@@ -367,7 +382,8 @@ namespace pryTesisVentas
                 MessageBox.Show("Error al registrar la recepción del pedido: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        
+
+
         private void txtBuscarArriba_TextChanged(object sender, EventArgs e)
         {
             string criterio = txtBuscarArriba.Text.ToLower().Trim();

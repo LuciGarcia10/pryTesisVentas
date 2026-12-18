@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 using System.Windows.Forms;
+using System.IO;
 
 namespace pryTesisVentas
 {
@@ -220,13 +221,13 @@ namespace pryTesisVentas
 
                 string[] columnasTexto =
                 {
-            "NombreUsuario",
-            "Modulo",
-            "Accion",
-            "Entidad",
-            "Detalle",
-            "ValorAnterior",
-            "ValorNuevo"
+                "NombreUsuario",
+                "Modulo",
+                "Accion",
+                "Entidad",
+                "Detalle",
+                "ValorAnterior",
+                "ValorNuevo"
         };
 
                 foreach (string col in columnasTexto)
@@ -322,6 +323,91 @@ namespace pryTesisVentas
                 $"Detalle:\n{detalle}";
 
             MessageBox.Show(mensaje, "Detalle de Auditoría", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnExp_Click(object sender, EventArgs e)
+        {
+            if (dgvAuditorias.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay registros para exportar.", "Exportar",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Exportar auditorías a Excel";
+                dialog.Filter = "Archivo CSV compatible con Excel (*.csv)|*.csv";
+                dialog.FileName = $"Auditorias_{DateTime.Now:yyyyMMdd_HHmm}.csv";
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    ExportarDataGridViewACsv(dgvAuditorias, dialog.FileName);
+                    MessageBox.Show("Auditorías exportadas correctamente.", "Exportar",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al exportar las auditorías: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private static void ExportarDataGridViewACsv(DataGridView grid, string rutaArchivo)
+        {
+            const char separador = ';';
+            var columnasVisibles = grid.Columns
+             .Cast<DataGridViewColumn>()
+             .Where(c => c.Visible && !(c is DataGridViewButtonColumn))
+             .OrderBy(c => c.DisplayIndex)
+             .ToList();
+
+
+            var sb = new StringBuilder();
+
+            // Encabezados
+            sb.AppendLine(string.Join(separador.ToString(),
+                columnasVisibles.Select(c => EscaparCsv(c.HeaderText, separador))));
+
+            // Filas visibles (respeta el filtro activo en dgvAuditorias)
+            foreach (DataGridViewRow row in grid.Rows)
+            {
+                if (row.IsNewRow || !row.Visible)
+                    continue;
+
+                var celdas = columnasVisibles.Select(col =>
+                {
+                    object valor = row.Cells[col.Index].Value;
+                    string texto = valor == null || valor == DBNull.Value
+                        ? string.Empty
+                        : valor is DateTime dt
+                            ? dt.ToString("dd/MM/yyyy HH:mm", CultureInfo.GetCultureInfo("es-AR"))
+                            : valor.ToString();
+
+                    return EscaparCsv(texto, separador);
+                });
+
+                sb.AppendLine(string.Join(separador.ToString(), celdas));
+            }
+
+            // UTF-8 con BOM para que Excel abra bien tildes, ñ y °
+            File.WriteAllText(rutaArchivo, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+        }
+
+        private static string EscaparCsv(string valor, char separador)
+        {
+            if (string.IsNullOrEmpty(valor))
+                return "\"\"";
+
+            string limpio = valor.Replace("\"", "\"\"");
+            if (limpio.Contains(separador) || limpio.Contains('"') || limpio.Contains('\r') || limpio.Contains('\n'))
+                return $"\"{limpio}\"";
+
+            return limpio;
         }
     }
     public class FiltroAuditoria

@@ -212,6 +212,7 @@
             this.btnExp.Text = "Exportar a Excel";
             this.btnExp.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnExp.UseVisualStyleBackColor = false;
+            this.btnExp.Click += new System.EventHandler(this.btnExp_Click);
             // 
             // btnLimpiar
             // 
@@ -235,7 +236,7 @@
             this.lblCC.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCC.Location = new System.Drawing.Point(16, 22);
             this.lblCC.Name = "lblCC";
-            this.lblCC.Size = new System.Drawing.Size(153, 38);
+            this.lblCC.Size = new System.Drawing.Size(133, 32);
             this.lblCC.TabIndex = 0;
             this.lblCC.Text = "Auditorias";
             // 
@@ -392,7 +393,7 @@
             this.lblAudi.ForeColor = System.Drawing.Color.White;
             this.lblAudi.Location = new System.Drawing.Point(183, 6);
             this.lblAudi.Name = "lblAudi";
-            this.lblAudi.Size = new System.Drawing.Size(26, 28);
+            this.lblAudi.Size = new System.Drawing.Size(22, 23);
             this.lblAudi.TabIndex = 57;
             this.lblAudi.Text = ">";
             // 
@@ -431,7 +432,7 @@
             this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label8.Location = new System.Drawing.Point(188, 10);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(26, 28);
+            this.label8.Size = new System.Drawing.Size(22, 23);
             this.label8.TabIndex = 39;
             this.label8.Text = ">";
             // 
@@ -482,7 +483,7 @@
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.Location = new System.Drawing.Point(185, 10);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(26, 28);
+            this.label4.Size = new System.Drawing.Size(22, 23);
             this.label4.TabIndex = 39;
             this.label4.Text = ">";
             // 
@@ -532,7 +533,7 @@
             this.label10.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label10.Location = new System.Drawing.Point(221, 30);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(26, 28);
+            this.label10.Size = new System.Drawing.Size(22, 23);
             this.label10.TabIndex = 38;
             this.label10.Text = ">";
             // 
@@ -555,7 +556,7 @@
             this.lblDescri.ForeColor = System.Drawing.SystemColors.ButtonShadow;
             this.lblDescri.Location = new System.Drawing.Point(78, 50);
             this.lblDescri.Name = "lblDescri";
-            this.lblDescri.Size = new System.Drawing.Size(120, 19);
+            this.lblDescri.Size = new System.Drawing.Size(104, 15);
             this.lblDescri.TabIndex = 1;
             this.lblDescri.Text = "Farmacia Cordoba";
             // 
@@ -592,7 +593,7 @@
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(185, 10);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(26, 28);
+            this.label9.Size = new System.Drawing.Size(22, 23);
             this.label9.TabIndex = 39;
             this.label9.Text = ">";
             // 
@@ -643,7 +644,7 @@
             this.label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label7.Location = new System.Drawing.Point(188, 11);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(26, 28);
+            this.label7.Size = new System.Drawing.Size(22, 23);
             this.label7.TabIndex = 39;
             this.label7.Text = ">";
             // 
@@ -694,7 +695,7 @@
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.Location = new System.Drawing.Point(187, 10);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(26, 28);
+            this.label6.Size = new System.Drawing.Size(22, 23);
             this.label6.TabIndex = 39;
             this.label6.Text = ">";
             // 
@@ -756,7 +757,7 @@
             this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label2.Location = new System.Drawing.Point(185, 10);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(26, 28);
+            this.label2.Size = new System.Drawing.Size(22, 23);
             this.label2.TabIndex = 37;
             this.label2.Text = ">";
             // 
@@ -796,7 +797,7 @@
             this.lblInicio.ForeColor = System.Drawing.Color.Black;
             this.lblInicio.Location = new System.Drawing.Point(185, 10);
             this.lblInicio.Name = "lblInicio";
-            this.lblInicio.Size = new System.Drawing.Size(26, 28);
+            this.lblInicio.Size = new System.Drawing.Size(22, 23);
             this.lblInicio.TabIndex = 37;
             this.lblInicio.Text = ">";
             // 
@@ -835,7 +836,7 @@
             this.label3.Location = new System.Drawing.Point(80, 30);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(159, 32);
+            this.label3.Size = new System.Drawing.Size(133, 28);
             this.label3.TabIndex = 33;
             this.label3.Text = "DigitalFarma";
             // 
@@ -866,7 +867,7 @@
             // 
             // FrmAuditorias
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1392, 798);
             this.Controls.Add(this.pctCerrar);

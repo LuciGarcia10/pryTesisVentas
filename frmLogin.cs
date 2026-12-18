@@ -302,12 +302,17 @@ namespace pryTesisVentas
                 pnlAccesoLogin.Top = 20;
             }
 
-            if (pnlBranding != null && pnlCrearCuenta != null)
-            {
-                pnlBranding.Left = (pnlCrearCuenta.Width - pnlBranding.Width) / 2;
-                pnlBranding.Top = (pnlCrearCuenta.Height - pnlBranding.Height) / 2;
-            }
+            //if (pnlBranding != null && pnlCrearCuenta != null)
+            //{
+                //pnlBranding.Left = (pnlCrearCuenta.Width - pnlBranding.Width) / 2;
+                //pnlBranding.Top = (pnlCrearCuenta.Height - pnlBranding.Height) / 2;
+            //}
+            
+        }
 
+        private void pctCerrar_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
 
 

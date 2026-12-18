@@ -201,9 +201,9 @@
             // 
             // txtTotal
             // 
-            this.txtTotal.Location = new System.Drawing.Point(60, 329);
+            this.txtTotal.Location = new System.Drawing.Point(63, 329);
             this.txtTotal.Name = "txtTotal";
-            this.txtTotal.Size = new System.Drawing.Size(222, 27);
+            this.txtTotal.Size = new System.Drawing.Size(219, 27);
             this.txtTotal.TabIndex = 74;
             // 
             // FrmRegistrarComp
