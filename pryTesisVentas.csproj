@@ -144,12 +144,6 @@
     <Compile Include="frmCambiarRol.Designer.cs">
       <DependentUpon>frmCambiarRol.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmCompras.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmCompras.Designer.cs">
-      <DependentUpon>frmCompras.cs</DependentUpon>
-    </Compile>
     <Compile Include="frmCuentasCorrientes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -308,9 +302,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmCambiarRol.resx">
       <DependentUpon>frmCambiarRol.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmCompras.resx">
-      <DependentUpon>frmCompras.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCuentasCorrientes.resx">
       <DependentUpon>frmCuentasCorrientes.cs</DependentUpon>
