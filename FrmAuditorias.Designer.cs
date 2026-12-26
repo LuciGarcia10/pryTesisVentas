@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmAuditorias));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlPedidos = new System.Windows.Forms.Panel();
             this.pnlFiltrar = new System.Windows.Forms.Panel();
             this.pictureBox10 = new System.Windows.Forms.PictureBox();
@@ -143,8 +143,8 @@
             this.pnlFiltrar.BackColor = System.Drawing.SystemColors.HighlightText;
             this.pnlFiltrar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pnlFiltrar.Controls.Add(this.pictureBox10);
-            this.pnlFiltrar.Controls.Add(this.btnFiltrar);
             this.pnlFiltrar.Controls.Add(this.pictureBox2);
+            this.pnlFiltrar.Controls.Add(this.btnFiltrar);
             this.pnlFiltrar.Location = new System.Drawing.Point(725, 13);
             this.pnlFiltrar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlFiltrar.Name = "pnlFiltrar";
@@ -176,7 +176,7 @@
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(2, 2);
+            this.pictureBox2.Location = new System.Drawing.Point(26, 2);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(28, 25);
@@ -236,7 +236,7 @@
             this.lblCC.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCC.Location = new System.Drawing.Point(16, 22);
             this.lblCC.Name = "lblCC";
-            this.lblCC.Size = new System.Drawing.Size(153, 38);
+            this.lblCC.Size = new System.Drawing.Size(133, 32);
             this.lblCC.TabIndex = 0;
             this.lblCC.Text = "Auditorias";
             // 
@@ -250,10 +250,10 @@
             this.dgvAuditorias.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvAuditorias.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvAuditorias.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvAuditorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvAuditorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvAuditorias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAuditorias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.ClmAuditoria,
@@ -264,14 +264,14 @@
             this.Entidad,
             this.Resumen});
             this.dgvAuditorias.Cursor = System.Windows.Forms.Cursors.Hand;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlLight;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvAuditorias.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlLight;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvAuditorias.DefaultCellStyle = dataGridViewCellStyle8;
             this.dgvAuditorias.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvAuditorias.EnableHeadersVisualStyles = false;
             this.dgvAuditorias.GridColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -288,10 +288,10 @@
             // ClmAuditoria
             // 
             this.ClmAuditoria.DataPropertyName = "IdAuditoria";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.ClmAuditoria.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.ClmAuditoria.DefaultCellStyle = dataGridViewCellStyle6;
             this.ClmAuditoria.HeaderText = "ID";
             this.ClmAuditoria.MinimumWidth = 8;
             this.ClmAuditoria.Name = "ClmAuditoria";
@@ -300,9 +300,9 @@
             // FechaHora
             // 
             this.FechaHora.DataPropertyName = "FechaHora";
-            dataGridViewCellStyle3.Format = "G";
-            dataGridViewCellStyle3.NullValue = null;
-            this.FechaHora.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Format = "G";
+            dataGridViewCellStyle7.NullValue = null;
+            this.FechaHora.DefaultCellStyle = dataGridViewCellStyle7;
             this.FechaHora.HeaderText = "Fecha";
             this.FechaHora.MinimumWidth = 8;
             this.FechaHora.Name = "FechaHora";
@@ -393,7 +393,7 @@
             this.lblAudi.ForeColor = System.Drawing.Color.White;
             this.lblAudi.Location = new System.Drawing.Point(183, 6);
             this.lblAudi.Name = "lblAudi";
-            this.lblAudi.Size = new System.Drawing.Size(26, 28);
+            this.lblAudi.Size = new System.Drawing.Size(22, 23);
             this.lblAudi.TabIndex = 57;
             this.lblAudi.Text = ">";
             // 
@@ -432,7 +432,7 @@
             this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label8.Location = new System.Drawing.Point(188, 10);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(26, 28);
+            this.label8.Size = new System.Drawing.Size(22, 23);
             this.label8.TabIndex = 39;
             this.label8.Text = ">";
             // 
@@ -483,7 +483,7 @@
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.Location = new System.Drawing.Point(185, 10);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(26, 28);
+            this.label4.Size = new System.Drawing.Size(22, 23);
             this.label4.TabIndex = 39;
             this.label4.Text = ">";
             // 
@@ -534,7 +534,7 @@
             this.label10.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label10.Location = new System.Drawing.Point(221, 30);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(26, 28);
+            this.label10.Size = new System.Drawing.Size(22, 23);
             this.label10.TabIndex = 38;
             this.label10.Text = ">";
             // 
@@ -557,7 +557,7 @@
             this.lblDescri.ForeColor = System.Drawing.SystemColors.ButtonShadow;
             this.lblDescri.Location = new System.Drawing.Point(78, 50);
             this.lblDescri.Name = "lblDescri";
-            this.lblDescri.Size = new System.Drawing.Size(120, 19);
+            this.lblDescri.Size = new System.Drawing.Size(104, 15);
             this.lblDescri.TabIndex = 1;
             this.lblDescri.Text = "Farmacia Cordoba";
             // 
@@ -594,7 +594,7 @@
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(185, 10);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(26, 28);
+            this.label9.Size = new System.Drawing.Size(22, 23);
             this.label9.TabIndex = 39;
             this.label9.Text = ">";
             // 
@@ -645,7 +645,7 @@
             this.label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label7.Location = new System.Drawing.Point(188, 11);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(26, 28);
+            this.label7.Size = new System.Drawing.Size(22, 23);
             this.label7.TabIndex = 39;
             this.label7.Text = ">";
             // 
@@ -696,7 +696,7 @@
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.Location = new System.Drawing.Point(187, 10);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(26, 28);
+            this.label6.Size = new System.Drawing.Size(22, 23);
             this.label6.TabIndex = 39;
             this.label6.Text = ">";
             // 
@@ -758,7 +758,7 @@
             this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label2.Location = new System.Drawing.Point(185, 10);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(26, 28);
+            this.label2.Size = new System.Drawing.Size(22, 23);
             this.label2.TabIndex = 37;
             this.label2.Text = ">";
             // 
@@ -798,7 +798,7 @@
             this.lblInicio.ForeColor = System.Drawing.Color.Black;
             this.lblInicio.Location = new System.Drawing.Point(185, 10);
             this.lblInicio.Name = "lblInicio";
-            this.lblInicio.Size = new System.Drawing.Size(26, 28);
+            this.lblInicio.Size = new System.Drawing.Size(22, 23);
             this.lblInicio.TabIndex = 37;
             this.lblInicio.Text = ">";
             // 
@@ -837,7 +837,7 @@
             this.label3.Location = new System.Drawing.Point(80, 30);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(159, 32);
+            this.label3.Size = new System.Drawing.Size(133, 28);
             this.label3.TabIndex = 33;
             this.label3.Text = "DigitalFarma";
             // 
@@ -868,7 +868,7 @@
             // 
             // FrmAuditorias
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1392, 798);
             this.Controls.Add(this.pctCerrar);
