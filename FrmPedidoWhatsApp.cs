@@ -42,7 +42,7 @@ namespace pryTesisVentas
             ConfigurarTabla();
             CargarProductosDesdeBase();
 
-            // Si ya eligió un producto en frmNuevoPedido, lo dejamos preseleccionado
+            // Si ya eligio un producto en frmNuevoPedido, lo dejamos preseleccionado
             if (!string.IsNullOrWhiteSpace(_productoInicial))
             {
                 int indice = cmbProductos.FindStringExact(_productoInicial);
