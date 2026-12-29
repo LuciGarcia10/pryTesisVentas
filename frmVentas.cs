@@ -17,7 +17,7 @@ namespace pryTesisVentas
         // Lista en memoria con los datos cargados desde la base de datos
         private List<Producto> listaProductos = new List<Producto>();
 
-        // 🌟 CADENA DE CONEXIÓN ACTIVADA
+        // CADENA DE CONEXION ACTIVADA
         private readonly string cadenaConexion = clsConsultas.cadena;
 
         public frmVentas()
@@ -63,7 +63,7 @@ namespace pryTesisVentas
 
         private void ConfigurarColumnasGrilla()
         {
-            // 🎨 ESTILIZACIÓN IDÉNTICA A CUENTAS CORRIENTES
+            // ESTILIZACION
 
             // Bordes y estructura general
             dgvVentas.BackgroundColor = Color.White;
@@ -158,13 +158,13 @@ namespace pryTesisVentas
             {
                 int n = dgvVentas.Rows.Add();
 
-                // 1. Armamos el subtítulo con la Categoría y el Vencimiento (si existe)
+                //Armamos el subtitulo con la Categoria y el Vencimiento (si existe)
                 string fechaVto = prod.FechaVencimiento != DateTime.MinValue
                     ? $" • Vto: {prod.FechaVencimiento:dd/MM/yyyy}"
                     : "";
                 string subtitulo = $"{prod.Categoria}{fechaVto}";
 
-                // 2. Colocamos en 'colProducto' el Nombre arriba y el subtítulo abajo con \n
+                // Ponemos en 'colProducto' el Nombre arriba y el subtítulo abajo con \n
                 dgvVentas.Rows[n].Cells["colProducto"].Value = $"{prod.Nombre}\n{subtitulo}";
 
                 // 3. Demás columnas de la grilla
@@ -174,10 +174,10 @@ namespace pryTesisVentas
             }
         }
 
-        // 3. Método auxiliar para refrescar la grilla de forma limpia
+        //Metodo auxiliar para actualizar la grilla 
         public void ActualizarGrilla(List<Producto> lista)
         {
-            dgvVentas.DataSource = null; // Limpia el origen anterior para forzar el refresco
+            dgvVentas.DataSource = null; // Limpia el origen anterior para forzar la actualización
             dgvVentas.DataSource = lista; // Asigna la nueva lista ordenada
         }
 
@@ -308,7 +308,7 @@ namespace pryTesisVentas
 
             string categoriaSeleccionada = cmbFiltrar.SelectedItem.ToString().Trim();
 
-            // Si seleccionó la opción por defecto o "Todas", mostramos toda la lista
+            // Si selecciono la opción por defecto o "Todas", mostramos toda la lista
             if (cmbFiltrar.SelectedIndex == 0 || categoriaSeleccionada.Equals("Todas", StringComparison.OrdinalIgnoreCase))
             {
                 MostrarEnGrilla(listaProductos);

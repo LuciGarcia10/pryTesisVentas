@@ -176,7 +176,7 @@ namespace pryTesisVentas
 
             dgvPedidos.RowHeadersVisible = false;
             dgvPedidos.AllowUserToAddRows = false;
-            dgvPedidos.ReadOnly = false; // Debe ser false para permitir hacer clic en el botón de la celda
+            dgvPedidos.ReadOnly = false; // Tiene que ser false para permitir hacer click en el boton de la celda
 
             // Ponemos todas las columnas existentes como ReadOnly excepto los botones
             foreach (DataGridViewColumn col in dgvPedidos.Columns)
@@ -219,7 +219,7 @@ namespace pryTesisVentas
         private void cmbFiltrar_DropDown(object sender, EventArgs e)
         {
             SendKeys.Send("{ESC}");
-            AbrirFiltro(); // Meté tu lógica de apertura en un método aparte
+            AbrirFiltro();
         }
         private void AbrirFiltro()
         {
@@ -251,7 +251,7 @@ namespace pryTesisVentas
 
             string colNombre = dgvPedidos.Columns[e.ColumnIndex].Name;
 
-            // 1. Clic en VER DETALLE (Ojito)
+            // VER DETALLE (Ojito)
             if (colNombre == "btnVerDetalle")
             {
                 clsPedido pedidoSeleccionado = dgvPedidos.Rows[e.RowIndex].DataBoundItem as clsPedido;
@@ -278,7 +278,7 @@ namespace pryTesisVentas
                 }
             }
 
-            // 2. Clic en BOTÓN RECIBIR
+            // BOTON RECIBIR
             if (colNombre == "btnRecibir")
             {
                 clsPedido pedidoSeleccionado = dgvPedidos.Rows[e.RowIndex].DataBoundItem as clsPedido;

@@ -170,7 +170,7 @@ namespace pryTesisVentas
             if (ClsSesionActual.IdUsuario.HasValue && ClsSesionActual.IdUsuario.Value > 0)
                 return ClsSesionActual.IdUsuario.Value;
 
-            return 1; // Fallback si no hay sesión activa
+            return 1; //si no hay sesión activa
         }
 
     }
