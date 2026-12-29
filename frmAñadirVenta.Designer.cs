@@ -33,28 +33,28 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.lblProducto = new System.Windows.Forms.Label();
-            this.lblCompras = new System.Windows.Forms.Label();
-            this.panel12 = new System.Windows.Forms.Panel();
+            this.lblVentas = new System.Windows.Forms.Label();
+            this.pnlBuscar = new System.Windows.Forms.Panel();
             this.lblBuscarArriba = new System.Windows.Forms.Label();
             this.txtBuscar = new System.Windows.Forms.TextBox();
-            this.pictureBox12 = new System.Windows.Forms.PictureBox();
+            this.pctBuscar = new System.Windows.Forms.PictureBox();
             this.lblCantidad = new System.Windows.Forms.Label();
             this.numCantidad = new System.Windows.Forms.NumericUpDown();
-            this.btnAñadiraCompras = new System.Windows.Forms.Button();
+            this.btnAñadiraVentas = new System.Windows.Forms.Button();
             this.btnEliminar = new System.Windows.Forms.Button();
             this.pnlVentasdeProductos = new System.Windows.Forms.Panel();
             this.txtPrecioTotal = new System.Windows.Forms.TextBox();
             this.lblPrecioTotal = new System.Windows.Forms.Label();
             this.dgvCompras = new System.Windows.Forms.DataGridView();
-            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Producto = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Precio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnCancelar = new System.Windows.Forms.Button();
             this.btnCobrar = new System.Windows.Forms.Button();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Producto = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Precio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.panel12.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
+            this.pnlBuscar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pctBuscar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             this.pnlVentasdeProductos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompras)).BeginInit();
@@ -91,28 +91,28 @@
             this.lblProducto.TabIndex = 2;
             this.lblProducto.Text = "Producto";
             // 
-            // lblCompras
+            // lblVentas
             // 
-            this.lblCompras.AutoSize = true;
-            this.lblCompras.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCompras.Location = new System.Drawing.Point(304, 60);
-            this.lblCompras.Name = "lblCompras";
-            this.lblCompras.Size = new System.Drawing.Size(86, 25);
-            this.lblCompras.TabIndex = 3;
-            this.lblCompras.Text = "Compras";
+            this.lblVentas.AutoSize = true;
+            this.lblVentas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVentas.Location = new System.Drawing.Point(304, 60);
+            this.lblVentas.Name = "lblVentas";
+            this.lblVentas.Size = new System.Drawing.Size(69, 25);
+            this.lblVentas.TabIndex = 3;
+            this.lblVentas.Text = "Ventas";
             // 
-            // panel12
+            // pnlBuscar
             // 
-            this.panel12.BackColor = System.Drawing.SystemColors.HighlightText;
-            this.panel12.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.panel12.Controls.Add(this.lblBuscarArriba);
-            this.panel12.Controls.Add(this.txtBuscar);
-            this.panel12.Controls.Add(this.pictureBox12);
-            this.panel12.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel12.Location = new System.Drawing.Point(6, 88);
-            this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(266, 32);
-            this.panel12.TabIndex = 15;
+            this.pnlBuscar.BackColor = System.Drawing.SystemColors.HighlightText;
+            this.pnlBuscar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.pnlBuscar.Controls.Add(this.lblBuscarArriba);
+            this.pnlBuscar.Controls.Add(this.txtBuscar);
+            this.pnlBuscar.Controls.Add(this.pctBuscar);
+            this.pnlBuscar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlBuscar.Location = new System.Drawing.Point(6, 88);
+            this.pnlBuscar.Name = "pnlBuscar";
+            this.pnlBuscar.Size = new System.Drawing.Size(266, 32);
+            this.pnlBuscar.TabIndex = 15;
             // 
             // lblBuscarArriba
             // 
@@ -136,16 +136,19 @@
             this.txtBuscar.Name = "txtBuscar";
             this.txtBuscar.Size = new System.Drawing.Size(166, 22);
             this.txtBuscar.TabIndex = 9;
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
+            this.txtBuscar.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtBuscar_KeyDown);
             // 
-            // pictureBox12
+            // pctBuscar
             // 
-            this.pictureBox12.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox12.Image")));
-            this.pictureBox12.Location = new System.Drawing.Point(232, 0);
-            this.pictureBox12.Name = "pictureBox12";
-            this.pictureBox12.Size = new System.Drawing.Size(32, 31);
-            this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox12.TabIndex = 11;
-            this.pictureBox12.TabStop = false;
+            this.pctBuscar.Image = ((System.Drawing.Image)(resources.GetObject("pctBuscar.Image")));
+            this.pctBuscar.Location = new System.Drawing.Point(232, 0);
+            this.pctBuscar.Name = "pctBuscar";
+            this.pctBuscar.Size = new System.Drawing.Size(32, 31);
+            this.pctBuscar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pctBuscar.TabIndex = 11;
+            this.pctBuscar.TabStop = false;
+            this.pctBuscar.Click += new System.EventHandler(this.pctBuscar_Click);
             // 
             // lblCantidad
             // 
@@ -164,17 +167,18 @@
             this.numCantidad.Size = new System.Drawing.Size(120, 26);
             this.numCantidad.TabIndex = 18;
             // 
-            // btnAñadiraCompras
+            // btnAñadiraVentas
             // 
-            this.btnAñadiraCompras.BackColor = System.Drawing.Color.Teal;
-            this.btnAñadiraCompras.Font = new System.Drawing.Font("Segoe UI Semibold", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAñadiraCompras.ForeColor = System.Drawing.Color.White;
-            this.btnAñadiraCompras.Location = new System.Drawing.Point(116, 185);
-            this.btnAñadiraCompras.Name = "btnAñadiraCompras";
-            this.btnAñadiraCompras.Size = new System.Drawing.Size(156, 62);
-            this.btnAñadiraCompras.TabIndex = 65;
-            this.btnAñadiraCompras.Text = "Añadir a compras()";
-            this.btnAñadiraCompras.UseVisualStyleBackColor = false;
+            this.btnAñadiraVentas.BackColor = System.Drawing.Color.Teal;
+            this.btnAñadiraVentas.Font = new System.Drawing.Font("Segoe UI Semibold", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAñadiraVentas.ForeColor = System.Drawing.Color.White;
+            this.btnAñadiraVentas.Location = new System.Drawing.Point(116, 185);
+            this.btnAñadiraVentas.Name = "btnAñadiraVentas";
+            this.btnAñadiraVentas.Size = new System.Drawing.Size(156, 62);
+            this.btnAñadiraVentas.TabIndex = 65;
+            this.btnAñadiraVentas.Text = "Añadir a ventas()";
+            this.btnAñadiraVentas.UseVisualStyleBackColor = false;
+            this.btnAñadiraVentas.Click += new System.EventHandler(this.btnAñadiraVentas_Click);
             // 
             // btnEliminar
             // 
@@ -211,7 +215,7 @@
             // lblPrecioTotal
             // 
             this.lblPrecioTotal.AutoSize = true;
-            this.lblPrecioTotal.Location = new System.Drawing.Point(244, 258);
+            this.lblPrecioTotal.Location = new System.Drawing.Point(244, 262);
             this.lblPrecioTotal.Name = "lblPrecioTotal";
             this.lblPrecioTotal.Size = new System.Drawing.Size(89, 21);
             this.lblPrecioTotal.TabIndex = 12;
@@ -238,7 +242,7 @@
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvCompras.DefaultCellStyle = dataGridViewCellStyle1;
             this.dgvCompras.EnableHeadersVisualStyles = false;
-            this.dgvCompras.GridColor = System.Drawing.SystemColors.AppWorkspace;
+            this.dgvCompras.GridColor = System.Drawing.Color.Gainsboro;
             this.dgvCompras.Location = new System.Drawing.Point(12, 6);
             this.dgvCompras.Name = "dgvCompras";
             this.dgvCompras.RowHeadersVisible = false;
@@ -247,27 +251,6 @@
             this.dgvCompras.Size = new System.Drawing.Size(458, 234);
             this.dgvCompras.TabIndex = 11;
             this.dgvCompras.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCompras_CellContentClick);
-            // 
-            // Cantidad
-            // 
-            this.Cantidad.HeaderText = "Cantidad";
-            this.Cantidad.MinimumWidth = 8;
-            this.Cantidad.Name = "Cantidad";
-            this.Cantidad.Width = 150;
-            // 
-            // Producto
-            // 
-            this.Producto.HeaderText = "Producto";
-            this.Producto.MinimumWidth = 8;
-            this.Producto.Name = "Producto";
-            this.Producto.Width = 150;
-            // 
-            // Precio
-            // 
-            this.Precio.HeaderText = "Precio";
-            this.Precio.MinimumWidth = 8;
-            this.Precio.Name = "Precio";
-            this.Precio.Width = 150;
             // 
             // btnCancelar
             // 
@@ -299,13 +282,37 @@
             // 
             this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
             this.pctCerrar.Location = new System.Drawing.Point(744, 8);
-            this.pctCerrar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.pctCerrar.Name = "pctCerrar";
             this.pctCerrar.Size = new System.Drawing.Size(32, 28);
             this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctCerrar.TabIndex = 71;
             this.pctCerrar.TabStop = false;
             this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.DataPropertyName = "Cantidad";
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.MinimumWidth = 8;
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.Width = 150;
+            // 
+            // Producto
+            // 
+            this.Producto.DataPropertyName = "Producto";
+            this.Producto.HeaderText = "Producto";
+            this.Producto.MinimumWidth = 8;
+            this.Producto.Name = "Producto";
+            this.Producto.Width = 150;
+            // 
+            // Precio
+            // 
+            this.Precio.DataPropertyName = "PrecioTotal";
+            this.Precio.HeaderText = "Precio";
+            this.Precio.MinimumWidth = 8;
+            this.Precio.Name = "Precio";
+            this.Precio.Width = 150;
             // 
             // frmAñadirVenta
             // 
@@ -317,11 +324,11 @@
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.pnlVentasdeProductos);
             this.Controls.Add(this.btnEliminar);
-            this.Controls.Add(this.btnAñadiraCompras);
+            this.Controls.Add(this.btnAñadiraVentas);
             this.Controls.Add(this.numCantidad);
             this.Controls.Add(this.lblCantidad);
-            this.Controls.Add(this.panel12);
-            this.Controls.Add(this.lblCompras);
+            this.Controls.Add(this.pnlBuscar);
+            this.Controls.Add(this.lblVentas);
             this.Controls.Add(this.lblProducto);
             this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.pictureBox1);
@@ -330,9 +337,9 @@
             this.Text = "frmAñadirVenta";
             this.Load += new System.EventHandler(this.frmAñadirVenta_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.panel12.ResumeLayout(false);
-            this.panel12.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
+            this.pnlBuscar.ResumeLayout(false);
+            this.pnlBuscar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pctBuscar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             this.pnlVentasdeProductos.ResumeLayout(false);
             this.pnlVentasdeProductos.PerformLayout();
@@ -348,24 +355,24 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.Label lblProducto;
-        private System.Windows.Forms.Label lblCompras;
-        private System.Windows.Forms.Panel panel12;
+        private System.Windows.Forms.Label lblVentas;
+        private System.Windows.Forms.Panel pnlBuscar;
         private System.Windows.Forms.Label lblBuscarArriba;
         private System.Windows.Forms.TextBox txtBuscar;
-        private System.Windows.Forms.PictureBox pictureBox12;
+        private System.Windows.Forms.PictureBox pctBuscar;
         private System.Windows.Forms.Label lblCantidad;
         private System.Windows.Forms.NumericUpDown numCantidad;
-        private System.Windows.Forms.Button btnAñadiraCompras;
+        private System.Windows.Forms.Button btnAñadiraVentas;
         private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.Panel pnlVentasdeProductos;
         private System.Windows.Forms.DataGridView dgvCompras;
         private System.Windows.Forms.TextBox txtPrecioTotal;
         private System.Windows.Forms.Label lblPrecioTotal;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Producto;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Precio;
         private System.Windows.Forms.Button btnCancelar;
         private System.Windows.Forms.Button btnCobrar;
         private System.Windows.Forms.PictureBox pctCerrar;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Producto;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Precio;
     }
 }

@@ -227,15 +227,79 @@ namespace pryTesisVentas
 
         private void btnAgregarProductos_Click(object sender, EventArgs e)
         {
-            // Si tu botón "Agregar Venta" en el diseñador se llama btnAgregarProductos o btnAgregarVenta:
-            frmAñadirVenta frm = new frmAñadirVenta();
-
-            // Si el usuario confirma y guarda la venta con DialogResult.OK
-            if (frm.ShowDialog() == DialogResult.OK)
+            using (frmAñadirVenta frm = new frmAñadirVenta())
             {
-                // Recarga los datos actualizados de stock desde la base de datos
-                CargarDatosDesdeBD();
+                if (frm.ShowDialog() == DialogResult.OK)
+                {
+                    CargarDatosDesdeBD();
+                    SumarVentasEnGrilla(frm.ComprasConfirmadas);
+                }
             }
+        }
+
+        private void SumarVentasEnGrilla(List<ItemCompra> compras)
+        {
+            if (compras == null || compras.Count == 0)
+                return;
+
+            bool huboCambios = false;
+
+            foreach (var compra in compras)
+            {
+                foreach (DataGridViewRow fila in dgvVentas.Rows)
+                {
+                    if (fila.IsNewRow) continue;
+
+                    string nombreFila = ObtenerValorCelda(fila, "Productos", "nombreProd")?.ToString();
+                    if (!string.Equals(nombreFila?.Trim(), compra.Producto?.Trim(), StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    // Sumar en Ventas (ventasTotales)
+                    var celdaVentas = ObtenerCelda(fila, "Ventas", "ventasTotales");
+                    if (celdaVentas != null)
+                    {
+                        int ventasActuales = celdaVentas.Value == null || celdaVentas.Value == DBNull.Value
+                            ? 0
+                            : Convert.ToInt32(celdaVentas.Value);
+
+                        celdaVentas.Value = ventasActuales + compra.Cantidad;
+                        huboCambios = true;
+                    }
+
+                    // descontar Stock (stockActual) en la grilla si la BD aún no lo restó
+                    var celdaStock = ObtenerCelda(fila, "Stock", "stockActual");
+                    if (celdaStock != null && celdaStock.Value != null && celdaStock.Value != DBNull.Value)
+                    {
+                        int stockActual = Convert.ToInt32(celdaStock.Value);
+                        celdaStock.Value = Math.Max(0, stockActual - compra.Cantidad);
+                        huboCambios = true;
+                    }
+
+                    break;
+                }
+            }
+
+            if (huboCambios)
+            {
+                dgvVentas.Refresh();
+            }
+        }
+        private object ObtenerValorCelda(DataGridViewRow fila, string nombreColumna, string dataPropertyName)
+        {
+            return ObtenerCelda(fila, nombreColumna, dataPropertyName)?.Value;
+        }
+        private DataGridViewCell ObtenerCelda(DataGridViewRow fila, string nombreColumna, string dataPropertyName)
+        {
+            if (dgvVentas.Columns.Contains(nombreColumna))
+                return fila.Cells[nombreColumna];
+
+            foreach (DataGridViewColumn col in dgvVentas.Columns)
+            {
+                if (string.Equals(col.DataPropertyName, dataPropertyName, StringComparison.OrdinalIgnoreCase))
+                    return fila.Cells[col.Index];
+            }
+
+            return null;
         }
 
         private void cmbFiltrar_SelectedIndexChanged(object sender, EventArgs e)
