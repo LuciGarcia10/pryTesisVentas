@@ -34,6 +34,9 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.pnlContenedorPrincipal = new System.Windows.Forms.Panel();
             this.pnlAuditoria = new System.Windows.Forms.Panel();
             this.lblAudi = new System.Windows.Forms.Label();
@@ -132,6 +135,10 @@
             this.panel14 = new System.Windows.Forms.Panel();
             this.panel15 = new System.Windows.Forms.Panel();
             this.pctCerrar = new System.Windows.Forms.PictureBox();
+            this.pnlTopProductos = new System.Windows.Forms.Panel();
+            this.chartTopProductos = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.cmbTopProductos = new System.Windows.Forms.ComboBox();
+            this.lblTitulo = new System.Windows.Forms.Label();
             this.pnlContenedorPrincipal.SuspendLayout();
             this.pnlAuditoria.SuspendLayout();
             this.pnlEstadisticas.SuspendLayout();
@@ -174,6 +181,8 @@
             this.panel14.SuspendLayout();
             this.panel15.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).BeginInit();
+            this.pnlTopProductos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartTopProductos)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlContenedorPrincipal
@@ -194,7 +203,7 @@
             this.pnlContenedorPrincipal.Location = new System.Drawing.Point(0, 0);
             this.pnlContenedorPrincipal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlContenedorPrincipal.Name = "pnlContenedorPrincipal";
-            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1222);
+            this.pnlContenedorPrincipal.Size = new System.Drawing.Size(291, 1225);
             this.pnlContenedorPrincipal.TabIndex = 12;
             // 
             // pnlAuditoria
@@ -280,7 +289,7 @@
             this.panel4.Controls.Add(this.pictureBox10);
             this.panel4.Controls.Add(this.btnPerfil);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 1124);
+            this.panel4.Location = new System.Drawing.Point(0, 1127);
             this.panel4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(291, 98);
@@ -660,10 +669,10 @@
             this.pnlPrevisualizacion.Controls.Add(this.crtGananciasMensuales);
             this.pnlPrevisualizacion.Controls.Add(this.lblPrevi);
             this.pnlPrevisualizacion.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlPrevisualizacion.Location = new System.Drawing.Point(309, 300);
+            this.pnlPrevisualizacion.Location = new System.Drawing.Point(309, 494);
             this.pnlPrevisualizacion.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlPrevisualizacion.Name = "pnlPrevisualizacion";
-            this.pnlPrevisualizacion.Size = new System.Drawing.Size(605, 338);
+            this.pnlPrevisualizacion.Size = new System.Drawing.Size(603, 338);
             this.pnlPrevisualizacion.TabIndex = 13;
             // 
             // lblPorcentajesdelmes
@@ -720,7 +729,7 @@
             series1.Name = "Series1";
             series1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen;
             this.crtGananciasMensuales.Series.Add(series1);
-            this.crtGananciasMensuales.Size = new System.Drawing.Size(540, 188);
+            this.crtGananciasMensuales.Size = new System.Drawing.Size(538, 188);
             this.crtGananciasMensuales.TabIndex = 4;
             this.crtGananciasMensuales.Text = "chart1";
             // 
@@ -742,7 +751,7 @@
             this.pnlClintes.Controls.Add(this.lblSubClientes);
             this.pnlClintes.Controls.Add(this.chartClientes);
             this.pnlClintes.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlClintes.Location = new System.Drawing.Point(312, 718);
+            this.pnlClintes.Location = new System.Drawing.Point(312, 868);
             this.pnlClintes.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlClintes.Name = "pnlClintes";
             this.pnlClintes.Size = new System.Drawing.Size(585, 345);
@@ -932,7 +941,7 @@
             this.panel11.Location = new System.Drawing.Point(0, 0);
             this.panel11.Margin = new System.Windows.Forms.Padding(0, 0, 20, 0);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(287, 108);
+            this.panel11.Size = new System.Drawing.Size(287, 96);
             this.panel11.TabIndex = 17;
             // 
             // label12
@@ -1170,7 +1179,7 @@
             this.panel12.Location = new System.Drawing.Point(307, 0);
             this.panel12.Margin = new System.Windows.Forms.Padding(0, 0, 20, 0);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(287, 108);
+            this.panel12.Size = new System.Drawing.Size(287, 96);
             this.panel12.TabIndex = 21;
             // 
             // lblNumeroPedidospendientes
@@ -1217,7 +1226,7 @@
             this.panel13.Location = new System.Drawing.Point(614, 0);
             this.panel13.Margin = new System.Windows.Forms.Padding(0);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(310, 108);
+            this.panel13.Size = new System.Drawing.Size(308, 96);
             this.panel13.TabIndex = 22;
             // 
             // label13
@@ -1266,30 +1275,30 @@
             // lblPedidos
             // 
             this.lblPedidos.AutoSize = true;
-            this.lblPedidos.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPedidos.Location = new System.Drawing.Point(306, 74);
+            this.lblPedidos.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPedidos.Location = new System.Drawing.Point(305, 333);
             this.lblPedidos.Name = "lblPedidos";
-            this.lblPedidos.Size = new System.Drawing.Size(104, 32);
+            this.lblPedidos.Size = new System.Drawing.Size(85, 28);
             this.lblPedidos.TabIndex = 23;
             this.lblPedidos.Text = "Pedidos";
             // 
             // lblCliente
             // 
             this.lblCliente.AutoSize = true;
-            this.lblCliente.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCliente.Location = new System.Drawing.Point(306, 665);
+            this.lblCliente.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCliente.Location = new System.Drawing.Point(306, 835);
             this.lblCliente.Name = "lblCliente";
-            this.lblCliente.Size = new System.Drawing.Size(104, 32);
+            this.lblCliente.Size = new System.Drawing.Size(87, 28);
             this.lblCliente.TabIndex = 24;
             this.lblCliente.Text = "Clientes";
             // 
             // lblGanacias
             // 
             this.lblGanacias.AutoSize = true;
-            this.lblGanacias.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGanacias.Location = new System.Drawing.Point(304, 258);
+            this.lblGanacias.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGanacias.Location = new System.Drawing.Point(304, 461);
             this.lblGanacias.Name = "lblGanacias";
-            this.lblGanacias.Size = new System.Drawing.Size(115, 32);
+            this.lblGanacias.Size = new System.Drawing.Size(96, 28);
             this.lblGanacias.TabIndex = 25;
             this.lblGanacias.Text = "Ganacias";
             // 
@@ -1335,12 +1344,12 @@
             this.tableLayoutPanel1.Controls.Add(this.panel11, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.panel12, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.panel13, 2, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(312, 122);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(311, 364);
             this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(924, 108);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(922, 96);
             this.tableLayoutPanel1.TabIndex = 57;
             // 
             // panel14
@@ -1349,7 +1358,7 @@
             this.panel14.Controls.Add(this.pnlGanancias);
             this.panel14.Controls.Add(this.pnlBalance);
             this.panel14.Controls.Add(this.pnlVentasTotales);
-            this.panel14.Location = new System.Drawing.Point(920, 298);
+            this.panel14.Location = new System.Drawing.Point(918, 492);
             this.panel14.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel14.Name = "panel14";
             this.panel14.Size = new System.Drawing.Size(316, 338);
@@ -1360,7 +1369,7 @@
             this.panel15.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panel15.Controls.Add(this.panelGanancias);
             this.panel15.Controls.Add(this.panelTotal);
-            this.panel15.Location = new System.Drawing.Point(952, 718);
+            this.panel15.Location = new System.Drawing.Point(950, 868);
             this.panel15.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel15.Name = "panel15";
             this.panel15.Size = new System.Drawing.Size(260, 244);
@@ -1370,7 +1379,7 @@
             // 
             this.pctCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
-            this.pctCerrar.Location = new System.Drawing.Point(1204, 6);
+            this.pctCerrar.Location = new System.Drawing.Point(1202, 6);
             this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.pctCerrar.Name = "pctCerrar";
             this.pctCerrar.Size = new System.Drawing.Size(32, 28);
@@ -1379,11 +1388,58 @@
             this.pctCerrar.TabStop = false;
             this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
+            // pnlTopProductos
+            // 
+            this.pnlTopProductos.BackColor = System.Drawing.Color.White;
+            this.pnlTopProductos.Controls.Add(this.lblTitulo);
+            this.pnlTopProductos.Controls.Add(this.chartTopProductos);
+            this.pnlTopProductos.Controls.Add(this.cmbTopProductos);
+            this.pnlTopProductos.Location = new System.Drawing.Point(312, 73);
+            this.pnlTopProductos.Name = "pnlTopProductos";
+            this.pnlTopProductos.Size = new System.Drawing.Size(858, 264);
+            this.pnlTopProductos.TabIndex = 60;
+            // 
+            // chartTopProductos
+            // 
+            chartArea3.Name = "ChartArea1";
+            this.chartTopProductos.ChartAreas.Add(chartArea3);
+            legend1.Name = "Legend1";
+            this.chartTopProductos.Legends.Add(legend1);
+            this.chartTopProductos.Location = new System.Drawing.Point(234, 6);
+            this.chartTopProductos.Name = "chartTopProductos";
+            series3.ChartArea = "ChartArea1";
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chartTopProductos.Series.Add(series3);
+            this.chartTopProductos.Size = new System.Drawing.Size(607, 255);
+            this.chartTopProductos.TabIndex = 1;
+            this.chartTopProductos.Text = "chart1";
+            // 
+            // cmbTopProductos
+            // 
+            this.cmbTopProductos.FormattingEnabled = true;
+            this.cmbTopProductos.Location = new System.Drawing.Point(32, 110);
+            this.cmbTopProductos.Name = "cmbTopProductos";
+            this.cmbTopProductos.Size = new System.Drawing.Size(121, 28);
+            this.cmbTopProductos.TabIndex = 0;
+            this.cmbTopProductos.SelectedIndexChanged += new System.EventHandler(this.cmbTopProductos_SelectedIndexChanged);
+            // 
+            // lblTitulo
+            // 
+            this.lblTitulo.AutoSize = true;
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.Location = new System.Drawing.Point(8, 6);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(242, 28);
+            this.lblTitulo.TabIndex = 2;
+            this.lblTitulo.Text = "Productos mas vendidos";
+            // 
             // frmEstadisticas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1242, 1222);
+            this.ClientSize = new System.Drawing.Size(1240, 1225);
+            this.Controls.Add(this.pnlTopProductos);
             this.Controls.Add(this.panel15);
             this.Controls.Add(this.panel14);
             this.Controls.Add(this.tableLayoutPanel1);
@@ -1463,6 +1519,9 @@
             this.panel14.ResumeLayout(false);
             this.panel15.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pctCerrar)).EndInit();
+            this.pnlTopProductos.ResumeLayout(false);
+            this.pnlTopProductos.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartTopProductos)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1568,5 +1627,9 @@
         private System.Windows.Forms.Panel pnlAuditoria;
         private System.Windows.Forms.Label lblAudi;
         private System.Windows.Forms.Button btnAuditoria;
+        private System.Windows.Forms.Panel pnlTopProductos;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartTopProductos;
+        private System.Windows.Forms.ComboBox cmbTopProductos;
+        private System.Windows.Forms.Label lblTitulo;
     }
 }

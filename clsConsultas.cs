@@ -445,6 +445,47 @@ namespace pryTesisVentas
 
             return lista;
         }
+
+        // FrmEstadisticas (TOP 5 / TOP 10)
+        public static DataTable ObtenerTopProductosMasVendidos(int top)
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"
+        SELECT TOP (@Top)
+            p.Nombre AS Producto,
+            SUM(dv.Cantidad) AS UnidadesVendidas
+        FROM DetalleVenta dv
+        INNER JOIN Ventas v ON v.IdVenta = dv.IdVenta
+        INNER JOIN Productos p ON p.IdProducto = dv.IdProducto
+        GROUP BY p.IdProducto, p.Nombre
+        ORDER BY UnidadesVendidas DESC;";
+
+            using (SqlConnection conexion = new SqlConnection(cadena))
+            using (SqlCommand comando = new SqlCommand(query, conexion))
+            {
+                comando.Parameters.Add("@Top", SqlDbType.Int).Value = top;
+
+                try
+                {
+                    conexion.Open();
+                    using (SqlDataAdapter adaptador = new SqlDataAdapter(comando))
+                    {
+                        adaptador.Fill(dt);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Windows.Forms.MessageBox.Show(
+                        "Error en ObtenerTopProductosMasVendidos:\n" + ex.Message,
+                        "SQL",
+                        System.Windows.Forms.MessageBoxButtons.OK,
+                        System.Windows.Forms.MessageBoxIcon.Error);
+                }
+            }
+
+            return dt;
+        }
     }
 
         /*public static List<clsCuentasC> ObtenerCuentasCorrientes()
