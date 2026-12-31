@@ -36,9 +36,6 @@ namespace pryTesisVentas
         private void btnUsuario_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new FrmPerfil());
         private void btnEstadisticas_Click(object sender, EventArgs e) => ClsNavegacion.Actual.Ir(new frmEstadisticas());
 
-
-
-
         private void FrmPerfil_Load(object sender, EventArgs e)
         {
             ClsNavegacion.AplicarPermisosMenu(pnlEstadisticas, pnlAuditoria);
@@ -624,6 +621,7 @@ namespace pryTesisVentas
                 // Limpiamos los datos de la sesión actual
                 frmIngresar.UsuarioSesion = "";
                 frmIngresar.RolSesion = "";
+                frmIngresar.IdUsuarioSesion = 0;
 
                 // Buscamos si frmIngresar ya existe abierto
                 Form ingresoAbierto = Application.OpenForms["frmIngresar"];
@@ -720,7 +718,14 @@ namespace pryTesisVentas
             }
         }
 
-       
+        private int ObtenerIdUsuarioActual()
+        {
+            int? id = ClsSesionActual.IdUsuario;
+            if (id.HasValue && id.Value > 0)
+                return id.Value;
+
+            return frmIngresar.IdUsuarioSesion > 0 ? frmIngresar.IdUsuarioSesion : 1;
+        }
 
         private void txtBuscarUsuarioGlobal_KeyDown(object sender, KeyEventArgs e)
         {
@@ -833,6 +838,7 @@ namespace pryTesisVentas
             ClsSesionActual.CerrarSesion();
             frmIngresar.UsuarioSesion = string.Empty;
             frmIngresar.RolSesion = string.Empty;
+            frmIngresar.IdUsuarioSesion = 0;
 
             // Volver al formulario de ingreso
             frmIngresar login = new frmIngresar();

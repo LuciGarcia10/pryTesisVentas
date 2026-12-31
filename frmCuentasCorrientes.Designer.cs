@@ -82,6 +82,7 @@
             this.btnNuevoCliente = new System.Windows.Forms.Button();
             this.lblCC = new System.Windows.Forms.Label();
             this.dgvCuentasC = new System.Windows.Forms.DataGridView();
+            this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.ClmAfiliado = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.IdCliente = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ClmN = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -90,7 +91,6 @@
             this.ClmEstadoCuenta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ClmSaldo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ClmAcciones = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pctCerrar = new System.Windows.Forms.PictureBox();
             this.pnlContenedorPrincipal.SuspendLayout();
             this.pnlAuditoria.SuspendLayout();
             this.pnlEstadisticas.SuspendLayout();
@@ -786,6 +786,19 @@
             this.dgvCuentasC.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCuentasC_CellClick);
             this.dgvCuentasC.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvCuentasC_CellPainting);
             // 
+            // pctCerrar
+            // 
+            this.pctCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
+            this.pctCerrar.Location = new System.Drawing.Point(1460, 5);
+            this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
+            this.pctCerrar.Name = "pctCerrar";
+            this.pctCerrar.Size = new System.Drawing.Size(32, 28);
+            this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pctCerrar.TabIndex = 56;
+            this.pctCerrar.TabStop = false;
+            this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
+            // 
             // ClmAfiliado
             // 
             this.ClmAfiliado.DataPropertyName = "NroAfiliado";
@@ -845,7 +858,7 @@
             // 
             this.ClmSaldo.DataPropertyName = "Saldo";
             dataGridViewCellStyle3.Format = "C2";
-            dataGridViewCellStyle3.NullValue = null;
+            dataGridViewCellStyle3.NullValue = "0,00";
             this.ClmSaldo.DefaultCellStyle = dataGridViewCellStyle3;
             this.ClmSaldo.HeaderText = "Saldo";
             this.ClmSaldo.MinimumWidth = 8;
@@ -861,19 +874,6 @@
             this.ClmAcciones.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.ClmAcciones.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.ClmAcciones.Width = 55;
-            // 
-            // pctCerrar
-            // 
-            this.pctCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
-            this.pctCerrar.Location = new System.Drawing.Point(1460, 5);
-            this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
-            this.pctCerrar.Name = "pctCerrar";
-            this.pctCerrar.Size = new System.Drawing.Size(32, 28);
-            this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pctCerrar.TabIndex = 56;
-            this.pctCerrar.TabStop = false;
-            this.pctCerrar.Click += new System.EventHandler(this.pctCerrar_Click);
             // 
             // frmCuentasCorrientes
             // 
@@ -975,14 +975,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnEstadisticas;
         private System.Windows.Forms.DataGridView dgvCuentasC;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmAfiliado;
-        private System.Windows.Forms.DataGridViewTextBoxColumn IdCliente;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmN;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmApellido;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmObraS;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmEstadoCuenta;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmSaldo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ClmAcciones;
         private System.Windows.Forms.Panel pnlFiltrar;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Button btnFiltrar;
@@ -991,5 +983,13 @@
         private System.Windows.Forms.Panel pnlAuditoria;
         private System.Windows.Forms.Label lblAudi;
         private System.Windows.Forms.Button btnAuditoria;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmAfiliado;
+        private System.Windows.Forms.DataGridViewTextBoxColumn IdCliente;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmN;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmApellido;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmObraS;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmEstadoCuenta;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmSaldo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ClmAcciones;
     }
 }

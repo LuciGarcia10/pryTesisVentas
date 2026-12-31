@@ -167,15 +167,7 @@ namespace pryTesisVentas
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
-            // Restaurar la grilla con la lista completa sin volver a consultar SQL
-            if (this.listaClientes != null && this.listaClientes.Count > 0)
-            {
-                ActualizarGrilla(this.listaClientes);
-            }
-            else
-            {
-                CargarDatosDesdeBase();
-            }
+            CargarDatosDesdeBase();
 
             if (btnLimpiar != null)
                 btnLimpiar.Enabled = false;

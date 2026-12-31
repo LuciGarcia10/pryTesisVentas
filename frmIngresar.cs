@@ -15,6 +15,7 @@ namespace pryTesisVentas
     {
         public static string RolSesion = "";
         public static string UsuarioSesion = "";
+        public static int IdUsuarioSesion { get; set; } = 0;
         public frmIngresar()
         {
             InitializeComponent();

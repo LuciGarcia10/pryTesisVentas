@@ -100,29 +100,47 @@ namespace pryTesisVentas
 
         private void CargarDatosDesdeBD()
         {
-            // Unimos Productos con Categorias mediante IdCategoria para traer el Nombre de la categoría
-            string query = @"SELECT p.IdProducto, 
-                            p.Nombre, 
-                            p.StockActual, 
-                            p.PrecioVenta, 
-                            p.FechaVencimiento,
-                            ISNULL(c.Nombre, 'Sin Categoría') AS NombreCategoria
-                     FROM Productos p
-                     LEFT JOIN Categorias c ON p.IdCategoria = c.IdCategoria";
-
+            var ventasPorProducto = new Dictionary<int, int>();
             listaProductos.Clear();
 
-            using (SqlConnection conexion = new SqlConnection(cadenaConexion))
+            const string queryVentas = @"
+             SELECT IdProducto, ISNULL(SUM(Cantidad), 0) AS TotalVendido
+             FROM dbo.DetalleVenta
+             GROUP BY IdProducto;";
+
+            const string queryProductos = @"
+               SELECT p.IdProducto,
+               p.Nombre,
+               p.StockActual,
+               p.PrecioVenta,
+               p.FechaVencimiento,
+               ISNULL(c.Nombre, 'Sin Categoría') AS NombreCategoria
+               FROM dbo.Productos p
+               LEFT JOIN dbo.Categorias c ON p.IdCategoria = c.IdCategoria;";
+
+            using (var cn = new SqlConnection(cadenaConexion))
             {
                 try
                 {
-                    conexion.Open();
-                    using (SqlCommand comando = new SqlCommand(query, conexion))
-                    using (SqlDataReader lector = comando.ExecuteReader())
+                    cn.Open();
+
+                    using (var cmdVentas = new SqlCommand(queryVentas, cn))
+                    using (var rdVentas = cmdVentas.ExecuteReader())
+                    {
+                        while (rdVentas.Read())
+                        {
+                            int idProd = Convert.ToInt32(rdVentas["IdProducto"]);
+                            int totalVendido = Convert.ToInt32(rdVentas["TotalVendido"]);
+                            ventasPorProducto[idProd] = totalVendido;
+                        }
+                    }
+
+                    using (var cmdProd = new SqlCommand(queryProductos, cn))
+                    using (var lector = cmdProd.ExecuteReader())
                     {
                         while (lector.Read())
                         {
-                            Producto p = new Producto
+                            listaProductos.Add(new Producto
                             {
                                 Id = Convert.ToInt32(lector["IdProducto"]),
                                 Nombre = lector["Nombre"].ToString(),
@@ -130,16 +148,13 @@ namespace pryTesisVentas
                                 Precio = Convert.ToDecimal(lector["PrecioVenta"]),
                                 Categoria = lector["NombreCategoria"].ToString(),
                                 FechaVencimiento = lector["FechaVencimiento"] != DBNull.Value
-                                                   ? Convert.ToDateTime(lector["FechaVencimiento"])
-                                                   : DateTime.MinValue
-                            };
-
-                            listaProductos.Add(p);
+                                    ? Convert.ToDateTime(lector["FechaVencimiento"])
+                                    : DateTime.MinValue
+                            });
                         }
                     }
 
-                    // Renderizar la lista completa en la grilla
-                    MostrarEnGrilla(listaProductos);
+                    MostrarEnGrilla(listaProductos, ventasPorProducto);
                 }
                 catch (Exception ex)
                 {
@@ -150,35 +165,34 @@ namespace pryTesisVentas
         }
 
         // Dibuja cualquier subconjunto de productos respetando el formato visual
-        public void MostrarEnGrilla(List<Producto> lista)
+        public void MostrarEnGrilla(List<Producto> lista, Dictionary<int, int> ventasPorProducto = null)
         {
             dgvVentas.Rows.Clear();
 
             foreach (var prod in lista)
             {
                 int n = dgvVentas.Rows.Add();
+                dgvVentas.Rows[n].Tag = prod.Id;
 
-                //Armamos el subtitulo con la Categoria y el Vencimiento (si existe)
                 string fechaVto = prod.FechaVencimiento != DateTime.MinValue
                     ? $" • Vto: {prod.FechaVencimiento:dd/MM/yyyy}"
                     : "";
                 string subtitulo = $"{prod.Categoria}{fechaVto}";
 
-                // Ponemos en 'colProducto' el Nombre arriba y el subtítulo abajo con \n
                 dgvVentas.Rows[n].Cells["colProducto"].Value = $"{prod.Nombre}\n{subtitulo}";
-
-                // 3. Demás columnas de la grilla
                 dgvVentas.Rows[n].Cells["colStock"].Value = $"{prod.Cantidad} en stock";
                 dgvVentas.Rows[n].Cells["colPrecio"].Value = $"$ {prod.Precio:N2}";
-                dgvVentas.Rows[n].Cells["colVentas"].Value = "0";
+
+                int ventas = (ventasPorProducto != null && ventasPorProducto.TryGetValue(prod.Id, out int v)) ? v : 0;
+                dgvVentas.Rows[n].Cells["colVentas"].Value = ventas;
             }
         }
 
         //Metodo auxiliar para actualizar la grilla 
         public void ActualizarGrilla(List<Producto> lista)
         {
-            dgvVentas.DataSource = null; // Limpia el origen anterior para forzar la actualización
-            dgvVentas.DataSource = lista; // Asigna la nueva lista ordenada
+            listaProductos = lista ?? new List<Producto>();
+            MostrarEnGrilla(listaProductos);
         }
 
         
@@ -229,79 +243,163 @@ namespace pryTesisVentas
         {
             using (frmAñadirVenta frm = new frmAñadirVenta())
             {
-                if (frm.ShowDialog() == DialogResult.OK)
+                if (frm.ShowDialog(this) == DialogResult.OK)
                 {
+                    bool guardada = RegistrarVentaEnBD(
+                        frm.ComprasConfirmadas,
+                        frm.IdClienteSeleccionado,
+                        frm.TieneCuentaCorriente);
+
+                    if (!guardada)
+                        return;
+
                     CargarDatosDesdeBD();
-                    SumarVentasEnGrilla(frm.ComprasConfirmadas);
+                    // Se quitó SumarVentasEnGrilla(frm.ComprasConfirmadas); para evitar sumar dos veces
+
+                    MessageBox.Show("Venta registrada con éxito.", "Éxito",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-        }
+        }    
 
-        private void SumarVentasEnGrilla(List<ItemCompra> compras)
+       
+        private bool RegistrarVentaEnBD(List<ItemCompra> compras,int? idCliente,bool tieneCuentaCorriente)
         {
             if (compras == null || compras.Count == 0)
-                return;
+                return false;
 
-            bool huboCambios = false;
+            decimal totalVenta = compras.Sum(x => x.PrecioTotal);
+            DateTime ahora = DateTime.Now;
+            string nroComprobante = $"V-{ahora:yyyyMMddHHmmss}";
 
-            foreach (var compra in compras)
+            int idFormaPago = tieneCuentaCorriente ? 2 : 1; // 1 = Efectivo, 2 = Cuenta Corriente
+            int idUsuario = ObtenerIdUsuarioActual();
+
+            using (var cn = new SqlConnection(cadenaConexion))
             {
-                foreach (DataGridViewRow fila in dgvVentas.Rows)
+                cn.Open();
+                using (var tx = cn.BeginTransaction())
                 {
-                    if (fila.IsNewRow) continue;
-
-                    string nombreFila = ObtenerValorCelda(fila, "Productos", "nombreProd")?.ToString();
-                    if (!string.Equals(nombreFila?.Trim(), compra.Producto?.Trim(), StringComparison.OrdinalIgnoreCase))
-                        continue;
-
-                    // Sumar en Ventas (ventasTotales)
-                    var celdaVentas = ObtenerCelda(fila, "Ventas", "ventasTotales");
-                    if (celdaVentas != null)
+                    try
                     {
-                        int ventasActuales = celdaVentas.Value == null || celdaVentas.Value == DBNull.Value
-                            ? 0
-                            : Convert.ToInt32(celdaVentas.Value);
+                        int idClienteFinal = ResolverIdClienteVenta(cn, tx, idCliente, tieneCuentaCorriente);
 
-                        celdaVentas.Value = ventasActuales + compra.Cantidad;
-                        huboCambios = true;
+                        int idVenta;
+                        using (var cmdVenta = new SqlCommand(@"
+                    INSERT INTO dbo.Ventas
+                        (FechaHora, Total, IdCliente, IdFormaPago, IdUsuario, NroComprobante, FechaVenta)
+                    VALUES
+                        (@FechaHora, @Total, @IdCliente, @IdFormaPago, @IdUsuario, @NroComprobante, @FechaVenta);
+                    SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
+                        {
+                            cmdVenta.Parameters.Add("@FechaHora", SqlDbType.DateTime).Value = ahora;
+                            AgregarDecimal(cmdVenta, "@Total", totalVenta);
+                            cmdVenta.Parameters.Add("@IdCliente", SqlDbType.Int).Value = idClienteFinal;
+                            cmdVenta.Parameters.Add("@IdFormaPago", SqlDbType.Int).Value = idFormaPago;
+                            cmdVenta.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                            cmdVenta.Parameters.Add("@NroComprobante", SqlDbType.VarChar, 50).Value = nroComprobante;
+                            cmdVenta.Parameters.Add("@FechaVenta", SqlDbType.Date).Value = ahora.Date;
+
+                            idVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
+                        }
+
+                        foreach (var item in compras)
+                        {
+                            using (var cmdDetalle = new SqlCommand(@"
+                                INSERT INTO dbo.DetalleVenta
+                                (IdVenta, IdProducto, Cantidad, PrecioUnitario)
+                                VALUES
+                                (@IdVenta, @IdProducto, @Cantidad, @PrecioUnitario);", cn, tx))
+                            {
+                                cmdDetalle.Parameters.Add("@IdVenta", SqlDbType.Int).Value = idVenta;
+                                cmdDetalle.Parameters.Add("@IdProducto", SqlDbType.Int).Value = item.IdProducto;
+                                cmdDetalle.Parameters.Add("@Cantidad", SqlDbType.Int).Value = item.Cantidad;
+                                AgregarDecimal(cmdDetalle, "@PrecioUnitario", item.PrecioUnitario);
+                                cmdDetalle.ExecuteNonQuery();
+                            }
+
+                            using (var cmdStock = new SqlCommand(@"
+                                UPDATE dbo.Productos
+                                SET StockActual = StockActual - @Cantidad
+                                WHERE IdProducto = @IdProducto AND StockActual >= @Cantidad;", cn, tx))
+                            {
+                                cmdStock.Parameters.Add("@IdProducto", SqlDbType.Int).Value = item.IdProducto;
+                                cmdStock.Parameters.Add("@Cantidad", SqlDbType.Int).Value = item.Cantidad;
+
+                                if (cmdStock.ExecuteNonQuery() == 0)
+                                    throw new InvalidOperationException($"Stock insuficiente para {item.Producto}.");
+                            }
+                        }
+
+                        if (tieneCuentaCorriente && idCliente.HasValue)
+                        {
+                            using (var cmdCliente = new SqlCommand(@"
+                        UPDATE dbo.Clientes
+                        SET Saldo = ISNULL(Saldo, 0) + @Monto,
+                            Estado = CASE WHEN ISNULL(Saldo, 0) + @Monto > 0 THEN 'Pendiente' ELSE 'Abonado' END
+                        WHERE IdCliente = @IdCliente;", cn, tx))
+                            {
+                                cmdCliente.Parameters.Add("@IdCliente", SqlDbType.Int).Value = idCliente.Value;
+                                AgregarDecimal(cmdCliente, "@Monto", totalVenta);
+                                cmdCliente.ExecuteNonQuery();
+                            }
+                        }
+
+                        tx.Commit();
+                        return true;
                     }
-
-                    // descontar Stock (stockActual) en la grilla si la BD aún no lo restó
-                    var celdaStock = ObtenerCelda(fila, "Stock", "stockActual");
-                    if (celdaStock != null && celdaStock.Value != null && celdaStock.Value != DBNull.Value)
+                    catch (Exception ex)
                     {
-                        int stockActual = Convert.ToInt32(celdaStock.Value);
-                        celdaStock.Value = Math.Max(0, stockActual - compra.Cantidad);
-                        huboCambios = true;
+                        tx.Rollback();
+                        MessageBox.Show($"No se pudo registrar la venta: {ex.Message}", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return false;
                     }
-
-                    break;
                 }
             }
+        }
 
-            if (huboCambios)
+        private int ResolverIdClienteVenta(SqlConnection cn, SqlTransaction tx, int? idCliente, bool tieneCuentaCorriente)
+        {
+            if (tieneCuentaCorriente && idCliente.HasValue)
+                return idCliente.Value;
+
+            int? idConsumidorFinal = ObtenerIdClienteConsumidorFinal(cn, tx);
+            if (!idConsumidorFinal.HasValue)
+                throw new InvalidOperationException("No se encontró el cliente 'Consumidor Final' en dbo.Clientes.");
+
+            return idConsumidorFinal.Value;
+        }
+        private int? ObtenerIdClienteConsumidorFinal(SqlConnection cn, SqlTransaction tx)
+        {
+            using (var cmd = new SqlCommand(@"
+             SELECT TOP 1 IdCliente
+             FROM dbo.Clientes
+             WHERE LTRIM(RTRIM(Nombre)) LIKE 'Consumidor Final%'
+             ORDER BY IdCliente ASC;", cn, tx))
             {
-                dgvVentas.Refresh();
+                object res = cmd.ExecuteScalar();
+                return (res != null && res != DBNull.Value) ? Convert.ToInt32(res) : (int?)null;
             }
         }
-        private object ObtenerValorCelda(DataGridViewRow fila, string nombreColumna, string dataPropertyName)
+
+        private static SqlParameter AgregarDecimal(SqlCommand cmd, string nombre, decimal valor)
         {
-            return ObtenerCelda(fila, nombreColumna, dataPropertyName)?.Value;
+            var p = cmd.Parameters.Add(nombre, SqlDbType.Decimal);
+            p.Precision = 18;
+            p.Scale = 2;
+            p.Value = valor;
+            return p;
         }
-        private DataGridViewCell ObtenerCelda(DataGridViewRow fila, string nombreColumna, string dataPropertyName)
+        private int ObtenerIdUsuarioActual()
         {
-            if (dgvVentas.Columns.Contains(nombreColumna))
-                return fila.Cells[nombreColumna];
+            if (ClsSesionActual.IdUsuario.HasValue && ClsSesionActual.IdUsuario.Value > 0)
+                return ClsSesionActual.IdUsuario.Value;
 
-            foreach (DataGridViewColumn col in dgvVentas.Columns)
-            {
-                if (string.Equals(col.DataPropertyName, dataPropertyName, StringComparison.OrdinalIgnoreCase))
-                    return fila.Cells[col.Index];
-            }
-
-            return null;
+            return frmIngresar.IdUsuarioSesion > 0 ? frmIngresar.IdUsuarioSesion : 1;
         }
-
+        
+       
         private void cmbFiltrar_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbFiltrar.SelectedItem == null) return;
@@ -350,7 +448,7 @@ namespace pryTesisVentas
         {
             if (listaProductos != null && listaProductos.Count > 0)
             {
-                ActualizarGrilla(listaProductos);
+                MostrarEnGrilla(listaProductos);
                 cmbFiltrar.Text = "Filtrar";
             }
         }
