@@ -291,6 +291,7 @@
     <Compile Include="Producto.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="VentaGrillaItem.cs" />
     <EmbeddedResource Include="FrmAuditorias.resx">
       <DependentUpon>FrmAuditorias.cs</DependentUpon>
     </EmbeddedResource>

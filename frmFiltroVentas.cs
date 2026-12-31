@@ -12,6 +12,11 @@ namespace pryTesisVentas
 {
     public partial class frmFiltroVentas : Form
     {
+        // Modo ventas (nuevo)
+        internal List<VentaGrillaItem> listaVentasParaFiltrar;
+        public List<VentaGrillaItem> listaVentasResultado { get; set; } = new List<VentaGrillaItem>();
+
+        // Modo productos (compatibilidad temporal con frmProductos)
         internal List<Producto> listaParaFiltrar;
         public List<Producto> listaResultado { get; set; } = new List<Producto>();
 
@@ -30,45 +35,113 @@ namespace pryTesisVentas
 
         private void btnAplicarFiltros_Click(object sender, EventArgs e)
         {
-            // Validamos que la lista no sea nula
+            if (listaVentasParaFiltrar != null)
+            {
+                AplicarFiltrosVentas();
+                return;
+            }
+
+            AplicarFiltrosProductos();
+        }
+
+        private void AplicarFiltrosVentas()
+        {
+            DateTime desde = dtpDesde.Value.Date;
+            DateTime hasta = dtpHasta.Value.Date;
+            bool usarFechas = dtpDesde.Checked && dtpHasta.Checked;
+
+            string filtroCuenta = cmbCategoria.Text != null ? cmbCategoria.Text.Trim().ToLowerInvariant() : "";
+            bool filtrarCuenta = !string.IsNullOrEmpty(filtroCuenta)
+                                 && filtroCuenta != "elegir categoría..."
+                                 && filtroCuenta != "todas"
+                                 && filtroCuenta != "todos";
+
+            string texto = txtNombre.Text.Trim().ToLowerInvariant();
+            bool filtrarTexto = !string.IsNullOrEmpty(texto)
+                                && texto != "elegir el nombre..."
+                                && texto != "escribir el nombre...";
+
+            var filtradas = listaVentasParaFiltrar.Where(v =>
+            {
+                if (usarFechas)
+                {
+                    if (v.FechaVenta == DateTime.MinValue) return false;
+                    if (v.FechaVenta.Date < desde || v.FechaVenta.Date > hasta) return false;
+                }
+
+                if (filtrarCuenta)
+                {
+                    if (filtroCuenta.Contains("sin cuenta"))
+                    {
+                        if (v.TieneCuentaCorriente) return false;
+                    }
+                    else if (filtroCuenta.Contains("deud") || filtroCuenta.Contains("mor"))
+                    {
+                        if (!v.TieneCuentaCorriente || v.Saldo <= 0m) return false;
+                    }
+                    else if (filtroCuenta.Contains("inact") || filtroCuenta.Contains("baja"))
+                    {
+                        string est = (v.EstadoCuenta ?? "").ToLowerInvariant();
+                        if (!v.TieneCuentaCorriente || (!est.Contains("inact") && !est.Contains("baja"))) return false;
+                    }
+                    else if (filtroCuenta.Contains("activa") || filtroCuenta.Contains("cuenta corriente"))
+                    {
+                        if (!v.TieneCuentaCorriente) return false;
+                    }
+                }
+
+                if (filtrarTexto)
+                {
+                    bool matchId = v.IdVenta.ToString().Contains(texto);
+                    bool matchCliente = (v.ClienteNombre ?? "").ToLowerInvariant().Contains(texto);
+                    bool matchDetalle = (v.Detalle ?? "").ToLowerInvariant().Contains(texto);
+                    if (!matchId && !matchCliente && !matchDetalle) return false;
+                }
+
+                return true;
+            }).ToList();
+
+            this.listaVentasResultado = filtradas;
+
+            frmVentas formVentas = Application.OpenForms["frmVentas"] as frmVentas;
+            if (formVentas != null)
+            {
+                formVentas.MostrarVentasEnGrilla(filtradas);
+            }
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+
+        private void AplicarFiltrosProductos()
+        {
             if (listaParaFiltrar == null) { this.Close(); return; }
 
             DateTime desde = dtpDesde.Value.Date;
             DateTime hasta = dtpHasta.Value.Date;
             bool usarFechas = dtpDesde.Checked && dtpHasta.Checked;
-            // Verificamos categoría con Trim()
+
             string catSeleccionada = cmbCategoria.Text != null ? cmbCategoria.Text.Trim() : "";
             bool filtrarPorCategoria = !string.IsNullOrEmpty(catSeleccionada)
                                        && !catSeleccionada.Equals("Elegir categoría...", StringComparison.OrdinalIgnoreCase)
                                        && !catSeleccionada.Equals("Todas", StringComparison.OrdinalIgnoreCase);
 
-            // Verificamos búsqueda de nombre
             string nombreBusqueda = txtNombre.Text.Trim().ToLower();
             bool filtrarPorNombre = !string.IsNullOrEmpty(nombreBusqueda)
                                     && nombreBusqueda != "elegir el nombre..."
                                     && nombreBusqueda != "escribir el nombre...";
 
-            // Filtrado en memoria
             var listaFiltrada = listaParaFiltrar.Where(x =>
                 (!usarFechas || (x.FechaVencimiento != DateTime.MinValue &&
                      x.FechaVencimiento.Date >= desde &&
                      x.FechaVencimiento.Date <= hasta)) &&
-                     (!filtrarPorCategoria || (x.Categoria != null && x.Categoria.Trim().Equals(catSeleccionada, StringComparison.OrdinalIgnoreCase))) &&
-                     (!filtrarPorNombre || (x.Nombre != null && x.Nombre.ToLower().Contains(nombreBusqueda)))
-).                   ToList();
+                (!filtrarPorCategoria || (x.Categoria != null && x.Categoria.Trim().Equals(catSeleccionada, StringComparison.OrdinalIgnoreCase))) &&
+                (!filtrarPorNombre || (x.Nombre != null && x.Nombre.ToLower().Contains(nombreBusqueda)))
+            ).ToList();
 
-            // Guardamos en la propiedad de resultado
             this.listaResultado = listaFiltrada;
 
-            // Si se abrió desde frmVentas, lo actualizamos directamente
-            frmVentas formVentas = (frmVentas)Application.OpenForms["frmVentas"];
-            if (formVentas != null)
-            {
-                formVentas.MostrarEnGrilla(listaFiltrada);
-            }
-
-            // Si también se usa desde frmProductos:
-            frmProductos formProd = (frmProductos)Application.OpenForms["frmProductos"];
+            frmProductos formProd = Application.OpenForms["frmProductos"] as frmProductos;
             if (formProd != null)
             {
                 formProd.ActualizarGrilla(listaFiltrada);
@@ -93,35 +166,24 @@ namespace pryTesisVentas
 
         private void btnEstemes_Click(object sender, EventArgs e)
         {
+            DateTime hoy = DateTime.Today;
+            DateTime inicioMes = new DateTime(hoy.Year, hoy.Month, 1);
+            DateTime finMes = inicioMes.AddMonths(1).AddDays(-1);
+
             dtpDesde.Checked = true;
             dtpHasta.Checked = true;
+            dtpDesde.Value = inicioMes;
+            dtpHasta.Value = finMes;
         }
 
         private void txtNombre_TextChanged(object sender, EventArgs e)
         {
-            // Si el cuadro de texto NO está vacío, ocultamos el label de ayuda
-            if (txtNombre.Text.Trim().Length > 0)
-            {
-                lblNombre.Visible = false;
-            }
-            else
-            {
-                // Si borra todo, volvemos a mostrar el label "Elegir el nombre..."
-                lblNombre.Visible = true;
-            }
+            lblNombre.Visible = txtNombre.Text.Trim().Length == 0;
         }
 
-        private void lblNombre_Click(object sender, EventArgs e)
-        {
-            // Al tocar el texto de ayuda, mandamos el foco al TextBox para poder escribir
-            txtNombre.Focus();
-        }
+        private void lblNombre_Click(object sender, EventArgs e) => txtNombre.Focus();
 
-        private void txtNombre_Enter(object sender, EventArgs e)
-        {
-            // Apenas el usuario hace clic o llega con el TAB, ocultamos el label
-            lblNombre.Visible = false;
-        }
+        private void txtNombre_Enter(object sender, EventArgs e) => lblNombre.Visible = false;
 
         private void txtNombre_Leave(object sender, EventArgs e)
         {
@@ -142,30 +204,32 @@ namespace pryTesisVentas
 
         private void btnResetearTodo_Click(object sender, EventArgs e)
         {
-            // Limpiamos visualmente los controles del formulario
             LimpiarTodosLosFiltros();
 
-            // La lista de resultado vuelve a ser la lista completa original sin filtros
-            this.listaResultado = new List<Producto>(this.listaParaFiltrar);
+            if (listaVentasParaFiltrar != null)
+            {
+                this.listaVentasResultado = new List<VentaGrillaItem>(this.listaVentasParaFiltrar);
+                frmVentas formVentas = Application.OpenForms["frmVentas"] as frmVentas;
+                if (formVentas != null)
+                    formVentas.MostrarVentasEnGrilla(this.listaVentasResultado);
+            }
+            else if (listaParaFiltrar != null)
+            {
+                this.listaResultado = new List<Producto>(this.listaParaFiltrar);
+            }
 
-            // (Opcional recomendado) Si quieres que al resetear todo se cierre y aplique el reseteo en la grilla:
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
         private void LimpiarTodosLosFiltros()
         {
-            // 1. Restablecer fechas a un rango por defecto (por ejemplo, el último año o fechas estándar)
             dtpDesde.Checked = false;
             dtpHasta.Checked = false;
 
-            // 2. Restablecer el ComboBox a la primera opción ("Elegir categoría..." o "Todas")
             if (cmbCategoria.Items.Count > 0)
-            {
                 cmbCategoria.SelectedIndex = 0;
-            }
 
-            // 3. Limpiar la caja de texto del nombre
-            txtNombre.Clear(); // o txtNombre.Text = "";
+            txtNombre.Clear();
         }
 
         private void lblResetearFecha_Click(object sender, EventArgs e)
@@ -177,15 +241,10 @@ namespace pryTesisVentas
         private void lblResetearCategoria_Click(object sender, EventArgs e)
         {
             if (cmbCategoria.Items.Count > 0)
-            {
                 cmbCategoria.SelectedIndex = 0;
-            }
         }
 
-        private void lblResetearNombre_Click(object sender, EventArgs e)
-        {
-            txtNombre.Clear();
-        }
+        private void lblResetearNombre_Click(object sender, EventArgs e) => txtNombre.Clear();
 
         private void pctCerrar_Click(object sender, EventArgs e)
         {
