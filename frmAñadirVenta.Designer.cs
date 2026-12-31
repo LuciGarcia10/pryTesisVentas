@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAñadirVenta));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.lblProducto = new System.Windows.Forms.Label();
@@ -70,9 +70,10 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(6, 8);
+            this.pictureBox1.Location = new System.Drawing.Point(5, 7);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(36, 32);
+            this.pictureBox1.Size = new System.Drawing.Size(28, 27);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -80,32 +81,35 @@
             // lblTitulo
             // 
             this.lblTitulo.AutoSize = true;
-            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.Location = new System.Drawing.Point(50, 12);
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.Location = new System.Drawing.Point(37, 10);
+            this.lblTitulo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(123, 25);
+            this.lblTitulo.Size = new System.Drawing.Size(109, 21);
             this.lblTitulo.TabIndex = 1;
             this.lblTitulo.Text = "Añadir Venta";
             // 
             // lblProducto
             // 
             this.lblProducto.AutoSize = true;
-            this.lblProducto.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProducto.Location = new System.Drawing.Point(6, 143);
+            this.lblProducto.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProducto.Location = new System.Drawing.Point(25, 140);
+            this.lblProducto.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblProducto.Name = "lblProducto";
-            this.lblProducto.Size = new System.Drawing.Size(90, 25);
+            this.lblProducto.Size = new System.Drawing.Size(64, 17);
             this.lblProducto.TabIndex = 2;
             this.lblProducto.Text = "Producto";
             // 
             // lblVentas
             // 
             this.lblVentas.AutoSize = true;
-            this.lblVentas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVentas.Location = new System.Drawing.Point(304, 60);
+            this.lblVentas.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVentas.Location = new System.Drawing.Point(254, 65);
+            this.lblVentas.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblVentas.Name = "lblVentas";
-            this.lblVentas.Size = new System.Drawing.Size(69, 25);
+            this.lblVentas.Size = new System.Drawing.Size(43, 17);
             this.lblVentas.TabIndex = 3;
-            this.lblVentas.Text = "Ventas";
+            this.lblVentas.Text = "Venta";
             // 
             // pnlBuscar
             // 
@@ -115,9 +119,10 @@
             this.pnlBuscar.Controls.Add(this.txtBuscar);
             this.pnlBuscar.Controls.Add(this.pctBuscar);
             this.pnlBuscar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlBuscar.Location = new System.Drawing.Point(6, 171);
+            this.pnlBuscar.Location = new System.Drawing.Point(26, 164);
+            this.pnlBuscar.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlBuscar.Name = "pnlBuscar";
-            this.pnlBuscar.Size = new System.Drawing.Size(266, 32);
+            this.pnlBuscar.Size = new System.Drawing.Size(211, 25);
             this.pnlBuscar.TabIndex = 15;
             // 
             // lblBuscarArriba
@@ -126,9 +131,10 @@
             this.lblBuscarArriba.BackColor = System.Drawing.Color.Transparent;
             this.lblBuscarArriba.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.lblBuscarArriba.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.lblBuscarArriba.Location = new System.Drawing.Point(3, 6);
+            this.lblBuscarArriba.Location = new System.Drawing.Point(2, 5);
+            this.lblBuscarArriba.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblBuscarArriba.Name = "lblBuscarArriba";
-            this.lblBuscarArriba.Size = new System.Drawing.Size(56, 21);
+            this.lblBuscarArriba.Size = new System.Drawing.Size(41, 13);
             this.lblBuscarArriba.TabIndex = 18;
             this.lblBuscarArriba.Text = "Buscar";
             // 
@@ -138,9 +144,10 @@
             this.txtBuscar.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtBuscar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBuscar.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.txtBuscar.Location = new System.Drawing.Point(0, 5);
+            this.txtBuscar.Location = new System.Drawing.Point(0, 4);
+            this.txtBuscar.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtBuscar.Name = "txtBuscar";
-            this.txtBuscar.Size = new System.Drawing.Size(166, 22);
+            this.txtBuscar.Size = new System.Drawing.Size(130, 15);
             this.txtBuscar.TabIndex = 9;
             this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
             this.txtBuscar.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtBuscar_KeyDown);
@@ -148,9 +155,10 @@
             // pctBuscar
             // 
             this.pctBuscar.Image = ((System.Drawing.Image)(resources.GetObject("pctBuscar.Image")));
-            this.pctBuscar.Location = new System.Drawing.Point(232, 0);
+            this.pctBuscar.Location = new System.Drawing.Point(187, 0);
+            this.pctBuscar.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pctBuscar.Name = "pctBuscar";
-            this.pctBuscar.Size = new System.Drawing.Size(32, 31);
+            this.pctBuscar.Size = new System.Drawing.Size(24, 26);
             this.pctBuscar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctBuscar.TabIndex = 11;
             this.pctBuscar.TabStop = false;
@@ -159,30 +167,33 @@
             // lblCantidad
             // 
             this.lblCantidad.AutoSize = true;
-            this.lblCantidad.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCantidad.Location = new System.Drawing.Point(6, 223);
+            this.lblCantidad.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCantidad.Location = new System.Drawing.Point(27, 214);
+            this.lblCantidad.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCantidad.Name = "lblCantidad";
-            this.lblCantidad.Size = new System.Drawing.Size(88, 25);
+            this.lblCantidad.Size = new System.Drawing.Size(63, 17);
             this.lblCantidad.TabIndex = 16;
             this.lblCantidad.Text = "Cantidad";
             // 
             // numCantidad
             // 
-            this.numCantidad.Location = new System.Drawing.Point(100, 225);
+            this.numCantidad.Location = new System.Drawing.Point(94, 212);
+            this.numCantidad.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.numCantidad.Name = "numCantidad";
-            this.numCantidad.Size = new System.Drawing.Size(120, 26);
+            this.numCantidad.Size = new System.Drawing.Size(93, 25);
             this.numCantidad.TabIndex = 18;
             // 
             // btnAñadiraVentas
             // 
             this.btnAñadiraVentas.BackColor = System.Drawing.Color.Teal;
-            this.btnAñadiraVentas.Font = new System.Drawing.Font("Segoe UI Semibold", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAñadiraVentas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAñadiraVentas.ForeColor = System.Drawing.Color.White;
-            this.btnAñadiraVentas.Location = new System.Drawing.Point(6, 268);
+            this.btnAñadiraVentas.Location = new System.Drawing.Point(23, 256);
+            this.btnAñadiraVentas.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnAñadiraVentas.Name = "btnAñadiraVentas";
-            this.btnAñadiraVentas.Size = new System.Drawing.Size(266, 47);
+            this.btnAñadiraVentas.Size = new System.Drawing.Size(214, 41);
             this.btnAñadiraVentas.TabIndex = 65;
-            this.btnAñadiraVentas.Text = "Añadir a ventas()";
+            this.btnAñadiraVentas.Text = "Añadir a venta()";
             this.btnAñadiraVentas.UseVisualStyleBackColor = false;
             this.btnAñadiraVentas.Click += new System.EventHandler(this.btnAñadiraVentas_Click);
             // 
@@ -193,24 +204,29 @@
             this.pnlVentasdeProductos.Controls.Add(this.lblPrecioTotal);
             this.pnlVentasdeProductos.Controls.Add(this.dgvCompras);
             this.pnlVentasdeProductos.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlVentasdeProductos.Location = new System.Drawing.Point(298, 88);
+            this.pnlVentasdeProductos.Location = new System.Drawing.Point(250, 89);
+            this.pnlVentasdeProductos.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlVentasdeProductos.Name = "pnlVentasdeProductos";
-            this.pnlVentasdeProductos.Size = new System.Drawing.Size(472, 314);
+            this.pnlVentasdeProductos.Size = new System.Drawing.Size(457, 313);
             this.pnlVentasdeProductos.TabIndex = 67;
             // 
             // txtPrecioTotal
             // 
-            this.txtPrecioTotal.Location = new System.Drawing.Point(339, 257);
+            this.txtPrecioTotal.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPrecioTotal.Location = new System.Drawing.Point(330, 276);
+            this.txtPrecioTotal.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtPrecioTotal.Name = "txtPrecioTotal";
-            this.txtPrecioTotal.Size = new System.Drawing.Size(115, 29);
+            this.txtPrecioTotal.Size = new System.Drawing.Size(90, 23);
             this.txtPrecioTotal.TabIndex = 13;
             // 
             // lblPrecioTotal
             // 
             this.lblPrecioTotal.AutoSize = true;
-            this.lblPrecioTotal.Location = new System.Drawing.Point(244, 262);
+            this.lblPrecioTotal.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPrecioTotal.Location = new System.Drawing.Point(257, 279);
+            this.lblPrecioTotal.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPrecioTotal.Name = "lblPrecioTotal";
-            this.lblPrecioTotal.Size = new System.Drawing.Size(89, 21);
+            this.lblPrecioTotal.Size = new System.Drawing.Size(69, 15);
             this.lblPrecioTotal.TabIndex = 12;
             this.lblPrecioTotal.Text = "Precio Total";
             // 
@@ -226,22 +242,23 @@
             this.Cantidad,
             this.Producto,
             this.Precio});
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlLight;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCompras.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlLight;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCompras.DefaultCellStyle = dataGridViewCellStyle5;
             this.dgvCompras.EnableHeadersVisualStyles = false;
             this.dgvCompras.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvCompras.Location = new System.Drawing.Point(12, 6);
+            this.dgvCompras.Location = new System.Drawing.Point(23, 17);
+            this.dgvCompras.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvCompras.Name = "dgvCompras";
             this.dgvCompras.RowHeadersVisible = false;
             this.dgvCompras.RowHeadersWidth = 62;
             this.dgvCompras.RowTemplate.Height = 70;
-            this.dgvCompras.Size = new System.Drawing.Size(458, 234);
+            this.dgvCompras.Size = new System.Drawing.Size(397, 253);
             this.dgvCompras.TabIndex = 11;
             this.dgvCompras.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCompras_CellClick);
             this.dgvCompras.CellMouseMove += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvCompras_CellMouseMove);
@@ -274,11 +291,12 @@
             // btnCancelar
             // 
             this.btnCancelar.BackColor = System.Drawing.Color.LightCyan;
-            this.btnCancelar.Font = new System.Drawing.Font("Segoe UI Semibold", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelar.ForeColor = System.Drawing.Color.Black;
-            this.btnCancelar.Location = new System.Drawing.Point(454, 408);
+            this.btnCancelar.Location = new System.Drawing.Point(401, 422);
+            this.btnCancelar.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(153, 38);
+            this.btnCancelar.Size = new System.Drawing.Size(119, 33);
             this.btnCancelar.TabIndex = 68;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = false;
@@ -287,11 +305,12 @@
             // btnCobrar
             // 
             this.btnCobrar.BackColor = System.Drawing.Color.Teal;
-            this.btnCobrar.Font = new System.Drawing.Font("Segoe UI Semibold", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCobrar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCobrar.ForeColor = System.Drawing.Color.White;
-            this.btnCobrar.Location = new System.Drawing.Point(614, 409);
+            this.btnCobrar.Location = new System.Drawing.Point(524, 420);
+            this.btnCobrar.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnCobrar.Name = "btnCobrar";
-            this.btnCobrar.Size = new System.Drawing.Size(156, 38);
+            this.btnCobrar.Size = new System.Drawing.Size(183, 35);
             this.btnCobrar.TabIndex = 69;
             this.btnCobrar.Text = "Cobrar";
             this.btnCobrar.UseVisualStyleBackColor = false;
@@ -300,10 +319,10 @@
             // pctCerrar
             // 
             this.pctCerrar.Image = global::pryTesisVentas.Properties.Resources.cerrar;
-            this.pctCerrar.Location = new System.Drawing.Point(744, 8);
-            this.pctCerrar.Margin = new System.Windows.Forms.Padding(2);
+            this.pctCerrar.Location = new System.Drawing.Point(694, 10);
+            this.pctCerrar.Margin = new System.Windows.Forms.Padding(1);
             this.pctCerrar.Name = "pctCerrar";
-            this.pctCerrar.Size = new System.Drawing.Size(32, 28);
+            this.pctCerrar.Size = new System.Drawing.Size(24, 24);
             this.pctCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctCerrar.TabIndex = 71;
             this.pctCerrar.TabStop = false;
@@ -312,10 +331,11 @@
             // lblNombreCliente
             // 
             this.lblNombreCliente.AutoSize = true;
-            this.lblNombreCliente.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNombreCliente.Location = new System.Drawing.Point(1, 69);
+            this.lblNombreCliente.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNombreCliente.Location = new System.Drawing.Point(22, 68);
+            this.lblNombreCliente.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNombreCliente.Name = "lblNombreCliente";
-            this.lblNombreCliente.Size = new System.Drawing.Size(145, 25);
+            this.lblNombreCliente.Size = new System.Drawing.Size(105, 17);
             this.lblNombreCliente.TabIndex = 72;
             this.lblNombreCliente.Text = "Nombre Cliente";
             // 
@@ -327,9 +347,10 @@
             this.pnlNombreCliente.Controls.Add(this.txtNomClie);
             this.pnlNombreCliente.Controls.Add(this.pctBuscarCliente);
             this.pnlNombreCliente.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlNombreCliente.Location = new System.Drawing.Point(4, 108);
+            this.pnlNombreCliente.Location = new System.Drawing.Point(25, 98);
+            this.pnlNombreCliente.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlNombreCliente.Name = "pnlNombreCliente";
-            this.pnlNombreCliente.Size = new System.Drawing.Size(266, 32);
+            this.pnlNombreCliente.Size = new System.Drawing.Size(212, 27);
             this.pnlNombreCliente.TabIndex = 73;
             // 
             // lblCliente
@@ -338,9 +359,10 @@
             this.lblCliente.BackColor = System.Drawing.Color.Transparent;
             this.lblCliente.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.lblCliente.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.lblCliente.Location = new System.Drawing.Point(3, 6);
+            this.lblCliente.Location = new System.Drawing.Point(2, 5);
+            this.lblCliente.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCliente.Name = "lblCliente";
-            this.lblCliente.Size = new System.Drawing.Size(56, 21);
+            this.lblCliente.Size = new System.Drawing.Size(41, 13);
             this.lblCliente.TabIndex = 18;
             this.lblCliente.Text = "Buscar";
             this.lblCliente.Click += new System.EventHandler(this.lblCliente_Click);
@@ -351,9 +373,10 @@
             this.txtNomClie.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNomClie.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNomClie.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.txtNomClie.Location = new System.Drawing.Point(0, 5);
+            this.txtNomClie.Location = new System.Drawing.Point(0, 4);
+            this.txtNomClie.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtNomClie.Name = "txtNomClie";
-            this.txtNomClie.Size = new System.Drawing.Size(166, 22);
+            this.txtNomClie.Size = new System.Drawing.Size(130, 15);
             this.txtNomClie.TabIndex = 9;
             this.txtNomClie.TextChanged += new System.EventHandler(this.txtNomClie_TextChanged);
             this.txtNomClie.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtNomClie_KeyDown);
@@ -361,9 +384,10 @@
             // pctBuscarCliente
             // 
             this.pctBuscarCliente.Image = ((System.Drawing.Image)(resources.GetObject("pctBuscarCliente.Image")));
-            this.pctBuscarCliente.Location = new System.Drawing.Point(232, 0);
+            this.pctBuscarCliente.Location = new System.Drawing.Point(188, 1);
+            this.pctBuscarCliente.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pctBuscarCliente.Name = "pctBuscarCliente";
-            this.pctBuscarCliente.Size = new System.Drawing.Size(32, 31);
+            this.pctBuscarCliente.Size = new System.Drawing.Size(24, 26);
             this.pctBuscarCliente.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctBuscarCliente.TabIndex = 11;
             this.pctBuscarCliente.TabStop = false;
@@ -371,9 +395,9 @@
             // 
             // frmAñadirVenta
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(782, 460);
+            this.ClientSize = new System.Drawing.Size(728, 485);
             this.Controls.Add(this.pnlNombreCliente);
             this.Controls.Add(this.lblNombreCliente);
             this.Controls.Add(this.pctCerrar);
@@ -388,7 +412,9 @@
             this.Controls.Add(this.lblProducto);
             this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.pictureBox1);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "frmAñadirVenta";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "frmAñadirVenta";

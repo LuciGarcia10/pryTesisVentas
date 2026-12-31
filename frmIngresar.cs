@@ -19,6 +19,11 @@ namespace pryTesisVentas
         public frmIngresar()
         {
             InitializeComponent();
+            this.AcceptButton = btnIngresar;
+
+            txtContra.KeyDown -= txtContra_KeyDown;
+            txtContra.KeyDown += txtContra_KeyDown;
+
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)
@@ -187,8 +192,23 @@ namespace pryTesisVentas
 
                 // Le damos el foco directo a la contraseña para que solo tengan que tipear el número
                 txtContra.Focus();
+                this.AcceptButton = btnIngresar;
+
+                txtContra.KeyDown -= txtContra_KeyDown;
+                txtContra.KeyDown += txtContra_KeyDown;
+
             }
         }
+
+        private void txtContra_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnIngresar.PerformClick();
+            }
+        }
+
 
         private void lnkOlvidasteContraseña_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {

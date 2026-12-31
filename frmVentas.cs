@@ -84,36 +84,83 @@ namespace pryTesisVentas
             dgvVentas.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(110, 110, 110);
             dgvVentas.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             dgvVentas.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dgvVentas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvVentas.ColumnHeadersHeight = 40;
+            dgvVentas.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
 
             dgvVentas.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
             dgvVentas.DefaultCellStyle.ForeColor = Color.FromArgb(50, 50, 50);
-            dgvVentas.DefaultCellStyle.SelectionBackColor = Color.FromArgb(235, 250, 245);
-            dgvVentas.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgvVentas.DefaultCellStyle.SelectionBackColor = Color.FromArgb(245, 247, 250);
+            dgvVentas.DefaultCellStyle.SelectionForeColor = Color.FromArgb(50, 50, 50);
             dgvVentas.DefaultCellStyle.Padding = new Padding(10, 8, 10, 8);
             dgvVentas.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvVentas.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgvVentas.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 
             dgvVentas.RowTemplate.Height = 52;
             dgvVentas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvVentas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvVentas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
+            dgvVentas.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(242, 242, 242);
+            dgvVentas.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(110, 110, 110);
+
+            dgvVentas.Sorted -= dgvVentas_Sorted;
+            dgvVentas.Sorted += dgvVentas_Sorted;
+
+
+
+            int anchoUtil = Math.Max(600, dgvVentas.ClientSize.Width - 2);
             if (dgvVentas.Columns.Contains("colNumeroVenta"))
             {
-                dgvVentas.Columns["colNumeroVenta"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
                 dgvVentas.Columns["colNumeroVenta"].Width = 75;
+                dgvVentas.Columns["colNumeroVenta"].HeaderCell.Style.BackColor = Color.FromArgb(242, 242, 242);
             }
-            if (dgvVentas.Columns.Contains("colCliente"))
-                dgvVentas.Columns["colCliente"].FillWeight = 26;
-            if (dgvVentas.Columns.Contains("colDetalle"))
-                dgvVentas.Columns["colDetalle"].FillWeight = 52;
             if (dgvVentas.Columns.Contains("colPrecioTotal"))
             {
-                dgvVentas.Columns["colPrecioTotal"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-                dgvVentas.Columns["colPrecioTotal"].Width = 120;
+                dgvVentas.Columns["colPrecioTotal"].Width = 135;
                 dgvVentas.Columns["colPrecioTotal"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvVentas.Columns["colPrecioTotal"].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
+            if (dgvVentas.Columns.Contains("colCliente"))
+            {
+                dgvVentas.Columns["colCliente"].Width = (int)(anchoUtil * 0.25);
+            }
+            if (dgvVentas.Columns.Contains("colDetalle"))
+            {
+                int usados = (dgvVentas.Columns.Contains("colNumeroVenta") ? 75 : 0)
+                           + (dgvVentas.Columns.Contains("colPrecioTotal") ? 135 : 0)
+                           + (dgvVentas.Columns.Contains("colCliente") ? (int)(anchoUtil * 0.25) : 0);
+                dgvVentas.Columns["colDetalle"].Width = Math.Max(220, anchoUtil - usados);
             }
         }
+
+        private void dgvVentas_Sorted(object sender, EventArgs e)
+        {
+            RecalcularAlturasFilas();
+        }
+
+        private void RecalcularAlturasFilas()
+        {
+            dgvVentas.SuspendLayout();
+            foreach (DataGridViewRow fila in dgvVentas.Rows)
+            {
+                int altoMinimo = 52;
+                string detalle = fila.Cells["colDetalle"]?.Value?.ToString() ?? "";
+                int anchoDetalle = dgvVentas.Columns.Contains("colDetalle")
+                    ? Math.Max(120, dgvVentas.Columns["colDetalle"].Width - 20)
+                    : 300;
+
+                Size medido = TextRenderer.MeasureText(
+                    detalle,
+                    dgvVentas.DefaultCellStyle.Font,
+                    new Size(anchoDetalle, int.MaxValue),
+                    TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl
+                );
+
+                fila.Height = Math.Max(altoMinimo, medido.Height + 20);
+            }
+            dgvVentas.ResumeLayout();
+        }
+
 
         private void CargarVentasDesdeBD()
         {
@@ -217,6 +264,7 @@ namespace pryTesisVentas
                 if (dgvVentas.Columns.Contains("colPrecioTotal"))
                     fila.Cells["colPrecioTotal"].Value = "$ " + v.Total.ToString("N0");
             }
+            RecalcularAlturasFilas();
         }
 
         private void dgvVentas_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
@@ -234,9 +282,15 @@ namespace pryTesisVentas
                 ? "Sin cuenta corriente"
                 : venta.ClienteNombre.Trim();
 
-            if (!venta.TieneCuentaCorriente)
+            bool esConsumidorFinal = texto.StartsWith("Consumidor Final", StringComparison.OrdinalIgnoreCase);
+            if (!venta.TieneCuentaCorriente || esConsumidorFinal)
             {
-                var rectPlano = new Rectangle(e.CellBounds.X + 10, e.CellBounds.Y, Math.Max(10, e.CellBounds.Width - 20), e.CellBounds.Height);
+                var rectPlano = new Rectangle(
+                    e.CellBounds.X + 10,
+                    e.CellBounds.Y,
+                    Math.Max(10, e.CellBounds.Width - 20),
+                    e.CellBounds.Height
+                );
                 TextRenderer.DrawText(
                     e.Graphics, texto, e.CellStyle.Font, rectPlano,
                     Color.FromArgb(130, 135, 140),
@@ -292,6 +346,7 @@ namespace pryTesisVentas
             e.Handled = true;
         }
 
+
         private GraphicsPath CrearRectanguloRedondeado(Rectangle r, int radio)
         {
             int d = radio * 2;
@@ -335,7 +390,16 @@ namespace pryTesisVentas
             using (var frm = new frmAñadirVenta())
             {
                 if (frm.ShowDialog(this) == DialogResult.OK)
-                    CargarVentasDesdeBD();
+                {
+                    bool guardada = RegistrarVentaEnBD(
+                        frm.ComprasConfirmadas,
+                        frm.IdClienteSeleccionado,
+                        frm.TieneCuentaCorriente
+                    );
+
+                    if (guardada)
+                        CargarVentasDesdeBD();
+                }
             }
         }
 
